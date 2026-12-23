@@ -1,0 +1,230 @@
+version: v0.4
+project:
+  name: >-
+    Four-dimensional crystallization holds for steep forces
+  description: >-
+    Theorems on the least energy of point configurations in four-dimensional space. (1) A coercive
+    pressure inequality for all finite sets and for a class of steep potentials that are convex from
+    distance 2 on. The class contains, for large parameters, the Gaussians exp(-a r^2), the Riesz
+    potentials r^(-s), the stretched exponentials exp(-a r^beta) with beta >= 1 and
+    the Yukawa potentials. (2) For these potentials the scaled lattice D4 of density 1/8 has the least
+    energy among all locally finite sets of at least this density. Every periodic set of this density
+    with the same energy, and almost surely every stationary simple point process of this intensity
+    with the same Palm energy, is a rigid motion of it. (3) The same for the Gaussian exp(-pi r^2) at every
+    sufficiently low density. (4) For large s the infimum of the Riesz energy of N points in the unit cube,
+    divided by N^(1+s/4), tends to 2^(s/4) times the Epstein zeta function of D4, with a deficit of
+    order N^(-1/4). The same constant stands in the limits for all compact 4-rectifiable sets in
+    R^n, n >= 4, and all symmetric CPD-weights. Borodachov, Hardin and Saff proved this limit for every s > 4
+    with an unknown constant. Here it is proved for large s together with the constant, without their theorem. (5) For
+    large s the infimum of the Lennard-Jones energy of N particles is N e_s plus a surface term of order N^(3/4),
+    and among periodic sets exactly the rigid motions of one scaled lattice have the least energy
+    e_s per particle. (6) The lattices of (2) and (5) are strictly
+    stable under finite rearrangements. One theorem of another author
+    enters as a visible hypothesis: Proposition 2.1 of Li on the weighted number of neighbors in a packing of balls.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.MG, math.OC]
+  msc2020: [82B20, 52C17, 31C20, 74G65, 60G55]
+sources:
+- title: "Four-Dimensional Crystallization Holds for Steep Forces, Settling Cohn–Kumar–Schürmann's (2009) Low-Density Conjecture"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25323816"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25323816
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. The formalization covers Theorems 1.2, 1.3, 1.4 and 1.5, Corollary 1.6 and
+    Lemma 1.1. The numbers of theorems and equations are those of version 2 (doi:10.5281/zenodo.25550680).
+- title: "The sphere packing problem in dimension 4"
+  authors: [Kevin Li]
+  id: "hexagon:2612.02146"
+  type: paper
+  location: https://hexagonmath.org/2612.02146
+  relationship: background
+  note: >-
+    Preprint, version 2 of December 2026. Proposition 2.1 is the hypothesis LiLocalCount. The inequalities for the cells
+    (Propositions 3.1, 4.1 and 5.1) are proved here with the author's Lean files.
+- title: "Asymptotics for discrete weighted minimal Riesz energy problems on rectifiable sets"
+  authors: [S. V. Borodachov, D. P. Hardin, E. B. Saff]
+  id: "arXiv:math-ph/0602025"
+  type: paper
+  location: https://arxiv.org/abs/math-ph/0602025v1
+  relationship: background
+  note: >-
+    Trans. Amer. Math. Soc. 360 (2008), 1559-1580. Theorem 2 gives the limit on rectifiable
+    sets for every s > 4, with an unknown constant. The proof here is for large s and does not use it.
+- title: "Ground states and formal duality relations in the Gaussian core model"
+  authors: [H. Cohn, A. Kumar, A. Schürmann]
+  id: "arXiv:0911.2169"
+  type: paper
+  location: https://arxiv.org/abs/0911.2169
+  relationship: background
+  note: >-
+    Phys. Rev. E 80 (2009), 061116. The conjecture on the Gaussian in dimension 4,
+    which is proved here for low densities, given Proposition 2.1 of Li.
+- title: "The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere"
+  authors: [J. S. Brauchart, D. P. Hardin, E. B. Saff]
+  id: "arXiv:1202.4037"
+  type: paper
+  location: https://arxiv.org/abs/1202.4037v1
+  relationship: background
+  note: >-
+    Contemp. Math. 578 (2012), 31-61. Conjecture 2 on the constant of Riesz energies, which is proved
+    here in dimension 4 for large s, given Proposition 2.1 of Li.
+related_formalizations:
+- id: https://github.com/Felpix-Studios/sphere-packing/tree/7c17998e895690854512d486e44a824a00c4ee59/preprints/D4/lean
+  relationship: builds-on
+  note: >-
+    The Lean proof of the sphere packing theorem in dimension 4 by Kevin Li. 240 of its files are in the folder
+    D4Crystallization/LiCells, changed for Lean 4.35. It also proves Proposition 2.1. That proof needs
+    about 1,500 more files with 300 MB of text, so the proposition is a hypothesis here.
+- id: https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v1/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with the first version of the same paper. They prove Lemma 1.1, the upper bounds of
+    Theorems 1.4 (1) and 1.5 (1), and further steps. The present library reuses all of them and
+    proves the main theorems.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Four-dimensional crystallization holds for steep forces
+  abstract: >-
+    Machine-checked proofs that the lattice D4, scaled to density 1/8, has the least energy among all locally
+    finite point configurations in four-dimensional space of at least this density, for steep potentials that are convex from distance 2 on,
+    and that the same holds for the Gaussian at every sufficiently low density. Up to rigid motions the lattice is the only periodic set, and almost
+    surely the only stationary simple point process, of its density with this energy. Also proved are
+    the constant of Riesz energies for large exponents, the energy law of Lennard-Jones clusters for
+    large exponents with its surface term, and the strict stability of these lattices, except in the Gaussian
+    case at low density, under finite rearrangements. One theorem of another author is a visible hypothesis.
+status:
+  scope: >-
+    The compared theorems state Theorems 1.2, 1.3, 1.4 and 1.5, Corollary 1.6 and Lemma 1.1. The seven main theorems
+    have Proposition 2.1 of Li as a hypothesis, Lemma 1.1 has none. Not formalized are the
+    explicit value for the sphere S^4, that smooth compact manifolds are rectifiable sets, the order
+    of the symmetry group of the lattice, the formula for the numbers of vectors in all shells (the
+    first twelve are proved), the sharper bound for these numbers, that a probability space
+    in Type is enough for every stationary point process, and the discussion of the literature. The lemmas and propositions of Sections 2 to 5 are not all stated one by one. Where a proof
+    takes another way, they are not needed. RegistryChallenge.lean has one open proof for each
+    compared theorem. No other file has open proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Each theorem has its own threshold for s, a or the density, and gives no number for it. The interface in Theorem
+    1.2 is one layer of sites around the defective sites, chosen for the finite set and not for the
+    potential. The Palm energy is written as an expected energy per point of the unit cube. Several
+    proofs differ from the paper, see WHAT_TO_READ.md.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: D4Crystallization
+  statements:
+  - source: "Theorem 1.2, Theorem 1.3 and Corollary 1.6 for repulsive potentials"
+    lean: D4Crystallization.theorems_1_2_and_1_3
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There are absolute constants such that (1.10) holds for every finite set, every maximal
+      2/(1+eta)-separated subset and every potential of the class. The class contains the Gaussians with a >=
+      a0 and the Riesz potentials with s >= s0. For every potential V of the class: (1) every rigid
+      motion of H has density 1/8 and energy E_*, and no locally finite set of lower (upper) density
+      at least 1/8 has a smaller lower (upper) energy; (2) every periodic set of density 1/8 with
+      lower energy E_* is a rigid motion of H; (3) every stationary simple point process of intensity 1/8
+      has Palm energy at least E_*, and with equality it is almost surely a rigid motion of H. H is
+      strictly stable under finite rearrangements with chemical potential E_* + 8 P. Hypothesis: the
+      theorem of Li.
+  - source: "Theorem 1.3 (1), the Gaussian case, and the abstract"
+    lean: D4Crystallization.theorem_1_3_gaussian
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is rho0 > 0 such that for exp(-pi r^2) and every density rho in (0, rho0] the scaled
+      lattice (2 rho)^(-1/4) D4 has the least lower (upper) energy among all locally finite sets of
+      lower (upper) density at least rho. Up to rigid motions it is the only periodic set of density
+      rho with this energy, and a stationary simple point process of intensity rho with this energy is
+      almost surely a rigid motion of it. Hypothesis: the theorem of Li.
+  - source: "Theorem 1.4 (1)"
+    lean: D4Crystallization.theorem_1_4_cube
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is s0 such that for all s >= s0 the quotient E_s([0,1]^4; N) / N^(1+s/4) tends to
+      2^(s/4) zeta_D4(s), and the two bounds (1.14) hold for all N >= 2 with c_s = 2^(-(s+3)/4).
+      Hypothesis: the theorem of Li.
+  - source: "Theorem 1.4 (2)"
+    lean: D4Crystallization.theorem_1_4_rectifiable
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is s0 such that for all s >= s0 both limits hold for every compact 4-rectifiable set in
+      every R^n with n >= 4 and for every symmetric CPD-weight. If the measure or the integral is zero, the
+      limit is infinite. The proof does not use the limit theorem of Borodachov, Hardin and Saff.
+      Hypothesis: the theorem of Li.
+  - source: "Theorem 1.5 (1)"
+    lean: D4Crystallization.theorem_1_5_surface
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is s1 such that for all s >= s1 the energies of N particles are bounded from below and
+      both bounds (1.18) hold for all N >= 2 with constants 0 < c_s <= C_s. Hypothesis: the theorem
+      of Li.
+  - source: "Theorem 1.5 (2)"
+    lean: D4Crystallization.theorem_1_5_periodic
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is s1 such that for all s >= s1 every nonempty periodic set has convergent energy sums
+      and at least the energy e_s per particle, with equality exactly for the rigid motions of
+      lambda_s H, which is periodic. Hypothesis: the theorem of Li.
+  - source: "Corollary 1.6, Lennard-Jones case"
+    lean: D4Crystallization.corollary_1_6_lennard_jones
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There is s1 such that for all s >= s1 the lattice lambda_s H is strictly stable under finite
+      rearrangements for U_s, with chemical potential e_s. Hypothesis: the theorem of Li.
+  - source: "Lemma 1.1 (1) and (2)"
+    lean: D4Crystallization.lemma_1_1_gaussian_riesz
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For 0 < eta < 1/10, K >= 2 and 0 < delta0 < 1/10 there are a0 and s0 such that the Gaussians
+      exp(-a r^2) with a >= a0 and the Riesz potentials r^(-s) with s >= s0 belong to the class,
+      with convergence of every series.
+  - source: "Lemma 1.1 (3)"
+    lean: D4Crystallization.lemma_1_1_stretched_yukawa
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For 0 < eta < 1/10, K >= 2 and 0 < delta0 < 1/10 there are thresholds such that the stretched
+      exponentials exp(-a r^beta) with beta >= 1 and a >= a0(beta), and the Yukawa potentials
+      exp(-kappa r)/r with kappa >= kappa0, belong to the class.
