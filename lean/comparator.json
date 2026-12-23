@@ -1,0 +1,22 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "D4Crystallization.lemma_1_1_gaussian_riesz",
+    "D4Crystallization.lemma_1_1_stretched_yukawa",
+    "D4Crystallization.theorems_1_2_and_1_3",
+    "D4Crystallization.theorem_1_3_gaussian",
+    "D4Crystallization.theorem_1_4_cube",
+    "D4Crystallization.theorem_1_4_rectifiable",
+    "D4Crystallization.theorem_1_5_surface",
+    "D4Crystallization.theorem_1_5_periodic",
+    "D4Crystallization.corollary_1_6_lennard_jones"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
