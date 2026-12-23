@@ -1,0 +1,13 @@
+Copyright (C) Dave Goel 2026--now.
+
+This product includes software of the repository Felpix-Studios/sphere-packing
+(https://github.com/Felpix-Studios/sphere-packing), commit
+7c17998e895690854512d486e44a824a00c4ee59, licensed under the Apache License,
+Version 2.0. The license text is in the file LICENSE.
+
+- lean/D4Crystallization/LiCells/: 240 files of its folder preprints/D4/lean,
+  each with a line that names the source. Changed for this library: the import
+  lines and the module headers, the commands that print axioms are left out, and
+  for Lean 4.35 one proof in WedgeSplit.lean, one more import in
+  LowerArctan.lean, the header of CreditNatLit.lean, and one word of a comment
+  in AngleLimit.lean.
