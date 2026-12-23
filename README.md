@@ -1,9 +1,13 @@
 # Four-Dimensional Crystallization Holds for Steep Forces, Settling Cohn–Kumar–Schürmann's (2009) Low-Density Conjecture
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/LDQTD.SLWJO  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25550680  
+**Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.25323816  
+**Preprint (Hexagon):** https://hexagonmath.org/2612.04528
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Four-Dimensional Crystallization Holds for Steep Forces, Settling Cohn–Kumar–Schürmann's (2009) Low-Density Conjecture*.
+This repository contains the manuscript, its LaTeX source, and the Lean 4 formalization (`lean/`, `comparator/`).
 
 ## Summary
 
@@ -13,15 +17,15 @@ Cohn, Kumar, and Schürmann conjectured in 2009, from numerical evidence, that t
 
 | Path | Description |
 | --- | --- |
-| `paper/d4_crystallization_steep_forces_v1.pdf` | Frozen `v1` manuscript PDF (30 pages) |
-| `paper/d4_crystallization_steep_forces.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`D4Crystallization`, `26` unconditional `PROVED` + `5` conditional given weak `(1.10)` = `31` mapped declarations across `36` `.lean` files, `0` custom axioms, `0` cited assumptions) |
+| `paper/d4_crystallization_steep_forces_v2.pdf` | Manuscript PDF (`v2`, 30 pages) |
+| `paper/d4_crystallization_steep_forces_v2.tex` | LaTeX source (`v2`) |
+| `lean/` | Lean 4 formalization, statement by statement in `lean/CLAIM_MAP.tsv` |
 | `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
 | `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`26` unconditional `PROVED` + `5` conditional given weak `(1.10)` = `31` mapped declarations, `0` custom axioms, `0` cited assumptions; Theorem 1.2 and results resting on its coercive term kept in paper):** We verify in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`), checked with `lake comparator` using `nanoda 0.4.32`, selected steps of the proofs that do not rest on the computer-assisted geometry of the four-dimensional sphere packing theorem: selected lattice facts about `H`, Lemmas 1.1, 2.1, 2.2, and 4.3, the upper bounds in (1.14) and (1.18), the equilibrium parameters (1.17), the four-dimensional Loomis–Whitney inequality, and the deductions of Theorem 1.3(1), of the lower bound in (1.14), and of the value of `C_{s,4}` from the weak form of (1.10). Theorem 1.2 (the coercive pressure inequality) and the results resting on its coercive term remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 26 of 31 checked statements are proved unconditionally (Lemmas 1.1, 2.1, 2.2, and 4.3, Table 2, some facts about H and P/D in Section 1.1, Equations 1.17, 3.19, 5.9, 6.12, 7.2, and 7.3, the upper bounds in Equations 1.14 and 1.18, the packing count and, given Equation 3.17, the pigeonhole step of Proposition 3.3, and the Loomis–Whitney inequality), and 5 (Part 1 of Theorem 1.3 except the density of the lattice, the lower bound in Equation 1.14, and the constant in Theorem 1.4) are proved from Theorem 1.2 without its coercive term, which this paper proves by hand using, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.2, Corollary 1.6, and all other parts and results are not formalized as stated.
 
 ## How to Verify
 

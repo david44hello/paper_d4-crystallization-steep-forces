@@ -51,6 +51,7 @@
 \newcommand{\Ogrp}{\mathrm{O}}
 \newcommand{\bone}{\mathbf{1}}
 
+\usepackage{xurl}
 \begin{document}
 
 \title[Four-Dimensional Crystallization for Steep Forces]{Four-Dimensional Crystallization Holds for Steep Forces, Settling Cohn--Kumar--Sch\"urmann's (2009) Low-Density Conjecture}
@@ -64,14 +65,20 @@
 
 \begin{center}
 \vspace{-1.1\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25323817}{December 17, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/LDQTD.SLWJO}{mathpreprints.org/LDQTD.SLWJO}
 \end{center}
 \vspace{0.4\baselineskip}
 
 \begin{abstract}
-Cohn, Kumar, and Sch\"urmann conjectured in 2009, from numerical evidence, that the root lattice $D_4$ is a ground state of the Gaussian core model in $\bR^4$ at every density; we prove this at low density. More generally, we prove that scaled $D_4$ minimizes pair energy globally among all locally finite configurations in $\bR^4$ of fixed (or greater) lower density for every sufficiently steep convex decreasing potential, including hypersingular Riesz potentials $r^{-s}$ for large finite $s \ge s_0$. Every minimizing periodic set at that density is isometric to scaled $D_4$, and every minimizing stationary point process of that intensity is supported almost surely on its rigid motions. Because the four-dimensional Cohn--Elkies linear programming bound has a strict gap even for hard spheres, we instead prove a finite-window coercive pressure inequality combining localized defect-interface bounds from the 4D sphere packing theorem~\cite{Li26} with equivariant $W(F_4)$ root-path averaging; our proofs add no new computer assistance while inheriting the stated verification contracts of~\cite{Li26}. Consequences include $C_{s,4} = 2^{s/4}\zeta_{D_4}(s)$ with unit-cube deficit $-\Theta_s(N^{-1/4})$, free-boundary 4D Lennard--Jones crystallization with $N^{3/4}$ surface scaling, and strict finite-rearrangement stability. Key steps of the proofs are verified in Lean.\footnotemark
+Cohn, Kumar, and Sch\"urmann conjectured in 2009, from numerical evidence, that the root lattice $D_4$ is a ground state of the Gaussian core model in $\bR^4$ at every density; we prove this at low density. More generally, we prove that scaled $D_4$ minimizes pair energy globally among all locally finite configurations in $\bR^4$ of fixed (or greater) lower density for every sufficiently steep convex decreasing potential, including hypersingular Riesz potentials $r^{-s}$ for large finite $s \ge s_0$. Every minimizing periodic set at that density is isometric to scaled $D_4$, and every minimizing stationary point process of that intensity is supported almost surely on its rigid motions. Because the four-dimensional Cohn--Elkies linear programming bound has a strict gap even for hard spheres, we instead prove a finite-window coercive pressure inequality combining localized defect-interface bounds from the 4D sphere packing theorem~\cite{Li26} with equivariant $W(F_4)$ root-path averaging; our proofs add no new computer assistance while inheriting the stated verification contracts of~\cite{Li26}. Consequences include $C_{s,4} = 2^{s/4}\zeta_{D_4}(s)$ with unit-cube deficit $-\Theta_s(N^{-1/4})$, free-boundary 4D Lennard--Jones crystallization with $N^{3/4}$ surface scaling, and strict finite-rearrangement stability.\footnotemark[2]
 \end{abstract}
-\footnotetext{We verify in Lean 4, checked with lake comparator using nanoda 0.4.32, selected steps of the proofs that do not rest on the computer-assisted geometry of the four-dimensional sphere packing theorem: selected lattice facts about $H$, Lemmas 1.1, 2.1, 2.2 and 4.3, the upper bounds in (1.14) and (1.18), the equilibrium parameters (1.17), the four-dimensional Loomis--Whitney inequality, and the deductions of Theorem 1.3(1), of the lower bound in (1.14) and of the value of $C_{s,4}$ from (1.10). Theorem 1.2 and the results that rest on its coercive term are not formalized. Lean source: \url{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v1/lean}}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 21:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25323817}{doi:10.5281/zenodo.25323817} (latest \href{https://doi.org/10.5281/zenodo.25323816}{25323816}) $\cdot$ \href{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.04528}{Hexagon}
+\item \textbf{2026-12-23, 03:28 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25550680}{doi:10.5281/zenodo.25550680} $\cdot$ \href{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 26 of 31 checked statements are proved unconditionally (Lemmas~1.1, 2.1, 2.2, and~4.3, Table~2, some facts about~$H$ and~$P/D$ in~Section~1.1, Equations~1.17, 3.19, 5.9, 6.12, 7.2, and~7.3, the upper bounds in Equations~1.14 and~1.18, the packing count and, given Equation~3.17, the pigeonhole step of~Proposition~3.3, and the Loomis--Whitney inequality), and 5 (Part~1 of~Theorem~1.3 except the density of the lattice, the lower bound in Equation~1.14, and the constant in~Theorem~1.4) are proved from Theorem~1.2 without its coercive term, which this paper proves by hand using~\cite{Li26}, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.2, Corollary~1.6, and all other parts and results are not formalized as stated.}
+\setcounter{footnote}{2}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
@@ -1277,7 +1284,7 @@ Multiplicity $n_l$ & $24$ & $24$ & $96$ & $24$ & $144$ & $96$ & $192$ & $24$ & $
 
 \FloatBarrier
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{99}
 
