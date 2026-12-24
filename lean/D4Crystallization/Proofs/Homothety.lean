@@ -2,7 +2,6 @@
 module
 
 public import D4Crystallization.Defs
-public import D4Crystallization.DefsStep2
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise

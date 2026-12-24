@@ -19,7 +19,6 @@ public import D4Crystallization.Proofs.LoomisWhitney
 public import D4Crystallization.Proofs.Lattice
 public import D4Crystallization.Proofs.Kernel
 public import D4Crystallization.Proofs.Admission
-public import D4Crystallization.DefsStep2
 
 /-!
 # Statements
@@ -27,13 +26,8 @@ public import D4Crystallization.DefsStep2
 One theorem per formalized claim or proof step of the paper *Four-dimensional crystallization holds
 for steep forces*. Each docstring names the result or equation of the paper.
 
-Theorem 1.2 (the finite-window coercive pressure inequality) rests on the computer-assisted
-geometric inequalities of the four-dimensional sphere packing theorem and on Sections 2–5 of the
-paper; it is not formalized here. The deductions of Section 6 from it are stated as implications
-whose hypothesis `WeakPressure V` is the weak form of (1.10), which follows from Theorem 1.2 and is
-the form that the deductions of §6.1 and §6.4 use (§§6.2–6.3 also use the coercive term; they are not
-formalized here). `CLAIM_MAP.tsv`
-records what is outside the formalization.
+The main theorems of the paper are in `Paper/MainTheorems.lean`. The theorems here are Lemma 1.1, smaller results and steps of proofs. In some of
+them the hypothesis `WeakPressure V` is (1.10) without its coercive term. Theorem 1.2 gives it for the class with the constants named there.
 -/
 
 @[expose] public section
@@ -95,8 +89,8 @@ theorem sec1_1_shell_growth :
 
 /-! ## Section 1.1: the steep repulsive class -/
 
-/-- Lemma 1.1 (1) and (2): Gaussian potentials `e^{-a r²}` with `a ≥ a₀` and Riesz potentials
-`r^{-s}` with `s ≥ s₀` belong to `𝒱(η, u₀, K, δ₀)` with `u₀ = (4K)⁻¹`. -/
+/-- Lemma 1.1 (1) and (2): for `0 < η < 1/10`, `K ≥ 2` and `0 < δ₀ < 1/10` there are `a₀` and `s₀` such that the Gaussian potentials
+`e^{-a r²}` with `a ≥ a₀` and the Riesz potentials `r^{-s}` with `s ≥ s₀` belong to `𝒱(η, u₀, K, δ₀)` with `u₀ = (4K)⁻¹`. -/
 theorem lemma_1_1_gaussian_riesz (η K δ0 : ℝ) (hη : 0 < η ∧ η < 1 / 10) (hK : 2 ≤ K)
     (hδ : 0 < δ0 ∧ δ0 < 1 / 10) :
     ∃ a0 s0 : ℝ,
@@ -104,8 +98,8 @@ theorem lemma_1_1_gaussian_riesz (η K δ0 : ℝ) (hη : 0 < η ∧ η < 1 / 10)
         ∀ s : ℝ, s0 ≤ s → SteepClass η (1 / (4 * K)) K δ0 fun r => r ^ (-s) :=
   lemma_1_1_gaussian_riesz_proof η K δ0 hη hK hδ
 
-/-- Lemma 1.1 (3): stretched exponentials `e^{-a r^β}` (`β ≥ 1`, `a ≥ a₀(β)`) and Yukawa potentials
-`e^{-κ r}/r` (`κ ≥ κ₀`) belong to `𝒱(η, u₀, K, δ₀)` with `u₀ = (4K)⁻¹`. -/
+/-- Lemma 1.1 (3): for `0 < η < 1/10`, `K ≥ 2` and `0 < δ₀ < 1/10` there are thresholds such that the stretched exponentials
+`e^{-a r^β}` (`β ≥ 1`, `a ≥ a₀(β)`) and the Yukawa potentials `e^{-κ r}/r` (`κ ≥ κ₀`) belong to `𝒱(η, u₀, K, δ₀)` with `u₀ = (4K)⁻¹`. -/
 theorem lemma_1_1_stretched_yukawa (η K δ0 : ℝ) (hη : 0 < η ∧ η < 1 / 10) (hK : 2 ≤ K)
     (hδ : 0 < δ0 ∧ δ0 < 1 / 10) :
     (∀ β : ℝ, 1 ≤ β → ∃ a0 : ℝ, ∀ a : ℝ, a0 ≤ a →
@@ -114,7 +108,7 @@ theorem lemma_1_1_stretched_yukawa (η K δ0 : ℝ) (hη : 0 < η ∧ η < 1 / 1
         SteepClass η (1 / (4 * K)) K δ0 fun r => Real.exp (-κ * r) / r :=
   lemma_1_1_stretched_yukawa_proof η K δ0 hη hK hδ
 
-/-- §1.1, after (1.7): condition (1.7) gives `P/D ∈ [1, 2]`. -/
+/-- §1.1, after (1.7): `D > 0` and `P/D ∈ [1, 2]` for `V` in the class with `0 < δ₀ < 1/10`. -/
 theorem sec1_1_P_div_D (η u0 K δ0 : ℝ) (V : ℝ → ℝ) (hδ : 0 < δ0 ∧ δ0 < 1 / 10)
     (hV : SteepClass η u0 K δ0 V) :
     0 < Dforce V ∧ Dforce V ≤ Ppress V ∧ Ppress V ≤ 2 * Dforce V :=
@@ -156,8 +150,8 @@ theorem lemma_2_2_covering_cosine (u : E4) (hu : ‖u‖ = 1) :
 
 /-- Theorem 1.3 (1), proof in §6.1 ((6.1)–(6.2)): for `V ∈ 𝒱(η, u₀, K, δ₀)` satisfying the weak form
 of (1.10), every locally finite `Λ ⊂ ℝ⁴` with lower density at least `1/8` has `E̲_V(Λ) ≥ E_*`, and
-with upper density at least `1/8` has `Ē_V(Λ) ≥ E_*`. Deduction step: the hypothesis
-`WeakPressure V` follows from Theorem 1.2, which is not formalized here. -/
+with upper density at least `1/8` has `Ē_V(Λ) ≥ E_*`. Deduction step: Theorem 1.2
+gives the hypothesis `WeakPressure V` for the class with the constants named there. -/
 theorem theorem_1_3_1_of_weakPressure (η u0 K δ0 : ℝ) (V : ℝ → ℝ)
     (hV : SteepClass η u0 K δ0 V) (hP : WeakPressure V) (Λ : Set E4) (hΛ : LocallyFiniteSet Λ) :
     (1 / 8 ≤ lowerDensity Λ → ENNReal.ofReal (Estar V) ≤ lowerEnergy V Λ) ∧
@@ -165,7 +159,8 @@ theorem theorem_1_3_1_of_weakPressure (η u0 K δ0 : ℝ) (V : ℝ → ℝ)
   theorem_1_3_1_of_weakPressure_proof η u0 K δ0 V hV hP Λ hΛ
 
 /-- Theorem 1.3 (1), equality: every rigid motion of `H` has lower and upper limiting energy `E_*`
-(§6.1). Deduction step for the lower bound: the hypothesis `WeakPressure V` follows from Theorem 1.2. -/
+(§6.1). Deduction step for the lower bound: Theorem 1.2 gives the hypothesis `WeakPressure V`
+for the class with the constants named there. -/
 theorem theorem_1_3_1_H_attains (η u0 K δ0 : ℝ) (V : ℝ → ℝ) (hV : SteepClass η u0 K δ0 V)
     (hP : WeakPressure V) (f : E4 ≃ᵢ E4) :
     lowerEnergy V (f '' H) = ENNReal.ofReal (Estar V) ∧
@@ -191,7 +186,7 @@ theorem theorem_1_4_1_upper (s : ℝ) (hs : 4 < s) (N : ℕ) (hN : 2 ≤ N) :
 /-- Theorem 1.4 (1), lower half of (1.14), proved in §6.4 ((6.13)–(6.14)) from (1.10): if the weak form
 of (1.10) holds for `V = r^{-s}`, `s > 4`, then
 `ℰ_s([0,1]⁴; N) / N^{1+s/4} - 2^{s/4} ζ_{D₄}(s) ≥ -C_s N^{-1/4}` for all `N ≥ 2`. Deduction step:
-the hypothesis `WeakPressure` follows from Theorem 1.2, which is not formalized here. -/
+Theorem 1.2 gives the hypothesis `WeakPressure` only for `s ≥ s₀`. -/
 theorem theorem_1_4_1_lower_of_weakPressure (s : ℝ) (hs : 4 < s)
     (hP : WeakPressure fun r => r ^ (-s)) :
     ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 2 ≤ N →
@@ -293,7 +288,7 @@ theorem eq_7_3_lj_contact (δ : ℝ) (hδ : 0 < δ ∧ δ < 1 / 10) :
 
 /-- Theorem 1.4 (1), "Thus `C_{s,4} = |D₄|^{s/4} ζ_{D₄}(s) = 2^{s/4} ζ_{D₄}(s)`": if the weak form of
 (1.10) holds for `V = r^{-s}`, `s > 4`, then `ℰ_s([0,1]⁴; N) / N^{1+s/4} → 2^{s/4} ζ_{D₄}(s)`.
-Deduction step: the hypothesis `WeakPressure` follows from Theorem 1.2, which is not formalized here. -/
+Deduction step: Theorem 1.2 gives the hypothesis `WeakPressure` only for `s ≥ s₀`. -/
 theorem theorem_1_4_1_limit_of_weakPressure (s : ℝ) (hs : 4 < s)
     (hP : WeakPressure fun r => r ^ (-s)) :
     Tendsto (fun N : ℕ => minRiesz s unitCube N / (N : ℝ) ^ (1 + s / 4)) atTop
@@ -304,8 +299,8 @@ theorem theorem_1_4_1_limit_of_weakPressure (s : ℝ) (hs : 4 < s)
 Gaussian `e^{-a r²}` is in `𝒱(η, u₀, K, δ₀)` and satisfies the weak form of (1.10). Then for
 `V(r) = e^{-π r²}`, every `ρ ∈ (0, ρ₀]` with `ρ₀ = (π/a₀)²/8`, and `t = (8ρ)^{-1/4}`, the scaled lattice
 `tH` (of density `ρ`) has lower limiting energy `E_*` of `e^{-π t² r²}`, and every locally finite `Λ`
-of lower density at least `ρ` has lower limiting energy at least that of `tH`. Deduction step: the
-hypothesis `WeakPressure` follows from Theorem 1.2, which is not formalized here. -/
+of lower density at least `ρ` has lower limiting energy at least that of `tH`. Deduction step:
+Theorem 1.2 gives the hypothesis `WeakPressure` for the class with the constants named there. -/
 theorem theorem_1_3_1_gaussian_of_weakPressure (η u0 K δ0 a0 : ℝ) (ha0 : 0 < a0)
     (hV : ∀ a : ℝ, a0 ≤ a → SteepClass η u0 K δ0 (fun r => Real.exp (-a * r ^ 2)) ∧
       WeakPressure fun r => Real.exp (-a * r ^ 2))

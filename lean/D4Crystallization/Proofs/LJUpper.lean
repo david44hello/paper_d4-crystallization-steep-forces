@@ -319,6 +319,9 @@ lemma summable_weighted {s : ℝ} (hs : 5 < s) (μ : ℝ) (hμ : 0 < μ) :
 /-- The cube `{0,…,k-1}⁴` of coordinates. -/
 def cube (k : ℕ) : Finset (Fin 4 → ℤ) := Fintype.piFinset fun _ => Finset.Ico (0 : ℤ) k
 
+lemma mem_cube {k : ℕ} {a : Fin 4 → ℤ} : a ∈ cube k ↔ ∀ i, a i ∈ Finset.Ico (0 : ℤ) k := by
+  simp only [cube, Fintype.mem_piFinset]
+
 lemma card_cube (k : ℕ) : (cube k).card = k ^ 4 := by
   simp [cube, Fintype.card_piFinset, Int.card_Ico]
 

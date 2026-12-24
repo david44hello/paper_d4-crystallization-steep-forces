@@ -2,5 +2,5 @@
 module
 
 public import D4Crystallization.Defs
-public import D4Crystallization.DefsStep2
 public import D4Crystallization.Paper.Statements
+public import D4Crystallization.Paper.MainTheorems

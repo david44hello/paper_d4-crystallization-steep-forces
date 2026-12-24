@@ -1,22 +1,29 @@
-# Lean proofs: four-dimensional crystallization for steep forces
+# Lean 4 formalization: Four-Dimensional Crystallization Holds for Steep Forces
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_d4-crystallization-steep-forces).
+This folder proves the main theorems of the paper, given one theorem of another author that is named below: Theorems 1.2, 1.3, 1.4 and 1.5, Corollary 1.6 and Lemma 1.1. The paper's link is on the front page of this repository.
 
-This folder proves in Lean 4, with Lean's mathematical library, selected parts of the paper that do not rest on the computer-assisted geometry of the four-dimensional sphere packing theorem: the facts about the lattice H, Lemma 1.1, Lemmas 2.1, 2.2 and 4.3, the upper half of the unit-cube Riesz bound in Theorem 1.4 (1), the Lennard–Jones parameters and the upper half of the surface law in Theorem 1.5 (1), the four-dimensional Loomis–Whitney inequality, and further steps of the paper's own proofs. It also proves the deductions from Theorem 1.2 to Theorem 1.3 (1), to the lower half of the Riesz bound and to the value of the Riesz constant, each with the weak form of (1.10) as an explicit hypothesis. Theorem 1.2 itself is not formalized. No cited result is assumed.
+- **What is assumed.** One theorem of another author. It is a visible hypothesis and is not declared as an axiom:
 
-What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+  | Hypothesis | Source | Used by |
+  |---|---|---|
+  | `LiLocalCount` | K. Li, *The sphere packing problem in dimension 4*, preprint hexagon:2612.02146, version 2, Proposition 2.1: the weighted number of neighbors of a ball in a packing is at most 24, with equality only for the regular 24-cell | the seven main theorems |
+
+  Li's public Lean library also proves it. That proof needs about 1,500 more files with 300 MB of text, so the proposition is a hypothesis here.
+- **What is proved.** Every other step, with Lean's three standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The inequalities for the cells of the sphere packing proof (Propositions 3.1, 4.1 and 5.1 of the same preprint) are not assumed. Their Lean proofs, by the same author, are in the folder `LiCells`.
+- **The objects are the real ones.** The ground state property is proved against all locally finite sets, without any periodicity. Densities and energies are the lower and upper limits of the paper. A stationary point process is a random locally finite set whose law does not change under translations.
+- **Not formalized:** the explicit value for the sphere `S⁴`, that smooth compact manifolds are rectifiable sets, the order 1152 of the symmetry group of the lattice, the formula for the numbers of vectors in all shells (the first twelve are proved), the sharper bound `n_l ≤ C l² log(l + 2)` for the shells, that a probability space in `Type` is enough for every stationary point process, and the discussion of the literature. The lemmas and propositions of Sections 2 to 5 are not all stated one by one. Where a proof takes another way, they are not needed.
+
+Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). `CLAIM_MAP.tsv` lists the results with their Lean theorems. The one file with open proofs is `RegistryChallenge.lean`. It states the main theorems for an independent check with `lake comparator`.
 
 ## How to verify
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+Install Lean 4 with `elan` and run, in this folder:
 
-       bash scripts/check.sh
+```bash
+./scripts/check.sh
+lake comparator --config comparator.json
+```
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
+The script scans the sources, builds the library, the challenge and the solution, and compares the axiom reports with `AUDIT.md`. It ends with `PASS Build, source scan and mapped declaration audit.` The comparator checks that the library proves exactly the statements of `RegistryChallenge.lean`. It ends with `Your solution is okay!`
 
-       Audited 31 distinct declarations across 30 mapped rows (11 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
-
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`. The files in `D4Crystallization/LiCells/` come from another library with the same license; see `../NOTICE`.

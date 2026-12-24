@@ -2,7 +2,6 @@
 module
 
 public import D4Crystallization.Defs
-public import D4Crystallization.DefsStep2
 public import D4Crystallization.Proofs.PruningLJ
 public import D4Crystallization.Proofs.Lattice
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv

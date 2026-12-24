@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use the Lean 4 companion in this repository, please cite the accompanying manuscript below."
-title: "Four-Dimensional Crystallization Holds for Steep Forces, Settling Cohn–Kumar–Schürmann's (2009) Low-Density Conjecture (Lean 4 Companion)"
+title: "Four-Dimensional Crystallization Holds for Steep Forces, Settling Torquato–Stillinger's (2008) 4D Gaussian-Core Conjecture at Low Density"
 type: software
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: "2026-12-17"
+version: "v3"
+date-released: 2026-12-24
 repository-code: "https://github.com/david44hello/paper_d4-crystallization-steep-forces"
 license: "Apache-2.0"
 preferred-citation:
