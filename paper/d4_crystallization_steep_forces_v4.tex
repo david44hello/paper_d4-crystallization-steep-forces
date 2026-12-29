@@ -1,0 +1,1725 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false,unicode=true]{hyperref}
+\hypersetup{
+  pdftitle={Torquato and Stillinger's (2008) Gaussian-Core Conjecture Holds in Four Dimensions at Low Density},
+  pdfauthor={Dave Goel}
+}
+\raggedbottom
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.08}
+\setlength{\captionindent}{0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\newtheorem*{mainresult}{Main result}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Vor}{\operatorname{Vor}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\skewop}{\operatorname{skew}}
+\newcommand{\Ogrp}{\mathrm{O}}
+\newcommand{\bone}{\mathbf{1}}
+
+\usepackage{xurl}
+\begin{document}
+
+\title[Crystallization in Four Dimensions at Low Density]{Torquato and Stillinger's (2008) Gaussian-Core Conjecture Holds in Four Dimensions at Low Density}
+
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 82B21, 52C17; Secondary 31B15, 74G65, 82B20}
+\keywords{Crystallization, $D_4$ root lattice, Gaussian core model, hypersingular Riesz energy, Lennard--Jones clusters, four-dimensional sphere packing}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.1\baselineskip}
+\footnotesize \href{https://doi.org/10.5281/zenodo.25323817}{December 17, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/LDQTD.SLWJO}{mathpreprints.org/LDQTD.SLWJO}
+\end{center}
+\vspace{0.4\baselineskip}
+
+\begin{abstract}
+In the Gaussian core model, particles repel each other with a Gaussian potential. Torquato and Stillinger conjectured in 2008 that in $\bR^4$ the root lattice $D_4$ has the least energy per particle at every density. Until now, $D_4$ was known to be the best lattice, but it was not known to be the best configuration. We prove the conjecture at all sufficiently low densities, and we show that a scaled copy of $D_4$ is the only periodic ground state up to rigid motions. The proof covers a class of steep repulsive potentials, among them the power laws $r^{-s}$ for all large $s$. For these $s$ we also prove the conjecture of Brauchart, Hardin, and Saff on the leading constant in the asymptotic Riesz energy of $N$ points on a four-dimensional set. For the Lennard--Jones potentials $r^{-2s} - 2r^{-s}$ with large $s$, a scaled $D_4$ is again the only periodic ground state. The proof combines K.~Li's solution of the four-dimensional sphere packing problem with an average over paths in the lattice.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 21:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25323817}{doi:10.5281/zenodo.25323817} (latest \href{https://doi.org/10.5281/zenodo.25323816}{25323816}) $\cdot$ \href{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.04528}{Hexagon}
+\item \textbf{2026-12-23, 03:28 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25550680}{doi:10.5281/zenodo.25550680} $\cdot$ \href{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v2}{GitHub v2}
+\item \textbf{2026-12-24, 04:06 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25582075}{doi:10.5281/zenodo.25582075} $\cdot$ \href{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v3}{GitHub v3}
+\item \textbf{2026-12-29, 23:05 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25770532}{doi:10.5281/zenodo.25770532} $\cdot$ \href{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/v4}{GitHub v4}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Why do particles arrange themselves in a lattice at low temperature? For most forces between them, nobody can prove that they do. Blanc and Lewin survey this crystallization conjecture in~\cite{BL15} and describe it as still largely open. The existence of crystals is also Problem~11 in Barry Simon's 1984 list of fifteen open problems in mathematical physics~\cite{Sim84}. Simon poses it for quantum mechanical atoms and remarks that the classical case is unknown as well.
+
+\begin{figure}[t!]
+\centering
+\definecolor{figProved}{HTML}{15803D}
+\definecolor{figProvedFill}{HTML}{4ADE80}
+\definecolor{figPrior}{HTML}{059669}
+\definecolor{figProvedPale}{HTML}{D1FAE5}
+\definecolor{figOpen}{HTML}{CBD5E1}
+\definecolor{figOpenEdge}{HTML}{64748B}
+\definecolor{figBlue}{HTML}{1D4ED8}
+\definecolor{figInk}{HTML}{111827}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[yshift=4.80cm]
+\node[anchor=west, font=\small\bfseries] at (-0.9,3.30) {(a) Previously known};
+\fill[figOpen] (0.000,0.03) rectangle (4.800,2.450);
+\node at (2.400,1.519) {open};
+\node[text=figBlue] at (2.400,0.392) {(the blue bound tends to $0$)};
+\fill[figOpen] (5.300,0.325) -- (5.420,0.356) -- (5.541,0.390) -- (5.661,0.425) -- (5.781,0.461) -- (5.901,0.498) -- (6.022,0.537) -- (6.142,0.577) -- (6.262,0.618) -- (6.383,0.661) -- (6.503,0.704) -- (6.623,0.747) -- (6.743,0.792) -- (6.864,0.837) -- (6.984,0.883) -- (7.104,0.929) -- (7.225,0.975) -- (7.345,1.021) -- (7.465,1.068) -- (7.586,1.114) -- (7.706,1.161) -- (7.826,1.207) -- (7.946,1.253) -- (8.067,1.299) -- (8.187,1.345) -- (8.307,1.390) -- (8.428,1.434) -- (8.548,1.478) -- (8.668,1.521) -- (8.788,1.564) -- (8.909,1.606) -- (9.029,1.647) -- (9.149,1.688) -- (9.270,1.727) -- (9.390,1.766) -- (9.510,1.804) -- (9.630,1.841) -- (9.751,1.878) -- (9.871,1.913) -- (9.991,1.947) -- (10.112,1.981) -- (10.232,2.013) -- (10.352,2.045) -- (10.472,2.075) -- (10.593,2.105) -- (10.713,2.133) -- (10.833,2.160) -- (10.954,2.186) -- (11.074,2.211) -- (11.194,2.235) -- (11.314,2.257) -- (11.435,2.279) -- (11.555,2.298) -- (11.675,2.317) -- (11.796,2.334) -- (11.916,2.349) -- (12.036,2.364) -- (12.157,2.377) -- (12.277,2.388) -- (12.397,2.398) -- (12.517,2.407) -- (12.638,2.415) -- (12.758,2.422) -- (12.878,2.428) -- (12.999,2.433) -- (13.119,2.437) -- (13.239,2.440) -- (13.359,2.442) -- (13.480,2.444) -- (13.600,2.446) -- (13.600,2.450) -- (5.300,2.450) -- cycle;
+\draw[figBlue, line width=1.1pt] (5.300,0.325) -- (5.420,0.356) -- (5.541,0.390) -- (5.661,0.425) -- (5.781,0.461) -- (5.901,0.498) -- (6.022,0.537) -- (6.142,0.577) -- (6.262,0.618) -- (6.383,0.661) -- (6.503,0.704) -- (6.623,0.747) -- (6.743,0.792) -- (6.864,0.837) -- (6.984,0.883) -- (7.104,0.929) -- (7.225,0.975) -- (7.345,1.021) -- (7.465,1.068) -- (7.586,1.114) -- (7.706,1.161) -- (7.826,1.207) -- (7.946,1.253) -- (8.067,1.299) -- (8.187,1.345) -- (8.307,1.390) -- (8.428,1.434) -- (8.548,1.478) -- (8.668,1.521) -- (8.788,1.564) -- (8.909,1.606) -- (9.029,1.647) -- (9.149,1.688) -- (9.270,1.727) -- (9.390,1.766) -- (9.510,1.804) -- (9.630,1.841) -- (9.751,1.878) -- (9.871,1.913) -- (9.991,1.947) -- (10.112,1.981) -- (10.232,2.013) -- (10.352,2.045) -- (10.472,2.075) -- (10.593,2.105) -- (10.713,2.133) -- (10.833,2.160) -- (10.954,2.186) -- (11.074,2.211) -- (11.194,2.235) -- (11.314,2.257) -- (11.435,2.279) -- (11.555,2.298) -- (11.675,2.317) -- (11.796,2.334) -- (11.916,2.349) -- (12.036,2.364) -- (12.157,2.377) -- (12.277,2.388) -- (12.397,2.398) -- (12.517,2.407) -- (12.638,2.415) -- (12.758,2.422) -- (12.878,2.428) -- (12.999,2.433) -- (13.119,2.437) -- (13.239,2.440) -- (13.359,2.442) -- (13.480,2.444) -- (13.600,2.446);
+\draw[figPrior, line width=1.8pt] (5.300,2.450) -- (13.600,2.450);
+\draw[figPrior, line width=1.8pt] (0.000,2.450) -- (4.800,2.450);
+\node[anchor=south, text=figPrior!70!black] at (9.450,2.480) {$D_4$: the best of all lattices \cite{LW26}};
+\node[anchor=north, text=figBlue] at (10.700,1.200) {ruled out below this curve \cite{CC18,HMS19}};
+\node at (5.75,1.85) {open};
+\draw[figInk, line width=0.6pt] (0,0) -- (0,2.75);
+\draw[figInk] (0,0.000) -- (-0.1,0.000) node[left] {$0$};
+\draw[figInk] (0,1.225) -- (-0.1,1.225) node[left] {$0.5$};
+\draw[figInk] (0,2.450) -- (-0.1,2.450) node[left] {$1$};
+\node[rotate=90, anchor=south] at (-0.75,1.225) {least energy$\,/\,$energy of $D_4$};
+\draw[figInk, line width=0.6pt] (0,0) -- (4.800,0);
+\draw[figInk, line width=0.6pt] (5.300,0) -- (13.600,0);
+\draw[figInk, line width=0.6pt] (4.740,-0.13) -- (4.860,0.13);
+\draw[figInk, line width=0.6pt] (5.240,-0.13) -- (5.360,0.13);
+\draw[figInk] (5.300,0) -- (5.300,-0.1) node[below] {$0.01$};
+\draw[figInk] (8.490,0) -- (8.490,-0.1) node[below] {$0.1$};
+\draw[figInk] (11.680,0) -- (11.680,-0.1) node[below] {$1$};
+\draw[figInk] (13.600,0) -- (13.600,-0.1) node[below] {$4$};
+\node[anchor=north] at (9.450,-0.55) {density $\rho$ of the particles in $\mathbb{R}^4$, potential $e^{-\pi r^2}$};
+\end{scope}
+\begin{scope}[yshift=0.00cm]
+\node[anchor=west, font=\small\bfseries] at (-0.9,3.30) {(b) This paper};
+\fill[figOpen] (3.800,0.03) rectangle (4.800,2.450);
+\node at (4.300,1.225) {open};
+\fill[figOpen] (5.300,0.325) -- (5.420,0.356) -- (5.541,0.390) -- (5.661,0.425) -- (5.781,0.461) -- (5.901,0.498) -- (6.022,0.537) -- (6.142,0.577) -- (6.262,0.618) -- (6.383,0.661) -- (6.503,0.704) -- (6.623,0.747) -- (6.743,0.792) -- (6.864,0.837) -- (6.984,0.883) -- (7.104,0.929) -- (7.225,0.975) -- (7.345,1.021) -- (7.465,1.068) -- (7.586,1.114) -- (7.706,1.161) -- (7.826,1.207) -- (7.946,1.253) -- (8.067,1.299) -- (8.187,1.345) -- (8.307,1.390) -- (8.428,1.434) -- (8.548,1.478) -- (8.668,1.521) -- (8.788,1.564) -- (8.909,1.606) -- (9.029,1.647) -- (9.149,1.688) -- (9.270,1.727) -- (9.390,1.766) -- (9.510,1.804) -- (9.630,1.841) -- (9.751,1.878) -- (9.871,1.913) -- (9.991,1.947) -- (10.112,1.981) -- (10.232,2.013) -- (10.352,2.045) -- (10.472,2.075) -- (10.593,2.105) -- (10.713,2.133) -- (10.833,2.160) -- (10.954,2.186) -- (11.074,2.211) -- (11.194,2.235) -- (11.314,2.257) -- (11.435,2.279) -- (11.555,2.298) -- (11.675,2.317) -- (11.796,2.334) -- (11.916,2.349) -- (12.036,2.364) -- (12.157,2.377) -- (12.277,2.388) -- (12.397,2.398) -- (12.517,2.407) -- (12.638,2.415) -- (12.758,2.422) -- (12.878,2.428) -- (12.999,2.433) -- (13.119,2.437) -- (13.239,2.440) -- (13.359,2.442) -- (13.480,2.444) -- (13.600,2.446) -- (13.600,2.450) -- (5.300,2.450) -- cycle;
+\draw[figBlue, line width=1.1pt] (5.300,0.325) -- (5.420,0.356) -- (5.541,0.390) -- (5.661,0.425) -- (5.781,0.461) -- (5.901,0.498) -- (6.022,0.537) -- (6.142,0.577) -- (6.262,0.618) -- (6.383,0.661) -- (6.503,0.704) -- (6.623,0.747) -- (6.743,0.792) -- (6.864,0.837) -- (6.984,0.883) -- (7.104,0.929) -- (7.225,0.975) -- (7.345,1.021) -- (7.465,1.068) -- (7.586,1.114) -- (7.706,1.161) -- (7.826,1.207) -- (7.946,1.253) -- (8.067,1.299) -- (8.187,1.345) -- (8.307,1.390) -- (8.428,1.434) -- (8.548,1.478) -- (8.668,1.521) -- (8.788,1.564) -- (8.909,1.606) -- (9.029,1.647) -- (9.149,1.688) -- (9.270,1.727) -- (9.390,1.766) -- (9.510,1.804) -- (9.630,1.841) -- (9.751,1.878) -- (9.871,1.913) -- (9.991,1.947) -- (10.112,1.981) -- (10.232,2.013) -- (10.352,2.045) -- (10.472,2.075) -- (10.593,2.105) -- (10.713,2.133) -- (10.833,2.160) -- (10.954,2.186) -- (11.074,2.211) -- (11.194,2.235) -- (11.314,2.257) -- (11.435,2.279) -- (11.555,2.298) -- (11.675,2.317) -- (11.796,2.334) -- (11.916,2.349) -- (12.036,2.364) -- (12.157,2.377) -- (12.277,2.388) -- (12.397,2.398) -- (12.517,2.407) -- (12.638,2.415) -- (12.758,2.422) -- (12.878,2.428) -- (12.999,2.433) -- (13.119,2.437) -- (13.239,2.440) -- (13.359,2.442) -- (13.480,2.444) -- (13.600,2.446);
+\draw[figPrior, line width=1.8pt] (5.300,2.450) -- (13.600,2.450);
+\draw[figPrior, line width=1.8pt] (0.000,2.450) -- (4.800,2.450);
+\node[anchor=south, text=figPrior!70!black] at (9.450,2.480) {$D_4$: the best of all lattices \cite{LW26}};
+\node[anchor=north, text=figBlue] at (10.700,1.200) {ruled out below this curve \cite{CC18,HMS19}};
+\fill[figProvedPale] (0.000,0.03) rectangle (3.800,2.450);
+\draw[figProvedFill, line width=5pt] (0.000,2.450) -- (3.800,2.450);
+\draw[figProved, line width=1.3pt] (0.000,2.450) -- (3.800,2.450);
+\node[align=center, text=figInk] at (1.900,1.519) {$D_4$ is optimal among\\[1pt]all configurations for\\[1pt]all $\rho\le\rho_0$ (Theorem~\ref{thm:cryst})};
+\node[text=figProved!80!black] at (1.900,0.392) {below: ruled out};
+\node at (5.75,1.85) {open};
+\draw[figInk, line width=0.6pt] (0,0) -- (0,2.75);
+\draw[figInk] (0,0.000) -- (-0.1,0.000) node[left] {$0$};
+\draw[figInk] (0,1.225) -- (-0.1,1.225) node[left] {$0.5$};
+\draw[figInk] (0,2.450) -- (-0.1,2.450) node[left] {$1$};
+\node[rotate=90, anchor=south] at (-0.75,1.225) {least energy$\,/\,$energy of $D_4$};
+\draw[figInk, line width=0.6pt] (0,0) -- (4.800,0);
+\draw[figInk, line width=0.6pt] (5.300,0) -- (13.600,0);
+\draw[figInk, line width=0.6pt] (4.740,-0.13) -- (4.860,0.13);
+\draw[figInk, line width=0.6pt] (5.240,-0.13) -- (5.360,0.13);
+\draw[figInk] (5.300,0) -- (5.300,-0.1) node[below] {$0.01$};
+\draw[figInk] (8.490,0) -- (8.490,-0.1) node[below] {$0.1$};
+\draw[figInk] (11.680,0) -- (11.680,-0.1) node[below] {$1$};
+\draw[figInk] (13.600,0) -- (13.600,-0.1) node[below] {$4$};
+\node[anchor=north] at (9.450,-0.55) {density $\rho$ of the particles in $\mathbb{R}^4$, potential $e^{-\pi r^2}$};
+\draw[figInk] (3.800,0) -- (3.800,-0.1) node[below, align=center] {$\rho_0$\\(not computed)};
+\end{scope}
+\end{tikzpicture}
+\caption{Gaussian core model in $\bR^4$. For each density $\rho$, the vertical axis shows the possible values of the least energy per particle, divided by the energy of $D_4$. \textbf{(a)}~Previously known: the lattice $D_4$ is optimal among lattices~\cite{LW26}, and the lower bound of Cohn and de Courcy-Ireland~\cite[Theorem~1.4]{CC18}, shown in blue, holds for all configurations (see also~\cite[Theorem~1.8]{HMS19}). These two bounds leave the gray region open, including at the right end, where it is thin. To the left of the cut in the axis the blue curve, which tends to $0$ as $\rho \to 0$, is not drawn. \textbf{(b)}~New: for all $\rho \le \rho_0$ no configuration has less energy than $D_4$. The number $\rho_0$ is positive but not computed, so its place on the axis is only symbolic.}
+\label{fig:gauss}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\definecolor{figProved}{HTML}{15803D}
+\definecolor{figProvedFill}{HTML}{4ADE80}
+\definecolor{figPrior}{HTML}{059669}
+\definecolor{figProvedPale}{HTML}{D1FAE5}
+\definecolor{figOpen}{HTML}{CBD5E1}
+\definecolor{figOpenEdge}{HTML}{64748B}
+\definecolor{figBlue}{HTML}{1D4ED8}
+\definecolor{figInk}{HTML}{111827}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[yshift=4.80cm]
+\node[anchor=west, font=\small\bfseries] at (-0.9,3.30) {(a) Previously known};
+\fill[figOpen] (8.800,0.03) rectangle (13.600,2.450);
+\node at (11.200,1.519) {open};
+\node[text=figBlue] at (11.200,0.392) {(the blue bound tends to $0$)};
+\fill[figOpen] (0.000,2.450) -- (0.001,2.450) -- (0.122,2.447) -- (0.242,2.444) -- (0.362,2.440) -- (0.483,2.437) -- (0.603,2.432) -- (0.723,2.428) -- (0.843,2.422) -- (0.964,2.417) -- (1.084,2.410) -- (1.204,2.404) -- (1.324,2.396) -- (1.445,2.388) -- (1.565,2.380) -- (1.685,2.370) -- (1.806,2.360) -- (1.926,2.349) -- (2.046,2.338) -- (2.166,2.325) -- (2.287,2.312) -- (2.407,2.297) -- (2.527,2.282) -- (2.647,2.266) -- (2.768,2.249) -- (2.888,2.231) -- (3.008,2.211) -- (3.128,2.191) -- (3.249,2.170) -- (3.369,2.148) -- (3.489,2.124) -- (3.610,2.100) -- (3.730,2.074) -- (3.850,2.048) -- (3.970,2.020) -- (4.091,1.992) -- (4.211,1.962) -- (4.331,1.932) -- (4.451,1.900) -- (4.572,1.868) -- (4.692,1.835) -- (4.812,1.801) -- (4.932,1.766) -- (5.053,1.731) -- (5.173,1.694) -- (5.293,1.657) -- (5.414,1.619) -- (5.534,1.581) -- (5.654,1.542) -- (5.774,1.502) -- (5.895,1.461) -- (6.015,1.421) -- (6.135,1.379) -- (6.255,1.338) -- (6.376,1.296) -- (6.496,1.253) -- (6.616,1.211) -- (6.737,1.168) -- (6.857,1.125) -- (6.977,1.082) -- (7.097,1.039) -- (7.218,0.995) -- (7.338,0.953) -- (7.458,0.910) -- (7.578,0.867) -- (7.699,0.825) -- (7.819,0.784) -- (7.939,0.743) -- (8.059,0.702) -- (8.180,0.662) -- (8.300,0.623) -- (8.300,2.450) -- (0.000,2.450) -- cycle;
+\draw[figBlue, line width=1.1pt] (0.000,2.450) -- (0.001,2.450) -- (0.122,2.447) -- (0.242,2.444) -- (0.362,2.440) -- (0.483,2.437) -- (0.603,2.432) -- (0.723,2.428) -- (0.843,2.422) -- (0.964,2.417) -- (1.084,2.410) -- (1.204,2.404) -- (1.324,2.396) -- (1.445,2.388) -- (1.565,2.380) -- (1.685,2.370) -- (1.806,2.360) -- (1.926,2.349) -- (2.046,2.338) -- (2.166,2.325) -- (2.287,2.312) -- (2.407,2.297) -- (2.527,2.282) -- (2.647,2.266) -- (2.768,2.249) -- (2.888,2.231) -- (3.008,2.211) -- (3.128,2.191) -- (3.249,2.170) -- (3.369,2.148) -- (3.489,2.124) -- (3.610,2.100) -- (3.730,2.074) -- (3.850,2.048) -- (3.970,2.020) -- (4.091,1.992) -- (4.211,1.962) -- (4.331,1.932) -- (4.451,1.900) -- (4.572,1.868) -- (4.692,1.835) -- (4.812,1.801) -- (4.932,1.766) -- (5.053,1.731) -- (5.173,1.694) -- (5.293,1.657) -- (5.414,1.619) -- (5.534,1.581) -- (5.654,1.542) -- (5.774,1.502) -- (5.895,1.461) -- (6.015,1.421) -- (6.135,1.379) -- (6.255,1.338) -- (6.376,1.296) -- (6.496,1.253) -- (6.616,1.211) -- (6.737,1.168) -- (6.857,1.125) -- (6.977,1.082) -- (7.097,1.039) -- (7.218,0.995) -- (7.338,0.953) -- (7.458,0.910) -- (7.578,0.867) -- (7.699,0.825) -- (7.819,0.784) -- (7.939,0.743) -- (8.059,0.702) -- (8.180,0.662) -- (8.300,0.623);
+\draw[figPrior, line width=1.8pt] (0.000,2.450) -- (8.300,2.450);
+\draw[figPrior, line width=1.8pt] (8.800,2.450) -- (13.600,2.450);
+\node[anchor=south, text=figPrior!70!black] at (4.150,2.480) {$D_4$: an upper bound \cite{BHS12}};
+\node[anchor=north, text=figBlue] at (3.300,1.300) {ruled out below this curve \cite{HMS19}};
+\node at (7.75,1.95) {open};
+\draw[figInk, line width=0.6pt] (0,0) -- (0,2.75);
+\draw[figInk] (0,0.000) -- (-0.1,0.000) node[left] {$0$};
+\draw[figInk] (0,1.225) -- (-0.1,1.225) node[left] {$0.5$};
+\draw[figInk] (0,2.450) -- (-0.1,2.450) node[left] {$1$};
+\node[rotate=90, anchor=south] at (-0.75,1.225) {least energy$\,/\,$energy of $D_4$};
+\draw[figInk, line width=0.6pt] (0,0) -- (8.300,0);
+\draw[figInk, line width=0.6pt] (8.800,0) -- (13.600,0);
+\draw[figInk, line width=0.6pt] (8.240,-0.13) -- (8.360,0.13);
+\draw[figInk, line width=0.6pt] (8.740,-0.13) -- (8.860,0.13);
+\draw[figInk] (0.000,0) -- (0.000,-0.1) node[below] {$4$};
+\draw[figInk] (2.075,0) -- (2.075,-0.1) node[below] {$8$};
+\draw[figInk] (4.150,0) -- (4.150,-0.1) node[below] {$16$};
+\draw[figInk] (6.225,0) -- (6.225,-0.1) node[below] {$32$};
+\draw[figInk] (8.300,0) -- (8.300,-0.1) node[below] {$64$};
+\node[anchor=north] at (4.150,-0.55) {exponent $s$ of the potential $r^{-s}$ in $\mathbb{R}^4$};
+\end{scope}
+\begin{scope}[yshift=0.00cm]
+\node[anchor=west, font=\small\bfseries] at (-0.9,3.30) {(b) This paper};
+\fill[figOpen] (8.800,0.03) rectangle (9.800,2.450);
+\node at (9.300,1.225) {open};
+\fill[figOpen] (0.000,2.450) -- (0.001,2.450) -- (0.122,2.447) -- (0.242,2.444) -- (0.362,2.440) -- (0.483,2.437) -- (0.603,2.432) -- (0.723,2.428) -- (0.843,2.422) -- (0.964,2.417) -- (1.084,2.410) -- (1.204,2.404) -- (1.324,2.396) -- (1.445,2.388) -- (1.565,2.380) -- (1.685,2.370) -- (1.806,2.360) -- (1.926,2.349) -- (2.046,2.338) -- (2.166,2.325) -- (2.287,2.312) -- (2.407,2.297) -- (2.527,2.282) -- (2.647,2.266) -- (2.768,2.249) -- (2.888,2.231) -- (3.008,2.211) -- (3.128,2.191) -- (3.249,2.170) -- (3.369,2.148) -- (3.489,2.124) -- (3.610,2.100) -- (3.730,2.074) -- (3.850,2.048) -- (3.970,2.020) -- (4.091,1.992) -- (4.211,1.962) -- (4.331,1.932) -- (4.451,1.900) -- (4.572,1.868) -- (4.692,1.835) -- (4.812,1.801) -- (4.932,1.766) -- (5.053,1.731) -- (5.173,1.694) -- (5.293,1.657) -- (5.414,1.619) -- (5.534,1.581) -- (5.654,1.542) -- (5.774,1.502) -- (5.895,1.461) -- (6.015,1.421) -- (6.135,1.379) -- (6.255,1.338) -- (6.376,1.296) -- (6.496,1.253) -- (6.616,1.211) -- (6.737,1.168) -- (6.857,1.125) -- (6.977,1.082) -- (7.097,1.039) -- (7.218,0.995) -- (7.338,0.953) -- (7.458,0.910) -- (7.578,0.867) -- (7.699,0.825) -- (7.819,0.784) -- (7.939,0.743) -- (8.059,0.702) -- (8.180,0.662) -- (8.300,0.623) -- (8.300,2.450) -- (0.000,2.450) -- cycle;
+\draw[figBlue, line width=1.1pt] (0.000,2.450) -- (0.001,2.450) -- (0.122,2.447) -- (0.242,2.444) -- (0.362,2.440) -- (0.483,2.437) -- (0.603,2.432) -- (0.723,2.428) -- (0.843,2.422) -- (0.964,2.417) -- (1.084,2.410) -- (1.204,2.404) -- (1.324,2.396) -- (1.445,2.388) -- (1.565,2.380) -- (1.685,2.370) -- (1.806,2.360) -- (1.926,2.349) -- (2.046,2.338) -- (2.166,2.325) -- (2.287,2.312) -- (2.407,2.297) -- (2.527,2.282) -- (2.647,2.266) -- (2.768,2.249) -- (2.888,2.231) -- (3.008,2.211) -- (3.128,2.191) -- (3.249,2.170) -- (3.369,2.148) -- (3.489,2.124) -- (3.610,2.100) -- (3.730,2.074) -- (3.850,2.048) -- (3.970,2.020) -- (4.091,1.992) -- (4.211,1.962) -- (4.331,1.932) -- (4.451,1.900) -- (4.572,1.868) -- (4.692,1.835) -- (4.812,1.801) -- (4.932,1.766) -- (5.053,1.731) -- (5.173,1.694) -- (5.293,1.657) -- (5.414,1.619) -- (5.534,1.581) -- (5.654,1.542) -- (5.774,1.502) -- (5.895,1.461) -- (6.015,1.421) -- (6.135,1.379) -- (6.255,1.338) -- (6.376,1.296) -- (6.496,1.253) -- (6.616,1.211) -- (6.737,1.168) -- (6.857,1.125) -- (6.977,1.082) -- (7.097,1.039) -- (7.218,0.995) -- (7.338,0.953) -- (7.458,0.910) -- (7.578,0.867) -- (7.699,0.825) -- (7.819,0.784) -- (7.939,0.743) -- (8.059,0.702) -- (8.180,0.662) -- (8.300,0.623);
+\draw[figPrior, line width=1.8pt] (0.000,2.450) -- (8.300,2.450);
+\draw[figPrior, line width=1.8pt] (8.800,2.450) -- (13.600,2.450);
+\node[anchor=south, text=figPrior!70!black] at (4.150,2.480) {$D_4$: an upper bound \cite{BHS12}};
+\node[anchor=north, text=figBlue] at (3.300,1.300) {ruled out below this curve \cite{HMS19}};
+\fill[figProvedPale] (9.800,0.03) rectangle (13.600,2.450);
+\draw[figProvedFill, line width=5pt] (9.800,2.450) -- (13.600,2.450);
+\draw[figProved, line width=1.3pt] (9.800,2.450) -- (13.600,2.450);
+\node[align=center, text=figInk] at (11.700,1.519) {$C_{s,4}$ equals the value\\[1pt]of $D_4$ for all $s\ge s_0$\\[1pt](Theorem~\ref{thm:riesz})};
+\node[text=figProved!80!black] at (11.700,0.392) {below: ruled out};
+\node at (7.75,1.95) {open};
+\draw[figInk, line width=0.6pt] (0,0) -- (0,2.75);
+\draw[figInk] (0,0.000) -- (-0.1,0.000) node[left] {$0$};
+\draw[figInk] (0,1.225) -- (-0.1,1.225) node[left] {$0.5$};
+\draw[figInk] (0,2.450) -- (-0.1,2.450) node[left] {$1$};
+\node[rotate=90, anchor=south] at (-0.75,1.225) {least energy$\,/\,$energy of $D_4$};
+\draw[figInk, line width=0.6pt] (0,0) -- (8.300,0);
+\draw[figInk, line width=0.6pt] (8.800,0) -- (13.600,0);
+\draw[figInk, line width=0.6pt] (8.240,-0.13) -- (8.360,0.13);
+\draw[figInk, line width=0.6pt] (8.740,-0.13) -- (8.860,0.13);
+\draw[figInk] (0.000,0) -- (0.000,-0.1) node[below] {$4$};
+\draw[figInk] (2.075,0) -- (2.075,-0.1) node[below] {$8$};
+\draw[figInk] (4.150,0) -- (4.150,-0.1) node[below] {$16$};
+\draw[figInk] (6.225,0) -- (6.225,-0.1) node[below] {$32$};
+\draw[figInk] (8.300,0) -- (8.300,-0.1) node[below] {$64$};
+\node[anchor=north] at (4.150,-0.55) {exponent $s$ of the potential $r^{-s}$ in $\mathbb{R}^4$};
+\draw[figInk] (9.800,0) -- (9.800,-0.1) node[below, align=center] {$s_0$\\(not computed)};
+\end{scope}
+\end{tikzpicture}
+\caption{Riesz energy in $\bR^4$. The constant $C_{s,4}$ is the least energy per particle at density one, and $2^{s/4}\zeta_{D_4}(s)$ with $\zeta_{D_4}(s) = \sum_{v \in D_4 \setminus \{0\}} |v|^{-s}$ is the energy per particle of $D_4$ scaled to density one. For each exponent $s$, the vertical axis shows the possible values of their quotient. \textbf{(a)}~Previously known: the lattice gives an upper bound~\cite{BHS12}, and Hardin, Michaels, and Saff~\cite[Theorem~1.4]{HMS19} gave the lower bound shown in blue. These two bounds leave the gray region open. In the range drawn, it grows with $s$. Beyond the cut in the axis the blue curve, which tends to $0$, is not drawn. \textbf{(b)}~New: for all $s \ge s_0$ the constant is equal to the value of $D_4$. The place of $s_0$ is only symbolic, as in Figure~\ref{fig:gauss}.}
+\label{fig:riesz}
+\end{figure}
+
+A basic test case is the Gaussian core model, in which point particles in $\bR^d$ repel each other with the pair potential $e^{-\pi r^2}$. This potential approximates the effective repulsion between two polymers~\cite{CK08}. A \emph{ground state} of the model is a configuration with the least energy per particle among all configurations of the same density. The density must be prescribed, because particles that repel each other would otherwise move arbitrarily far apart. In 2008, Torquato and Stillinger~\cite{TS08} stated a conjecture on the ground states in dimensions $2 \le d \le 8$ and $d = 24$: at low density a ground state should be the lattice of the densest known sphere packing, and at high density its reciprocal lattice. Cohn and Kumar~\cite{CK08} disproved this for $d = 5$ and $d = 7$. For $d = 4$, both the packing lattice and its reciprocal are, up to rotation and scaling, the root lattice
+\begin{equation}\label{eq:D4-def}
+D_4 = \left\{ z \in \bZ^4 : \sum_{i=1}^4 z_i \equiv 0 \pmod{2} \right\},
+\end{equation}
+so in this dimension the conjecture says that $D_4$ is a ground state at every density. Cohn and Kumar~\cite{CK08} listed this question as one of three open problems on the Gaussian core model. There was reason for doubt: for some Gaussian potentials, the $24$ nearest neighbors of a point of $D_4$ do not have the least energy among $24$ points on a sphere~\cite{CCEK07}. In the simulations of Cohn, Kumar, and Sch\"urmann~\cite{CKS09}, however, the lattice $D_4$ appeared at all densities.
+
+We prove the conjecture in dimension $4$ at low density.
+
+\begin{mainresult}
+There is a density $\rho_0 > 0$ with the following property. Let $0 < \rho \le \rho_0$, let $\Lambda_\rho$ be the copy of $D_4$ scaled to density $\rho$, and let $\Lambda \subset \bR^4$ be any locally finite set of density $\rho$. Then
+\[
+\liminf_{t \to \infty} \frac{1}{\#(\Lambda \cap B_t(0))} \sum_{\substack{x, y \in \Lambda \cap B_t(0) \\ x \ne y}} e^{-\pi |x-y|^2} \;\ge\; \sum_{v \in \Lambda_\rho \setminus \{0\}} e^{-\pi |v|^2} ,
+\]
+and the right side is the energy per particle of $\Lambda_\rho$. Up to rigid motions, $\Lambda_\rho$ is the only periodic set of density $\rho$ for which equality holds.
+\end{mainresult}
+
+\begin{table}[t!]
+\centering
+\caption{The results of this paper compared with what was known for $D_4$ in dimension $4$.}
+\label{tab:summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright}p{0.19\textwidth}>{\raggedright}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+ & Previously known & This paper \\
+\midrule
+Gaussian core model & $D_4$ is the best lattice at every density~\cite{LW26}; lower bounds for all configurations~\cite{CC18,HMS19} & $D_4$ is a ground state among all configurations, and the only periodic one, for $\rho \le \rho_0$ (Theorem~\ref{thm:cryst}) \\
+Riesz energy, $s > 4$ & $C_{s,4} \le 2^{s/4}\zeta_{D_4}(s)$~\cite{BHS12}; lower bounds~\cite{HMS19} & $C_{s,4} = 2^{s/4}\zeta_{D_4}(s)$ for $s \ge s_0$ (Theorem~\ref{thm:riesz}) \\
+Lennard--Jones potential & $D_4$ is the best lattice for large exponents~\cite{BP19}; crystallization in the plane for similar potentials~\cite{The06} & For $s \ge s_1$, a scaled $D_4$ is the only periodic ground state, and the least energy of $N$ free particles is known up to a surface term of exact order $N^{3/4}$ (Theorem~\ref{thm:lj}) \\
+Stability of the crystal & Locally optimal among lattices~\cite{SS06} and among periodic sets~\cite{CS12} & For the steep potentials of this paper, every change of finitely many particles that keeps their number raises the energy (Corollary~\ref{cor:stability}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent This is part of Theorem~\ref{thm:cryst}, which also says that a stationary point process with the least energy is almost surely equal to $\Lambda_\rho$ up to a rigid motion. When the density is low, the distance between neighbors is large compared with the range of the Gaussian, and there the potential is steep. We use only this steepness, monotonicity, and convexity beyond the nearest-neighbor distance. Our theorem therefore holds for a whole class of repulsive potentials. In particular, the class contains the Riesz potentials $r^{-s}$ for all sufficiently large $s$, say $s \ge s_0$. At low density the theorem also covers the exponential potential $e^{-r}$, which Torquato and Stillinger include in their conjecture. Figures~\ref{fig:gauss} and~\ref{fig:riesz} and Table~\ref{tab:summary} compare our results with what was known before.
+
+The same method has three further consequences.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Riesz energy.} The least energy of $N$ points on a compact $4$-rectifiable set $A$ of positive measure grows like $C_{s,4}\,\cH^4(A)^{-s/4} N^{1+s/4}$ when $s > 4$, where the constant $C_{s,4}$ does not depend on $A$~\cite{BHS08,HS05}. This constant is also the least energy per particle of an infinite configuration of density one~\cite[Proposition~3.1]{HLSS18}. Brauchart, Hardin, and Saff~\cite[Conjecture~2]{BHS12} conjectured that $C_{s,4} = 2^{s/4}\zeta_{D_4}(s)$. We prove this for all $s \ge s_0$, and on the unit cube we show that the next term has the exact order $N^{-1/4}$ relative to the first (Theorem~\ref{thm:riesz}). In the limit $s \to \infty$, the $s$-th root of $C_{s,4}$ depends only on the largest density of a sphere packing~\cite{BHS12}. What is new here is the exact value at finite $s$.
+\item \emph{Lennard--Jones clusters.} Theil~\cite{The06} proved crystallization in the plane for a class of potentials similar to the Lennard--Jones potential, and Flatley and Theil~\cite{FT15} proved it in dimension $3$ with an additional three-body term. In dimension $4$, B\'etermin and Petrache~\cite[Theorem~1.13]{BP19} proved that $D_4$ is the best lattice for Lennard--Jones potentials with large exponents. For the potentials $r^{-2s} - 2r^{-s}$ with $s$ sufficiently large, say $s \ge s_1$, we show that a scaled copy of $D_4$ is the only periodic ground state, and we determine the least energy of $N$ free particles up to a surface term of exact order $N^{3/4}$ (Theorem~\ref{thm:lj}).
+\item \emph{Stability.} For all these potentials, moving finitely many particles of the crystal to other positions raises the energy (Corollary~\ref{cor:stability}).
+\end{itemize}
+We prove that the thresholds $\rho_0$, $s_0$, and $s_1$ exist, but we do not compute them, because some of our constants come from compactness arguments. In dimension $4$, the conjecture remains open at moderate and high density.
+
+For soft potentials, $D_4$ was known until now to be optimal only against restricted classes of competitors. Sarnak and Str\"ombergsson~\cite{SS06} proved that it is a strict local minimum among lattices, and Luo and Wei~\cite{LW26} proved that it is the best lattice at every density. Coulangeon and Sch\"urmann~\cite[Theorem~4.6]{CS12} showed that it is also locally optimal among periodic sets, for every completely monotone function of the squared distance. Against arbitrary configurations, the main tool is linear programming. In dimensions $8$ and $24$ the linear programming bounds are sharp, and Cohn, Kumar, Miller, Radchenko, and Viazovska~\cite{CKMRV22} used them to prove that $E_8$ and the Leech lattice are ground states at every density, as conjectured in~\cite{CK07}. In dimension $4$, this approach already fails for hard spheres. By a theorem of R.~Li~\cite[Theorem~7.1]{RLi22}, the Cohn--Elkies bound~\cite{CE03} on the center density is strictly above $0.12914$, whereas the center density of $D_4$ is $0.125$. The explicit linear programming bounds for the energy~\cite{CC18,HMS19} become weaker and weaker as the potential becomes steeper, as the blue curves in Figures~\ref{fig:gauss} and~\ref{fig:riesz} show.
+
+We start from sphere packing instead. With a very steep repulsion, particles behave almost like hard spheres, and K.~Li~\cite{Li26} proved in December 2026 that $D_4$ gives the densest sphere packing in $\bR^4$. We use the volume inequality of~\cite{Li26} in its local form (Propositions~2.1, 3.1, 4.1, and~5.1). This inequality builds on the uniqueness of the $D_4$ root system as a kissing configuration~\cite{dLLM24}, and its proof rests on certificates checked by computer in exact arithmetic. Our own arguments need no computer calculation. Theorem~\ref{thm:lj} uses only Proposition~2.1 and \S 6.2 of~\cite{Li26}.
+
+
+\subsection*{Idea of the proof}
+
+We rescale so that the density is $1/8$. Low density then means that the potential is steep, since the Gaussian $e^{-\pi r^2}$ becomes $e^{-a r^2}$ with $a$ large. We work with a copy $H$ of $D_4$ in which nearest neighbors have distance $2$. The balls of radius $\sqrt{2}$ around the points of $H$ then just cover $\bR^4$. For a finite set $X$, we therefore study the sum
+\[
+\sum_{\substack{x,y\in X\\ x\ne y}} V(|x-y|) \;+\; P\,\Bigl|\,\bigcup_{x\in X} B_{\sqrt2}(x)\Bigr| ,
+\]
+where $P$ is the pressure at which $H$ is in equilibrium. Theorem~\ref{thm:pressure} says that this sum is at least $|X|$ times the corresponding value per particle in the crystal, plus an extra positive term for every deviation from the crystal. The theorems on repulsive potentials follow when we apply this inequality to large balls and cubes, whose boundaries contribute only terms of lower order.
+
+\begin{figure}[t!]
+\centering
+\definecolor{ideaInk}{HTML}{111827}
+\definecolor{ideaBadDot}{HTML}{B45309}
+\definecolor{ideaBad}{HTML}{F5C242}
+\definecolor{ideaQuiet}{HTML}{E0F2FE}
+\definecolor{ideaPath}{HTML}{1D4ED8}
+\begin{tikzpicture}[font=\footnotesize, ideaLabel/.style={fill=white, inner sep=1.2pt, rounded corners=1pt}]
+\fill[ideaQuiet] (3.40,2.70) circle (2.15);
+\fill[ideaBad] (3.40,2.70) circle (1.55);
+\draw[ideaInk!55, densely dashed, line width=0.5pt] (3.40,2.70) circle (0.95);
+\draw[ideaInk!55, densely dashed, line width=0.5pt] (3.40,2.70) circle (1.55);
+\draw[ideaInk!55, densely dashed, line width=0.5pt] (3.40,2.70) circle (2.15);
+\draw[ideaInk, line width=1.0pt] (3.40,2.70) circle (1.85);
+\fill[ideaInk] (0.641,0.148) circle (0.045);
+\fill[ideaInk] (1.274,0.112) circle (0.045);
+\fill[ideaInk] (1.856,0.085) circle (0.045);
+\fill[ideaInk] (2.488,0.086) circle (0.045);
+\fill[ideaInk] (3.131,0.136) circle (0.045);
+\fill[ideaInk] (3.686,0.111) circle (0.045);
+\fill[ideaInk] (4.313,0.098) circle (0.045);
+\fill[ideaInk] (4.952,0.154) circle (0.045);
+\fill[ideaInk] (5.599,0.149) circle (0.045);
+\fill[ideaInk] (6.165,0.114) circle (0.045);
+\fill[ideaInk] (6.801,0.091) circle (0.045);
+\fill[ideaInk] (7.462,0.148) circle (0.045);
+\fill[ideaInk] (8.092,0.134) circle (0.045);
+\fill[ideaInk] (8.655,0.095) circle (0.045);
+\fill[ideaInk] (9.265,0.123) circle (0.045);
+\fill[ideaInk] (9.905,0.152) circle (0.045);
+\fill[ideaInk] (10.573,0.109) circle (0.045);
+\fill[ideaInk] (11.161,0.155) circle (0.045);
+\fill[ideaInk] (11.749,0.103) circle (0.045);
+\fill[ideaInk] (12.435,0.125) circle (0.045);
+\fill[ideaInk] (13.047,0.098) circle (0.045);
+\fill[ideaInk] (13.605,0.117) circle (0.045);
+\fill[ideaInk] (0.277,0.646) circle (0.045);
+\fill[ideaInk] (0.965,0.656) circle (0.045);
+\fill[ideaInk] (1.553,0.622) circle (0.045);
+\fill[ideaInk] (2.149,0.685) circle (0.045);
+\fill[ideaInk] (2.782,0.623) circle (0.045);
+\fill[ideaInk] (3.428,0.627) circle (0.045);
+\fill[ideaInk] (4.028,0.622) circle (0.045);
+\fill[ideaInk] (4.635,0.625) circle (0.045);
+\fill[ideaInk] (5.255,0.625) circle (0.045);
+\fill[ideaInk] (5.889,0.622) circle (0.045);
+\fill[ideaInk] (6.476,0.649) circle (0.045);
+\fill[ideaInk] (7.148,0.627) circle (0.045);
+\fill[ideaInk] (7.715,0.659) circle (0.045);
+\fill[ideaInk] (8.373,0.692) circle (0.045);
+\fill[ideaInk] (8.997,0.691) circle (0.045);
+\fill[ideaInk] (9.630,0.685) circle (0.045);
+\fill[ideaInk] (10.239,0.691) circle (0.045);
+\fill[ideaInk] (13.314,0.688) circle (0.045);
+\fill[ideaInk] (0.585,1.194) circle (0.045);
+\fill[ideaInk] (1.259,1.165) circle (0.045);
+\fill[ideaInk] (1.827,1.205) circle (0.045);
+\fill[ideaInk] (2.516,1.192) circle (0.045);
+\fill[ideaInk] (3.116,1.228) circle (0.045);
+\fill[ideaInk] (3.706,1.159) circle (0.045);
+\fill[ideaInk] (4.305,1.198) circle (0.045);
+\fill[ideaInk] (4.964,1.159) circle (0.045);
+\fill[ideaInk] (5.545,1.193) circle (0.045);
+\fill[ideaInk] (6.179,1.166) circle (0.045);
+\fill[ideaInk] (6.849,1.213) circle (0.045);
+\fill[ideaInk] (7.456,1.163) circle (0.045);
+\fill[ideaInk] (8.084,1.168) circle (0.045);
+\fill[ideaInk] (9.909,1.227) circle (0.045);
+\fill[ideaInk] (10.564,1.169) circle (0.045);
+\fill[ideaInk] (13.674,1.187) circle (0.045);
+\fill[ideaInk] (0.345,1.730) circle (0.045);
+\fill[ideaInk] (0.924,1.696) circle (0.045);
+\fill[ideaInk] (1.537,1.698) circle (0.045);
+\fill[ideaInk] (2.147,1.760) circle (0.045);
+\fill[ideaInk] (2.840,1.718) circle (0.045);
+\fill[ideaInk] (3.418,1.664) circle (0.045);
+\fill[ideaInk] (4.013,1.779) circle (0.045);
+\fill[ideaInk] (4.639,1.766) circle (0.045);
+\fill[ideaInk] (5.259,1.764) circle (0.045);
+\fill[ideaInk] (5.885,1.765) circle (0.045);
+\fill[ideaInk] (6.542,1.716) circle (0.045);
+\fill[ideaInk] (7.138,1.765) circle (0.045);
+\fill[ideaInk] (7.755,1.765) circle (0.045);
+\fill[ideaInk] (8.351,1.760) circle (0.045);
+\fill[ideaInk] (8.979,1.698) circle (0.045);
+\fill[ideaInk] (10.863,1.698) circle (0.045);
+\fill[ideaInk] (11.500,1.713) circle (0.045);
+\fill[ideaInk] (12.113,1.704) circle (0.045);
+\fill[ideaInk] (12.682,1.751) circle (0.045);
+\fill[ideaInk] (13.359,1.751) circle (0.045);
+\fill[ideaInk] (13.935,1.699) circle (0.045);
+\fill[ideaInk] (0.616,2.303) circle (0.045);
+\fill[ideaInk] (1.275,2.273) circle (0.045);
+\fill[ideaInk] (1.843,2.301) circle (0.045);
+\fill[ideaInk] (2.500,2.326) circle (0.045);
+\fill[ideaInk] (4.387,2.305) circle (0.045);
+\fill[ideaInk] (4.977,2.300) circle (0.045);
+\fill[ideaInk] (5.547,2.281) circle (0.045);
+\fill[ideaInk] (8.664,2.237) circle (0.045);
+\fill[ideaInk] (9.316,2.299) circle (0.045);
+\fill[ideaInk] (9.902,2.298) circle (0.045);
+\fill[ideaInk] (11.804,2.242) circle (0.045);
+\fill[ideaInk] (12.386,2.236) circle (0.045);
+\fill[ideaInk] (12.985,2.265) circle (0.045);
+\fill[ideaInk] (13.606,2.274) circle (0.045);
+\fill[ideaInk] (0.342,2.790) circle (0.045);
+\fill[ideaInk] (0.947,2.835) circle (0.045);
+\fill[ideaInk] (1.515,2.803) circle (0.045);
+\fill[ideaInk] (2.191,2.763) circle (0.045);
+\fill[ideaBadDot] (2.911,2.798) circle (0.070);
+\fill[ideaBadDot] (3.315,2.982) circle (0.070);
+\fill[ideaBadDot] (4.059,2.918) circle (0.070);
+\fill[ideaInk] (4.695,2.807) circle (0.045);
+\fill[ideaInk] (5.279,2.839) circle (0.045);
+\fill[ideaInk] (5.866,2.830) circle (0.045);
+\fill[ideaInk] (8.339,2.821) circle (0.045);
+\fill[ideaInk] (9.008,2.834) circle (0.045);
+\fill[ideaInk] (9.581,2.824) circle (0.045);
+\fill[ideaInk] (10.248,2.775) circle (0.045);
+\fill[ideaInk] (10.881,2.821) circle (0.045);
+\fill[ideaInk] (12.727,2.774) circle (0.045);
+\fill[ideaInk] (13.341,2.771) circle (0.045);
+\fill[ideaInk] (0.595,3.317) circle (0.045);
+\fill[ideaInk] (1.263,3.368) circle (0.045);
+\fill[ideaInk] (1.825,3.351) circle (0.045);
+\fill[ideaInk] (2.495,3.291) circle (0.045);
+\fill[ideaBadDot] (2.999,3.368) circle (0.070);
+\fill[ideaBadDot] (3.751,3.243) circle (0.070);
+\fill[ideaInk] (4.391,3.332) circle (0.045);
+\fill[ideaInk] (4.975,3.309) circle (0.045);
+\fill[ideaInk] (5.611,3.325) circle (0.045);
+\fill[ideaInk] (6.183,3.311) circle (0.045);
+\fill[ideaInk] (6.841,3.370) circle (0.045);
+\fill[ideaInk] (7.405,3.338) circle (0.045);
+\fill[ideaInk] (8.094,3.333) circle (0.045);
+\fill[ideaInk] (8.713,3.354) circle (0.045);
+\fill[ideaInk] (9.266,3.333) circle (0.045);
+\fill[ideaInk] (9.923,3.377) circle (0.045);
+\fill[ideaInk] (10.560,3.370) circle (0.045);
+\fill[ideaInk] (11.141,3.371) circle (0.045);
+\fill[ideaInk] (11.814,3.349) circle (0.045);
+\fill[ideaInk] (12.405,3.376) circle (0.045);
+\fill[ideaInk] (13.014,3.376) circle (0.045);
+\fill[ideaInk] (13.675,3.346) circle (0.045);
+\fill[ideaInk] (0.333,3.852) circle (0.045);
+\fill[ideaInk] (0.897,3.868) circle (0.045);
+\fill[ideaInk] (1.572,3.905) circle (0.045);
+\fill[ideaInk] (2.168,3.914) circle (0.045);
+\fill[ideaInk] (2.828,3.898) circle (0.045);
+\fill[ideaInk] (3.380,3.917) circle (0.045);
+\fill[ideaInk] (4.062,3.851) circle (0.045);
+\fill[ideaInk] (4.686,3.876) circle (0.045);
+\fill[ideaInk] (5.295,3.854) circle (0.045);
+\fill[ideaInk] (5.917,3.900) circle (0.045);
+\fill[ideaInk] (6.524,3.911) circle (0.045);
+\fill[ideaInk] (7.118,3.911) circle (0.045);
+\fill[ideaInk] (7.729,3.906) circle (0.045);
+\fill[ideaInk] (8.359,3.912) circle (0.045);
+\fill[ideaInk] (9.008,3.909) circle (0.045);
+\fill[ideaInk] (9.632,3.905) circle (0.045);
+\fill[ideaInk] (10.240,3.845) circle (0.045);
+\fill[ideaInk] (10.816,3.886) circle (0.045);
+\fill[ideaInk] (11.471,3.914) circle (0.045);
+\fill[ideaInk] (12.055,3.874) circle (0.045);
+\fill[ideaInk] (12.678,3.864) circle (0.045);
+\fill[ideaInk] (13.299,3.895) circle (0.045);
+\fill[ideaInk] (13.945,3.913) circle (0.045);
+\fill[ideaInk] (0.588,4.401) circle (0.045);
+\fill[ideaInk] (1.273,4.428) circle (0.045);
+\fill[ideaInk] (1.829,4.399) circle (0.045);
+\fill[ideaInk] (2.450,4.398) circle (0.045);
+\fill[ideaInk] (3.107,4.380) circle (0.045);
+\fill[ideaInk] (3.756,4.412) circle (0.045);
+\fill[ideaInk] (4.317,4.442) circle (0.045);
+\fill[ideaInk] (4.930,4.398) circle (0.045);
+\fill[ideaInk] (5.614,4.409) circle (0.045);
+\fill[ideaInk] (6.231,4.431) circle (0.045);
+\fill[ideaInk] (6.798,4.442) circle (0.045);
+\fill[ideaInk] (7.468,4.394) circle (0.045);
+\fill[ideaInk] (8.067,4.381) circle (0.045);
+\fill[ideaInk] (8.715,4.417) circle (0.045);
+\fill[ideaInk] (9.278,4.443) circle (0.045);
+\fill[ideaInk] (9.888,4.430) circle (0.045);
+\fill[ideaInk] (10.571,4.400) circle (0.045);
+\fill[ideaInk] (11.184,4.441) circle (0.045);
+\fill[ideaInk] (11.746,4.406) circle (0.045);
+\fill[ideaInk] (12.365,4.420) circle (0.045);
+\fill[ideaInk] (13.004,4.384) circle (0.045);
+\fill[ideaInk] (13.651,4.382) circle (0.045);
+\fill[ideaInk] (0.305,4.987) circle (0.045);
+\fill[ideaInk] (0.933,4.918) circle (0.045);
+\fill[ideaInk] (1.517,4.942) circle (0.045);
+\fill[ideaInk] (2.136,4.945) circle (0.045);
+\fill[ideaInk] (2.825,4.953) circle (0.045);
+\fill[ideaInk] (3.443,4.965) circle (0.045);
+\fill[ideaInk] (4.003,4.975) circle (0.045);
+\fill[ideaInk] (4.636,4.920) circle (0.045);
+\fill[ideaInk] (5.291,4.924) circle (0.045);
+\fill[ideaInk] (5.855,4.949) circle (0.045);
+\fill[ideaInk] (7.751,4.987) circle (0.045);
+\fill[ideaInk] (8.384,4.920) circle (0.045);
+\fill[ideaInk] (9.016,4.976) circle (0.045);
+\fill[ideaInk] (9.621,4.919) circle (0.045);
+\fill[ideaInk] (10.243,4.920) circle (0.045);
+\fill[ideaInk] (10.878,4.931) circle (0.045);
+\fill[ideaInk] (11.476,4.987) circle (0.045);
+\fill[ideaInk] (12.057,4.965) circle (0.045);
+\fill[ideaInk] (12.733,4.979) circle (0.045);
+\fill[ideaInk] (13.364,4.945) circle (0.045);
+\fill[ideaInk] (13.915,4.957) circle (0.045);
+\draw[ideaPath, line width=1.5pt, -{Stealth[length=2.2mm]}, shorten >=1.8pt, shorten <=1.8pt] (8.652,1.173) -- (9.320,1.223);
+\draw[ideaPath, line width=1.5pt, -{Stealth[length=2.2mm]}, shorten >=1.8pt, shorten <=1.8pt] (9.320,1.223) -- (9.645,1.733);
+\draw[ideaPath, line width=1.5pt, -{Stealth[length=2.2mm]}, shorten >=1.8pt, shorten <=1.8pt] (9.645,1.733) -- (10.265,1.730);
+\draw[ideaPath, line width=1.5pt, -{Stealth[length=2.2mm]}, shorten >=1.8pt, shorten <=1.8pt] (10.265,1.730) -- (10.538,2.233);
+\draw[ideaPath, line width=1.5pt, -{Stealth[length=2.2mm]}, shorten >=1.8pt, shorten <=1.8pt] (10.538,2.233) -- (11.177,2.237);
+\draw[ideaPath, line width=1.5pt, -{Stealth[length=2.2mm]}, shorten >=1.8pt, shorten <=1.8pt] (11.177,2.237) -- (11.460,2.838);
+\draw[ideaPath, line width=1.5pt, -{Stealth[length=2.2mm]}, shorten >=1.8pt, shorten <=1.8pt] (11.460,2.838) -- (12.072,2.775);
+\draw[ideaInk, densely dashed, line width=0.8pt] (8.652,1.173) -- (12.072,2.775);
+\fill[ideaPath] (8.652,1.173) circle (0.075);
+\fill[ideaPath] (9.320,1.223) circle (0.075);
+\fill[ideaPath] (9.645,1.733) circle (0.075);
+\fill[ideaPath] (10.265,1.730) circle (0.075);
+\fill[ideaPath] (10.538,2.233) circle (0.075);
+\fill[ideaPath] (11.177,2.237) circle (0.075);
+\fill[ideaPath] (11.460,2.838) circle (0.075);
+\fill[ideaPath] (12.072,2.775) circle (0.075);
+\node[ideaLabel, anchor=north east] at (8.612,1.133) {$p$};
+\node[ideaLabel, anchor=south west] at (12.112,2.815) {$q$};
+\draw[ideaInk, line width=0.5pt] (3.85,3.20) -- (6.05,4.72);
+\node[ideaLabel, anchor=west] at (6.05,4.75) {bad points};
+\draw[ideaInk, line width=0.5pt] (5.25,2.65) -- (6.05,2.55);
+\node[ideaLabel, anchor=west, align=left] at (6.05,2.5) {the cut is here};
+\node[ideaLabel, anchor=west, align=left] at (10.85,0.98) {good region:\\ nearly the lattice};
+\end{tikzpicture}
+\caption{The idea of the proof, drawn in the plane with the triangular lattice in place of $D_4$. Left: the bad points are cut out together with several layers around them. Right: in the good region a path of nearest neighbors joins two distant particles $p$ and $q$. To first order, the strains along such paths determine how the distance between $p$ and $q$ differs from its value in the lattice, once we average over the symmetries.}
+\label{fig:idea}
+\end{figure}
+
+First we cut out the bad points (Figure~\ref{fig:idea}, left). If two points are noticeably closer than $2$, the steep repulsion pays for the removal of one of them. After a tiny dilation, the remaining points are the centers of a sphere packing. Li's inequality assigns to each remaining point $p$ a deficit $w_p \ge 0$, which vanishes only if $p$ has $24$ neighbors that form a regular $24$-cell. If the deficit is small, the neighbors nearly form such a cell, and the cells of adjacent points fit together (Section~\ref{sec:pruning}). The points with a larger deficit, together with the layers of points around them, take up more volume than the same number of points in the crystal, and the pressure turns this extra volume into a positive cost. We cut along a layer whose points have a much smaller total deficit than the points inside it, so the cut costs almost nothing (Section~\ref{sec:sectors}).
+
+In the good region, the distance between neighbors is $2 + u$ with a small strain $u$. Let $T$ be the sum of these strains over all ordered pairs of neighbors. Up to quadratic errors, the volume then grows by $\frac23 T$, and the nearest-neighbor energy falls by $D\,T$, where $D = -V'(2)$ (Section~\ref{sec:voronoi}). When the volume is multiplied by the pressure $P$, these two terms almost cancel, but not completely. Since $T$ can be much larger than the sum of the squared strains, even a small multiple of $T$ would ruin the estimate.
+
+The missing part comes from the distant pairs, and this is the main new step (Section~\ref{sec:shells}). Every vector $v \in H$ is a sum of steps between nearest neighbors, so two distant particles are joined by a path of neighbors (Figure~\ref{fig:idea}, right). To first order, their distance changes by a sum of contributions from the strains along the path and from the small rotations between the local lattice frames. We average over all $1152$ symmetries of $H$ and sum over all particles. Then the rotations drop out, and up to quadratic errors the distances of all pairs that correspond to $v$ grow, in total, by $\frac{|v|}{48}\,T$. Together, the linear terms give
+\[
+T\,\Bigl(\,\frac{1}{48}\sum_{v\in H\setminus\{0\}} |v|\,V'(|v|) \;+\; \frac23 P\Bigr) = 0 ,
+\]
+because $P = -\frac{1}{32}\sum_{v} |v|\,V'(|v|)$ is exactly the equilibrium pressure. Only quadratic terms are left. Their sum is positive, because the curvature of $V$ near distance $2$ is large enough, compared with the force $D$, to outweigh all quadratic errors.
+
+For Lennard--Jones potentials, the same argument works without pressure, and no volume inequality is needed. In this case the scale of the lattice is chosen so that $\sum_v |v|\,V'(|v|) = 0$, and the linear terms cancel by themselves (Section~\ref{sec:lj}).
+
+\subsection{Notation and the class of potentials}\label{subsec:notation}
+
+Throughout, $B_r(x)$ denotes the open Euclidean ball of radius $r$ centered at $x$, and $\overline{B}_r(x)$ its closure. We work with the orthogonal image of $\sqrt{2}\,D_4$ at packing scale:
+\begin{equation}\label{eq:H-def}
+H := Q_0(\sqrt{2}\,D_4) = 2\bZ^4 \cup \bigl((1,1,1,1) + 2\bZ^4\bigr) \subset \bR^4,
+\qquad
+Q_0 := \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 & 0 & 0 \\ 1 & -1 & 0 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 1 & -1 \end{pmatrix} \in \Ogrp(4).
+\end{equation}
+Because $Q_0(\sqrt{2}(1,1,0,0)) = (2,0,0,0)$, $Q_0(\sqrt{2}(1,-1,0,0)) = (0,2,0,0)$, and $Q_0(\sqrt{2}(1,0,1,0)) = (1,1,1,1)$, the lattice $H$ is isometric to $\sqrt{2}\,D_4$. It has minimal nonzero vector length $2$, covolume $|H| = \det(H) = 8$, covering radius $\sqrt{2}$, and kissing root shell
+\begin{equation}\label{eq:root-shell}
+R := \{ r \in H : |r| = 2 \} = \{ \pm 2 e_k : 1 \le k \le 4 \} \cup \{ (\pm 1, \pm 1, \pm 1, \pm 1) \}, \qquad |R| = 24.
+\end{equation}
+Its orthogonal symmetry group $\Aut(H) \subset \Ogrp(4)$ is the Weyl group $W(F_4)$ of order $1152$, which acts transitively on $R$. Nonzero squared lengths in $H$ form $4\bZ_{\ge 1}$, so the shell radii $\cL_H := \{ |v| : v \in H \setminus \{0\} \}$ start at $l = 2$ ($n_2 = 24$), $l = \sqrt{8} = 2\sqrt{2}$ ($n_{\sqrt{8}} = 24$), and $l = \sqrt{12}$ ($n_{\sqrt{12}} = 96$); exact shell multiplicities $n_l := \#\{ v \in H : |v| = l \}$ are tabulated in Appendix~\ref{app:shells}, and in general $n_l \le C_H l^2 \log(l+2) \le C_H' l^3$.
+
+For any $C^2$ positive function $V : (0, \infty) \to (0, \infty)$ with $V' < 0$ everywhere on $(0, \infty)$ satisfying $\sum_{v \in H \setminus \{0\}} (V(|v|) + |v|\,|V'(|v|)|) < \infty$, define the ideal ordered per-particle energy $E_*$, first-shell force $D$, and equilibrium pressure $P$ of $H$ by
+\begin{equation}\label{eq:EDP-def}
+E_* := \sum_{v \in H \setminus \{0\}} V(|v|), \qquad D := -V'(2) > 0, \qquad P := -\frac{1}{32} \sum_{v \in H \setminus \{0\}} |v|\, V'(|v|) > 0.
+\end{equation}
+The factor $1/32$ makes $P$ the pressure at which $H$ is in equilibrium: the linear terms in~\eqref{eq:linear-cancel} cancel, and a small dilation of $H$ changes energy plus $P$ times volume only to second order (Appendix~\ref{app:potentials}).
+
+We now state the hypotheses on $V$. Given positive parameters $(\eta, u_0, K, \delta_0)$ with $\eta \in (0, 1/10)$, $K \ge 2$, $u_0 = (4K)^{-1} \le 1/8$, and $\delta_0 \in (0, 1/10)$, we say that $V$ belongs to the steep repulsive class $\cV(\eta, u_0, K, \delta_0)$ if $V \in C^2((0,\infty), (0,\infty))$ satisfies $V' < 0$ on $(0,\infty)$, is convex on $[2,\infty)$, and obeys
+\begin{align}
+2 V\!\left(\frac{2}{1+\eta}\right) &\ge E_* + 8P + D, \label{eq:V-prune} \\
+V(2 + u) &\ge V(2) - D u + K D u^2 \qquad \text{for all } |u| \le u_0, \label{eq:V-quad} \\
+E_* \le \delta_0 D, \qquad \Xi(V) &:= \frac{1}{D} \sum_{\substack{l \in \cL_H \\ l \ge \sqrt{8}}} n_l l^{12}\bigl(V(l) + |V'(l)|\bigr) \le \delta_0. \label{eq:V-tail}
+\end{align}
+Condition~\eqref{eq:V-prune} says that a pair at distance $2/(1+\eta)$ costs more than a whole particle of the crystal, counted with its energy $E_*$ and with its volume $8$ at the pressure $P$. Condition~\eqref{eq:V-quad} says that $V$ is strongly curved around the nearest-neighbor distance $2$, and condition~\eqref{eq:V-tail} says that the energy $E_*$ and the weight of all further shells are small compared with the force $D$. The factor $l^{12}$ pays for the errors that add up along paths of length about $l$ in Section~\ref{sec:shells}. Condition~\eqref{eq:V-tail} also gives $P/D = \frac{3}{2} + O(\delta_0) \in [1, 2]$.
+
+\begin{lemma}[Examples]\label{lem:admissible}
+For every parameter tuple $(\eta, u_0, K, \delta_0)$ with $\eta \in (0, 1/10)$, $K \ge 2$, $u_0 = (4K)^{-1} \le 1/8$, and $\delta_0 \in (0, 1/10)$, there exist finite thresholds $a_0$, $s_0$, $a_0(\beta)$ (for each $\beta \ge 1$), and $\kappa_0$ depending only on $(\eta, u_0, K, \delta_0)$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item every Gaussian potential $V_a(r) = e^{-a r^2}$ with $a \ge a_0$ belongs to $\cV(\eta, u_0, K, \delta_0)$;
+\item every hypersingular Riesz potential $V_s(r) = r^{-s}$ with $s \ge s_0$ belongs to $\cV(\eta, u_0, K, \delta_0)$;
+\item every stretched-exponential potential $e^{-a r^\beta}$ ($\beta \ge 1$, $a \ge a_0(\beta)$) and every Yukawa potential $e^{-\kappa r}/r$ ($\kappa \ge \kappa_0$) belongs to $\cV(\eta, u_0, K, \delta_0)$.
+\end{enumerate}
+\end{lemma}
+
+The proof is in Appendix~\ref{app:potentials}.
+
+\subsection{Main theorems}\label{subsec:main-theorems}
+
+Our main inequality bounds the energy of a finite set $X$, plus the pressure $P$ times a volume, from below by the value in the crystal and an additional term $cD(m + b + Q)$. Here $m$ is the number of points that we delete because they are too close to others, $b$ is the number of bad points, and $Q$ is the sum of the squared strains in the good region. We now define these three numbers.
+
+Fix a small separation parameter $\eta > 0$, a defect threshold $\tau > 0$, a length $L$, a tolerance $\epsilon > 0$, and an integer $J$; all are absolute geometric constants fixed in the order of Appendix~\ref{app:constants}. Given any finite set $X \subset \bR^4$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Let $Z \subseteq X$ be a maximal subset with pairwise distances at least $2/(1+\eta)$, and set $m := |X \setminus Z|$ (the count of close-pair deletions).
+\item Let $Y := (1+\eta)Z$, a packing of minimal separation at least $2$ with labels matched bijectively to $Z$. We need both sets. The packing inequality of~\cite{Li26} requires distance at least $2$ and is applied to $Y$. But the dilation changes every distance by a term of order $\eta$, so in the good region we measure all distances in $Z$. For each $p \in Y$, define the cubic-count deficit of~\cite[Proposition~2.1]{Li26},
+\begin{equation}\label{eq:wp-def}
+w_p := 24 - B_Y(p) = 24 - \sum_{q \in Y \setminus \{p\}} w(|p - q|), \qquad w(d) := \left(\frac{(2\sqrt{2} - d)_+}{2\sqrt{2} - 2}\right)^3.
+\end{equation}
+The weight $w(d)$ is $1$ at distance $2$ and falls to $0$ at distance $2\sqrt2$, so $B_Y(p)$ is a weighted number of neighbors of $p$. By~\cite[Proposition~2.1]{Li26} it is at most $24$, with equality only if the neighbors form a regular $24$-cell. So $w_p \ge 0$ for every $p \in Y$. Let $D_\tau := \{ p \in Y : w_p \ge \tau \}$ be the set of bad (or defective) points, and put $b := |D_\tau|$.
+\item If $b = 0$, put $I_Y := \emptyset$. If $b \ge 1$, let $W_i$ be the sum of $w_p$ over all $p \in Y$ with $\dist(p, D_\tau) \le iL$, choose an integer $j$ with $2 \le j \le J$ and $W_{j+1} - W_{j-1} \le \epsilon W_{j-1}$, and let $I_Y := \{p \in Y : \dist(p, D_\tau) \le jL\}$. Such a $j$ exists by Proposition~\ref{prop:interface-vol}. Put $I_Z := (1+\eta)^{-1} I_Y$, and call $G := Z \setminus I_Z$ the crystalline core. Each $p \in G$ has exactly $24$ nearest neighbors in $Z$, which we label $z_{p+r}$ with $r \in R$ (Lemma~\ref{lem:scaled-star}). The total squared contact strain on $G$ is
+\begin{equation}\label{eq:Q-def}
+Q := \sum_{p \in G} \sum_{r \in R} u_{pr}^2, \qquad u_{pr} := |z_{p+r} - z_p| - 2.
+\end{equation}
+It does not depend on the labels.
+\end{enumerate}
+
+\begin{theorem}[Main inequality]\label{thm:pressure}
+Absolute geometric constants $L, K, \tau, \epsilon, J, \eta, \delta_0, c > 0$ exist (chosen in this order, with $u_0 = (4K)^{-1}$) such that every $V \in \cV(\eta, u_0, K, \delta_0)$ and every finite set $X \subset \bR^4$ satisfy
+\begin{equation}\label{eq:pressure-main}
+\sum_{\substack{x, y \in X \\ x \neq y}} V(|x - y|) + P \left( \left| \bigcup_{x \in X} B_{\sqrt{2}}(x) \right| - 8 |X| \right) \ge |X| E_* + c D (m + b + Q).
+\end{equation}
+In particular, \eqref{eq:pressure-main} holds for $V_a(r) = e^{-a r^2}$ whenever $a \ge a_0$, and for $V_s(r) = r^{-s}$ whenever $s \ge s_0$.
+\end{theorem}
+
+The inequality holds for every choice of $Z$ and $j$ made above. The proof is completed in \S\ref{subsec:complete-thm1}.
+
+We now state what follows from Theorem~\ref{thm:pressure}. For a locally finite set $\Lambda \subset \bR^4$, define its lower and upper densities
+\[
+\underline{\rho}(\Lambda) := \liminf_{\cR \to \infty} \frac{\#(\Lambda \cap B_{\cR}(0))}{|B_{\cR}(0)|}, \qquad \overline{\rho}(\Lambda) := \limsup_{\cR \to \infty} \frac{\#(\Lambda \cap B_{\cR}(0))}{|B_{\cR}(0)|}.
+\]
+ Its lower limiting per-particle ordered energy is
+\begin{equation}\label{eq:lower-E}
+\underline{E}_V(\Lambda) := \liminf_{\cR \to \infty} \frac{1}{\#(\Lambda \cap B_{\cR}(0))} \sum_{\substack{x, y \in \Lambda \cap B_{\cR}(0) \\ x \neq y}} V(|x - y|),
+\end{equation}
+and its upper limiting per-particle ordered energy $\overline{E}_V(\Lambda)$ is defined identically with $\limsup$ in place of $\liminf$.
+
+\begin{theorem}[Ground states]\label{thm:cryst}
+Let $V \in \cV(\eta, u_0, K, \delta_0)$ be as in Theorem~\ref{thm:pressure}.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(All configurations.)} Every locally finite set $\Lambda \subset \bR^4$ with $\underline{\rho}(\Lambda) \ge 1/8$ obeys $\underline{E}_V(\Lambda) \ge E_*$. If only $\overline{\rho}(\Lambda) \ge 1/8$, then $\overline{E}_V(\Lambda) \ge E_*$. Equality holds for every rigid motion of $H$. Rescaling by $x \mapsto t x$ with $t := (8\rho)^{-1/4}$, $a := \pi t^2$, and $\rho_0 := (\pi/a_0)^2/8$ yields the Gaussian case: for $V(r) = e^{-\pi r^2}$ and every $\rho \in (0, \rho_0]$, scaled $D_4$ of density $\rho$ minimizes lower limiting energy among all locally finite sets of lower density at least $\rho$.
+\item \emph{(Periodic configurations.)} Every periodic configuration $\Lambda \subset \bR^4$ of density $1/8$ with $\underline{E}_V(\Lambda) = E_*$ is a rigid motion of $H$.
+\item \emph{(Stationary processes.)} Let $\Phi$ be any translation-invariant simple point process in $\bR^4$ of intensity $1/8$, without assuming ergodicity. Then its Palm energy $\bE_0\bigl[\sum_{x \in \Phi \setminus \{0\}} V(|x|)\bigr]$ is at least $E_*$, and if it equals $E_*$, then $\Phi$ is supported almost surely on the rigid-motion orbit of $H$.
+\end{enumerate}
+\end{theorem}
+
+The same rescaling covers the exponential potential. For $V(r) = e^{-r}$ and every density $\rho \le a_0(1)^{-4}/8$, with $a_0(1)$ from Lemma~\ref{lem:admissible}, all three parts hold for the scaled copy of $D_4$ of density $\rho$.
+
+For a compact set $A \subset \bR^{d'}$ ($d' \ge 4$) and $s > 0$, define the minimal $N$-point Riesz $s$-energy
+\begin{equation}\label{eq:riesz-def}
+\cE_s(A; N) := \inf_{\substack{\omega_N = \{x_1, \dots, x_N\} \subset A \\ x_i \text{ distinct}}} \sum_{1 \le i \neq j \le N} |x_i - x_j|^{-s}.
+\end{equation}
+We also consider symmetric CPD-weights $w : A \times A \to [0, \infty]$ in the sense of~\cite[\S 1]{BHS08}. Namely, $w$ is continuous on $A \times A$ at $\cH^4$-almost every point of the diagonal $D(A) = \{(x, x) : x \in A\}$, bounded strictly away from zero on some relative neighborhood of $D(A)$, and bounded on every closed subset disjoint from $D(A)$. Set $\cE_s^w(A; N) := \inf_{\omega_N \subset A} \sum_{i \neq j} w(x_i, x_j) |x_i - x_j|^{-s}$. Writing $\zeta_{D_4}(s) := \sum_{v \in D_4 \setminus \{0\}} |v|^{-s}$ for the Epstein zeta function of $D_4$ (covolume $|D_4| = 2$), the scale-invariant lattice constant is
+\begin{equation}\label{eq:riesz-const}
+|D_4|^{s/4} \zeta_{D_4}(s) = 2^{s/4} \zeta_{D_4}(s) = 8^{s/4} \zeta_H(s).
+\end{equation}
+
+\begin{theorem}[The Riesz constant for large $s$]\label{thm:riesz}
+Let $s_0$ be the finite threshold of Lemma~\ref{lem:admissible} and Theorem~\ref{thm:pressure}. For every finite $s \ge s_0$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Unit cube.)} There exist constants $0 < c_s \le C_s < \infty$, with explicit $c_s = 2^{-(s+3)/4}$, such that for every integer $N \ge 2$,
+\begin{equation}\label{eq:cube-deficit}
+-C_s\, N^{-1/4} \le \frac{\cE_s([0, 1]^4; N)}{N^{1 + s/4}} - 2^{s/4} \zeta_{D_4}(s) \le -c_s\, N^{-1/4}.
+\end{equation}
+Thus $C_{s,4} = |D_4|^{s/4}\zeta_{D_4}(s) = 2^{s/4}\zeta_{D_4}(s)$.
+\item \emph{(Rectifiable sets and weights.)} Let $A \subset \bR^{d'}$ ($d' \ge 4$) be any compact $4$-rectifiable set (the image of a bounded subset of $\bR^4$ under a Lipschitz map, as in~\cite[\S 2]{BHS08}, including every compact smooth $4$-manifold such as $S^4$) with $0 < \cH^4(A) < \infty$, where $\cH^4$ is normalized so that $\cH^4([0, 1]^4) = 1$. Then
+\begin{equation}\label{eq:rectifiable}
+\lim_{N \to \infty} \frac{\cE_s(A; N)}{N^{1 + s/4}} = \frac{2^{s/4} \zeta_{D_4}(s)}{\cH^4(A)^{s/4}},
+\end{equation}
+and for every symmetric CPD-weight $w$ on $A \times A$ (with $1/0 = +\infty$ if the integral vanishes),
+\begin{equation}\label{eq:weighted-rect}
+\lim_{N \to \infty} \frac{\cE_s^w(A; N)}{N^{1 + s/4}} = \frac{2^{s/4} \zeta_{D_4}(s)}{\left(\int_A w(x, x)^{-4/s}\, d\cH^4(x)\right)^{s/4}}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Part~(1) settles Conjecture~2 of Brauchart, Hardin, and Saff~\cite{BHS12} in dimension $4$ for all finite $s \ge s_0$.
+
+The average over paths also works for potentials with an attractive tail. There neither the density nor a pressure is prescribed.
+
+\begin{theorem}[Lennard--Jones potentials]\label{thm:lj}
+For $s > 4$, define the four-dimensional Lennard--Jones potential $U_s(r) := r^{-2s} - 2 r^{-s}$ and the equilibrium lattice parameters
+\begin{equation}\label{eq:lj-params}
+A_t := \sum_{v \in H \setminus \{0\}} \left(\frac{2}{|v|}\right)^t, \qquad \lambda_s := \frac{1}{2}\left(\frac{A_{2s}}{A_s}\right)^{1/s}, \qquad e_s := -\frac{A_s^2}{A_{2s}}.
+\end{equation}
+There exists a finite threshold $s_1 > 4$ such that for every $s \ge s_1$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Finite clusters.)} There exist constants $0 < c_s \le C_s < \infty$ independent of $N$ such that for every integer $N \ge 2$,
+\begin{equation}\label{eq:lj-surface}
+N e_s + c_s N^{3/4} \le \inf_{\substack{X \subset \bR^4 \\ |X| = N}} \sum_{\substack{x, y \in X \\ x \neq y}} U_s(|x - y|) \le N e_s + C_s N^{3/4}.
+\end{equation}
+\item \emph{(Periodic configurations.)} Minimized over all nonempty periodic point configurations in $\bR^4$ of arbitrary positive density, the minimum ordered $U_s$-energy per particle is $e_s$, attained exclusively by the Euclidean rigid motions of $\lambda_s H$.
+\end{enumerate}
+\end{theorem}
+
+Theorems~\ref{thm:pressure} and~\ref{thm:lj} also imply that the infinite crystal is stable under every finite change.
+
+\begin{corollary}[Stability]\label{cor:stability}
+Let $(\Lambda_0, W, \mu)$ be either $(H, V, E_* + 8P)$ in Theorem~\ref{thm:pressure} or $(\lambda_s H, U_s, e_s)$ in Theorem~\ref{thm:lj}. Suppose $X \subset \bR^4$ differs from $\Lambda_0$ on a nonempty finite set (so $X \triangle \Lambda_0$ is finite and nonempty). Then the renormalized change in ordered pair energy $\Delta \cE_W(X, \Lambda_0)$, obtained by canceling all unchanged ordered pairs in $(X \cap \Lambda_0)^2$ before summing, converges absolutely and satisfies
+\begin{equation}\label{eq:stability-main}
+\Delta \cE_W(X, \Lambda_0) > \mu\,\bigl(\#(X \setminus \Lambda_0) - \#(\Lambda_0 \setminus X)\bigr).
+\end{equation}
+In particular, every nontrivial particle-number-preserving finite rearrangement of $\Lambda_0$ strictly increases the energy.
+\end{corollary}
+
+\section{Separated Sets and Local Rigidity}\label{sec:pruning}
+
+We first delete points that are too close to others. Then we show that a point with a small deficit has $24$ neighbors that nearly form a regular $24$-cell, and that the lattice frames of adjacent points fit together.
+
+\subsection{Reduction to separated sets}\label{subsec:greedy}
+
+\begin{lemma}[Reduction to a separated configuration]\label{lem:pruning}
+Take $V \in \cV(\eta, u_0, K, \delta_0)$ and a finite set $X \subset \bR^4$. Pick a maximal subset $Z \subseteq X$ with $|z - z'| \ge 2/(1+\eta)$ for distinct $z, z' \in Z$, and write $m := |X \setminus Z|$. Then
+\begin{equation}\label{eq:pruning-bound}
+\begin{aligned}
+\sum_{\substack{x, y \in X \\ x \neq y}} V(|x - y|) &+ P\left(\left|\bigcup_{x \in X} B_{\sqrt{2}}(x)\right| - 8|X|\right) - |X| E_* \\
+&\ge \sum_{\substack{z, z' \in Z \\ z \neq z'}} V(|z - z'|) + P\left(\left|\bigcup_{z \in Z} B_{\sqrt{2}}(z)\right| - 8|Z|\right) - |Z| E_* + D m.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Maximality of $Z$ gives every deleted point $x \in X \setminus Z$ a witness $z(x) \in Z$ with $|x - z(x)| < 2/(1+\eta)$. The sets $X \setminus Z$ and $Z$ are disjoint, so the $2m$ ordered pairs $\{(x, z(x)), (z(x), x) : x \in X \setminus Z\}$ are distinct and lie outside $Z \times Z$. Strict monotonicity of $V > 0$ gives
+\begin{equation}\label{eq:prune-energy}
+\sum_{\substack{x, y \in X \\ x \neq y}} V(|x - y|) \ge \sum_{\substack{z, z' \in Z \\ z \neq z'}} V(|z - z'|) + 2 m V\!\left(\frac{2}{1+\eta}\right).
+\end{equation}
+Moreover, $\bigcup_{x \in X} B_{\sqrt{2}}(x) \supseteq \bigcup_{z \in Z} B_{\sqrt{2}}(z)$ and $P > 0$, whence
+\begin{equation}\label{eq:prune-vol}
+P\left(\left|\bigcup_{x \in X} B_{\sqrt{2}}(x)\right| - 8|X|\right) - |X| E_* \ge P\left(\left|\bigcup_{z \in Z} B_{\sqrt{2}}(z)\right| - 8|Z|\right) - |Z| E_* - m(E_* + 8P).
+\end{equation}
+Summing~\eqref{eq:prune-energy} and~\eqref{eq:prune-vol}, then applying~\eqref{eq:V-prune}, yields~\eqref{eq:pruning-bound}.
+\end{proof}
+
+From now on we fix a $2/(1+\eta)$-separated finite set $Z \subset \bR^4$ and its scaled packing $Y := (1+\eta)Z$, which satisfies $|y - y'| \ge 2$ for distinct $y, y' \in Y$. We match labels between $p \in Y$ and $z_p := (1+\eta)^{-1} p \in Z$.
+
+\subsection{The neighbors of a point with small deficit}\label{subsec:star-quant}
+
+We first record a short proof of the covering cosine of the normalized root directions $\widehat{R} := \{ r/2 : r \in R \} \subset S^3$.
+
+\begin{lemma}[Covering cosine of the $D_4$ root directions]\label{lem:covering-cosine}
+Every unit vector $u \in S^3$ satisfies
+\begin{equation}\label{eq:covering-cosine}
+\max_{\hat{r} \in \widehat{R}} (u \cdot \hat{r}) \ge \frac{1}{\sqrt{2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This short argument is also in~\cite[\S 2.6]{Li26}. Applying permutations and sign flips in $\Aut(H)$, assume $u = (x_1, x_2, x_3, x_4)$ obeys $x_1 \ge x_2 \ge x_3 \ge x_4 \ge 0$ and $\sum_{k=1}^4 x_k^2 = 1$. Since both $e_1$ and $\frac{1}{2}(1,1,1,1)$ lie in $\widehat{R}$,
+\begin{equation}\label{eq:cov-max}
+\max_{\hat{r} \in \widehat{R}} (u \cdot \hat{r}) \ge \max\left(x_1,\; \frac{x_1 + x_2 + x_3 + x_4}{2}\right).
+\end{equation}
+If $x_1 \ge 1/\sqrt{2}$, the claim holds immediately. Otherwise $0 < x_1 < 1/\sqrt{2}$, and $1 - x_1^2 = x_2^2 + x_3^2 + x_4^2 \le x_1(x_2 + x_3 + x_4)$ gives $x_1 + x_2 + x_3 + x_4 \ge x_1^{-1}$. Hence $\frac{1}{2}(x_1 + x_2 + x_3 + x_4) \ge (2x_1)^{-1} > 1/\sqrt{2}$.
+\end{proof}
+
+By~\cite[Proposition~2.1]{Li26}, the cubic-count deficit $w_p = 24 - B_Y(p)$ in~\eqref{eq:wp-def} is nonnegative for every site $p$ of a packing $Y \subset \bR^4$, and vanishes if and only if $Y \cap B_{2\sqrt{2}}(p) \setminus \{p\}$ is an orthogonal image of $R$ centered at $p$ (so $p$ has $24$ neighbors at distance $2$ forming a regular $24$-cell and no other site in the open ball of radius $2\sqrt{2}$). We next quantify this stability for small $w_p$ in both $Y$ and $Z$.
+
+\begin{lemma}[Neighbors in $Y$]\label{lem:scaled-star}
+There exist absolute constants $\tau_0 > 0$ and $C_Y > 0$ such that for every packing $Y \subset \bR^4$ and every $p \in Y$ with $w_p < \tau_0$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $Y \cap B_{2.2}(p) \setminus \{p\}$ consists of exactly $24$ points $q_1, \dots, q_{24}$, and $Y$ contains no other point in $B_{2.7}(p)$;
+\item writing $d_i := |q_i - p| = 2 + \delta_i$ ($\delta_i \ge 0$) and $t_p := \sum_{i=1}^{24} \delta_i$, there exist an orthogonal matrix $O_p \in \Ogrp(4)$ and a bijection $i \mapsto r_i \in R$ such that
+\begin{equation}\label{eq:scaled-star}
+t_p \le C_Y w_p, \qquad \max_{1 \le i \le 24} \bigl|(q_i - p) - O_p r_i\bigr| \le C_Y w_p;
+\end{equation}
+\item every additional site $q \in Y \cap B_{2\sqrt{2}}(p)$ outside $\{p, q_1, \dots, q_{24}\}$ satisfies $2\sqrt{2} - |q - p| \le C_Y w_p$.
+\end{enumerate}
+\end{lemma}
+
+The idea is as follows. If $w_p$ is small, then by compactness the $24$ neighbors of $p$ lie near a rotated copy of the roots. Since the neighbors keep distance $2$ from each other, no angle between linked directions can be much smaller than $60^\circ$. The $24$-cell is rigid enough that these one-sided bounds force its shape, with an error that is linear in the deficit. The proof is in Appendix~\ref{app:rigidity}.
+
+We now return from $Y$ to $Z = (1+\eta)^{-1} Y$. An error of order $\eta$ at every good point would add up to a multiple of $\eta\,|G|$, and the gain in~\eqref{eq:pressure-main} could not pay for it. In the crystalline core $G$ we therefore need estimates without $\eta$. For every nondefective site $p \in Y$ ($w_p < \tau_0$), the $24$ scaled neighbors $q_i$ correspond to $24$ unscaled neighbors $z_{p + r_i} := (1+\eta)^{-1} q_i \in Z$. We call the segments from $z_p$ to these neighbors the spokes at $p$. Let $E_{\mathrm{link}} := \{ \{r, r'\} \subset R : |r - r'| = 2 \}$ be the $96$ edges of the contact link of $R$. Define the unscaled spoke deviations and local star strain by
+\begin{equation}\label{eq:ep-def}
+u_{pr} := |z_{p+r} - z_p| - 2 \quad (r \in R), \qquad e_p := \sum_{r \in R} |u_{pr}| + \sum_{\{r, r'\} \in E_{\mathrm{link}}} \bigl||z_{p+r} - z_{p+r'}| - 2\bigr|.
+\end{equation}
+
+\begin{lemma}[Neighbors in $Z$]\label{lem:unscaled-star}
+There exist absolute constants $\tau_1 \in (0, \tau_0]$, $\eta_1 > 0$, and $C_U > 0$ with the following property. Let $Z \subset \bR^4$ be finite and $2/(1+\eta)$-separated with $\eta \le \eta_1$, and let $p$ be a site with $w_p < \tau_1$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Some orthogonal frame $\widetilde{O}_p \in \Ogrp(4)$ matches the root labeling of Lemma~\ref{lem:scaled-star} and obeys
+\begin{equation}\label{eq:unscaled-frame}
+\max_{r \in R} \bigl|(z_{p+r} - z_p) - \widetilde{O}_p r\bigr| \le C_U e_p.
+\end{equation}
+\item Every $z' \in Z$ outside $\{z_p\} \cup \{z_{p+r} : r \in R\}$ satisfies $|z' - z_p| \ge 2\sqrt{2} - C_U e_p - C_U \eta$ (in particular, $|z' - z_p| \ge 2.6$). If moreover $w_q < \tau_1$ for every $q \in N(p) := \{p + r : r \in R\}$, then the $\eta$-free bound holds:
+\begin{equation}\label{eq:eta-free-sep}
+|z' - z_p| \ge 2\sqrt{2} - C_U \left(e_p + \sum_{q \in N(p)} e_q\right).
+\end{equation}
+\item When $w_q < \tau_1$ holds at $p$ and at all $24$ neighbors $q \in N(p)$, every link edge $\{z_{p+r}, z_{p+r'}\}$ is a contact spoke of $z_{p+r}$, and
+\begin{equation}\label{eq:ep-wp}
+e_p \le C_U \left(\eta + w_p + \sum_{q \in N(p)} w_q\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+Lemma~\ref{lem:unscaled-star} follows from the same rigidity statement, applied to $Z$ itself. The proof is in Appendix~\ref{app:rigidity}.
+
+\subsection{Local lattice frames}\label{subsec:frame-prop}
+
+\begin{lemma}[Local lattice frames]\label{lem:frame-prop}
+There exist absolute constants $\tau_2 \in (0, \tau_1]$, $\eta_2 \in (0, \eta_1]$, and $C_A > 0$ such that for every $2/(1+\eta)$-separated set $Z$ ($\eta \le \eta_2$) and every adjacent contact pair $p, q \in Z$ ($q = p + r_0$, $r_0 \in R$) with $w_p, w_q < \tau_2$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Adjacent points.)} There is a unique symmetry $g_{pq} \in \Aut(H)$ such that, replacing $\widetilde{O}_q$ by $\widetilde{O}_q g_{pq}^{-1}$ (relabeling the $24$ roots of $q$), the aligned frames satisfy
+\begin{equation}\label{eq:adj-align}
+\bigl\|\widetilde{O}_p^{-1} \widetilde{O}_q - I\bigr\| \le C_A (e_p + e_q),
+\end{equation}
+and the scaled frames of Lemma~\ref{lem:scaled-star} in $Y$ satisfy $\|O_p^{-1} O_q - I\| \le C_A (w_p + w_q)$.
+\item \emph{(Larger balls.)} For every fixed integer $M \ge 1$, there exist $\tau(M) \in (0, \tau_2]$ and $C_M > 0$ such that whenever every $q \in Y \cap B_{2M + 4}(p)$ obeys $w_q < \tau(M)$, there is an injective map $\phi_Y : (p + O_p H) \cap B_{2M + 1.5}(p) \to Y$ whose image contains $Y \cap B_{2M}(p)$ and which obeys
+\begin{equation}\label{eq:buffered-prop}
+\max_{v \in (p + O_p H) \cap B_{2M + 1.5}(p)} |\phi_Y(v) - v| \le C_M \max_{q \in Y \cap B_{2M + 3}(p)} w_q \le C_M \sum_{q \in Y \cap B_{2M + 3}(p)} w_q.
+\end{equation}
+If in addition $\eta \le \eta(M) \le (2M+3)^{-1}$ is sufficiently small depending on $M$ (so $z_q \in B_{2M+3}(z_p)$ implies $q \in B_{2M+4}(p)$), the analogous buffered matching $\phi_Z : (z_p + \widetilde{O}_p H) \cap B_{2M + 1.5}(z_p) \to Z$ covers $Z \cap B_{2M}(z_p)$ with displacement at most $C_M \max_{z_q \in Z \cap B_{2M + 3}(z_p)} e_q$ (kept strictly below $0.05$ for $M \in \{2, 3\}$, so radii $3.9$ and $5.9$ stay at distance at least $0.1$ from every shell of $H$).
+\end{enumerate}
+\end{lemma}
+
+Two adjacent points share eight neighbors. These fix the lattice frame up to a small error, which gives part~(1). For part~(2) we carry the frame from $p$ to each point of the ball along steps between neighbors. The details are in Appendix~\ref{app:rigidity}.
+
+\section{The Volume Near the Bad Points}\label{sec:sectors}
+
+We keep the notation of \S\ref{subsec:main-theorems} and \S\ref{sec:pruning}. The points of $Y$ and $Z$ correspond to each other by $p \leftrightarrow z_p := (1+\eta)^{-1} p$. We write $I$ for the common set of labels of $I_Y$ and $I_Z$, and we also write $G$ for the labels of the crystalline core. In this section we show that the bad points, together with a suitable number of layers around them, take up more volume than the same number of points of $H$. For this we apply the finite volume bound of~\cite[Propositions~3.1, 4.1, and~5.1]{Li26} to a set $I \subseteq Y$ around $D_\tau$, and then return from $Y$ to $Z$.
+
+\subsection{Scores of sectors}\label{subsec:sector-scores}
+
+Following~\cite{Li26}, we cut the union of the balls $B_{\sqrt2}(p)$, $p \in Y$, into sectors. A sector belongs to a set $S$ of at most five points of $Y$, and for each point $x$ of the sector, all points of $Y$ nearest to $x$ lie in $S$. The score of a sector is its volume, minus a term for each point of $S$, plus a term for each pair of points in $S$. K.~Li proved that no score is negative, and the sum of all scores gives the volume inequality. We divide the score of each sector among the points of $S$, so that we can also sum over a subset of the points of $Y$.
+
+Let $\Omega_Y := \bigcup_{p \in Y} \operatorname{int} B_{\sqrt{2}}(p)$ be the open $\sqrt{2}$-neighborhood of $Y$. By~\cite[Proposition~3.1]{Li26}, $\Omega_Y$ decomposes into disjoint strict sectors $C_S = M(S, Y_S)$ indexed by labels $S \subseteq Y$ of size $k = |S| \in \{1, 2, 3, 4, 5\}$ consisting of affinely independent sites whose circumcenter $c_S$ lies in $\relint(\conv S)$ with circumradius $r_S < \sqrt{2}$, while every site of $Y \setminus S$ lies strictly farther than $r_S$ from $c_S$. Here $T_S := \{z \in \bR^4 : |z-q| = \sqrt{2}\text{ for all } q \in S\}$ is the $(4-k)$-dimensional normal sphere (empty if $k = 5$), $Y_S \subseteq T_S$ is the subset at distance at least $\sqrt{2}$ from every site of $Y \setminus S$, and $K_S := M(S, T_S)$ is the full cell of $S$. By~\cite[Proposition~3.1(c)]{Li26}, for every $x \in C_S$, all sites of $Y$ nearest to $x$ belong to $S$.
+
+For each label $S$ and each $p \in S$, define the localized sector score
+\begin{equation}\label{eq:Lp-def}
+L_p(C_S) := |C_S \cap \Vor_Y(p)| - 12\,A(C_S, p) + \frac{1}{6}\sum_{q \in S \setminus \{p\}} w(|p-q|)\,A(C_S, m_{pq}),
+\end{equation}
+where $m_{pq} := (p+q)/2$ and $A(C_S, y) := \lim_{\varepsilon \downarrow 0} |C_S \cap B_\varepsilon(y)| / |B_\varepsilon(y)|$ is the small-ball solid-angle fraction~\cite[\S 4]{Li26}. Write $U_p(Y) := |\Vor_Y(p) \cap B_{\sqrt{2}}(p)|$ and $U_p(Z) := |\Vor_Z(z_p) \cap B_{\sqrt{2}}(z_p)|$, where $z_p = (1+\eta)^{-1} p$ as before.
+
+\begin{lemma}[Scores of sectors]\label{lem:sector-decomp}
+For every finite packing $Y \subset \bR^4$ and every subset $I \subseteq Y$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item every label $S$ of $Y$ satisfies
+\begin{equation}\label{eq:sector-sum}
+\sum_{p \in S} L_p(C_S) = \gamma(C_S) = \theta_S\,\gamma(K_S) \ge 0,
+\end{equation}
+where $\gamma(\cdot)$ is the full sector score~\cite[\S 4]{Li26} and $\theta_S \in [0, 1]$ is the common factor of~\cite[Proposition~4.1(a)]{Li26} (it equals $|C_S|/|K_S|$ if $|K_S| > 0$, and $C_S \subseteq K_S$);
+\item every site $p \in Y$ satisfies
+\begin{equation}\label{eq:site-sum}
+\sum_{S \ni p} L_p(C_S) \le U_p(Y) - 8 - \frac{1}{6}\,w_p;
+\end{equation}
+\item summing over $p \in I$ gives the interface reduction
+\begin{equation}\label{eq:interface-red}
+\sum_{p \in I}\left(U_p(Y) - 8 - \frac{1}{6}\,w_p\right) \ge \sum_{\substack{S \cap I \neq \emptyset \\ S \not\subseteq I}} \sum_{p \in S \cap I} L_p(C_S).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+Part~(2) is the reason for the constants $12$ and $\frac16$ in~\eqref{eq:Lp-def}: with them, the sum over all sectors at $p$ is at most the volume $U_p(Y)$, minus its value $8$ in the crystal, minus a multiple of the deficit. The proof collects the properties of sectors from~\cite{Li26} and is in Appendix~\ref{app:volume}.
+
+\subsection{Sectors at good points}\label{subsec:mixed-sector}
+
+Next we bound every sector score at a site whose local ball closely approximates an isometric copy of $H$, without assuming stability of the Delaunay combinatorics.
+
+\begin{lemma}[Sectors at good points]\label{lem:mixed-sector}
+There exist absolute constants $h_0 > 0$ and $C_1 > 0$ with the following property. Let $Y \subset \bR^4$ be a finite packing and $p \in Y$ a site such that, after an isometry moving $p$ to $0$, the set $Y \cap B_{5.9}(0)$ is in bijection with $H \cap B_{5.9}(0)$ with every point displaced by at most $h \in (0, h_0]$. Then every strict sector $C_S$ of $Y$ containing $p$ satisfies
+\begin{equation}\label{eq:mixed-sector}
+L_p(C_S) \ge -C_1 h.
+\end{equation}
+\end{lemma}
+
+In the lattice $H$ itself, a sector at $p$ is either flat or built from congruent pyramids, and in both cases its score at $p$ is exactly zero. Lemma~\ref{lem:mixed-sector} says that after a displacement of size $h$ the score at $p$ is still at least $-C_1 h$, although new types of sectors may appear. The proof treats the possible numbers $|S| \in \{1, \dots, 5\}$ of vertices one by one and is in Appendix~\ref{app:mixed-sector}.
+
+\subsection{Choice of the layer}\label{subsec:exhaustion}
+
+Set $L := 20$. Applying Lemma~\ref{lem:frame-prop}(2) for $M = 3$ (so $2M = 6 > 5.9$ and $2M + 4 = 10 < L$), every shell of $H$ stays at distance at least $0.1$ from $\partial B_{5.9}(0)$ while the buffered displacement stays below $0.05$, so $\phi_Y$ restricts to a bijection between $(p + O_p H) \cap B_{5.9}(p)$ and $Y \cap B_{5.9}(p)$. For small $\tau > 0$, every $p \in Y$ with $\dist(p, D_\tau) \ge L$ therefore aligns $Y \cap B_{5.9}(p)$ with an isometric copy of $H \cap B_{5.9}(0)$ to error
+\begin{equation}\label{eq:hp-bound}
+h_p \le C_2 \sum_{q \in Y \cap B_{10}(p)} w_q \le h_0,
+\end{equation}
+for an absolute constant $C_2 > 0$. For each integer $j \ge 1$, define the $j$-th interface neighborhood of $D_\tau$ in $Y$ and its cumulative deficit by
+\begin{equation}\label{eq:Ij-Wj}
+I_j := \{p \in Y : \dist(p, D_\tau) \le j L\}, \qquad W_j := \sum_{p \in I_j} w_p.
+\end{equation}
+
+\begin{proposition}[Volume near the bad points]\label{prop:interface-vol}
+Absolute constants $C_4 > 0$ and $\epsilon_0 > 0$ exist with the following property. Fix $\epsilon \in (0, \epsilon_0]$ and sufficiently small $\tau > 0$; then there is an integer $J = J(\epsilon, L, \tau) \ge 2$ such that for every finite set $X \subset \bR^4$, with $Z$ and $Y = (1+\eta)Z$ as in \S\ref{subsec:main-theorems} ($\eta > 0$), either $b = |D_\tau| = 0$ (where we set $I = \emptyset$, $G = Z$, $W_j = 0$), or some $j \in [2, J]$ yields $I_Y := I_j \subseteq Y$, $I_Z := (1+\eta)^{-1} I_Y \subseteq Z$ (common label set $I$), and $G := Z \setminus I_Z$ obeying
+\begin{equation}\label{eq:Wj-pigeonhole}
+W_{j+1} - W_{j-1} \le \epsilon\,W_{j-1} \le \epsilon\,W_j, \qquad \tau b \le W_j, \qquad |I_{j+1}| \le ((J+1)L + 1)^4\,b,
+\end{equation}
+together with
+\begin{equation}\label{eq:interface-vol}
+\sum_{p \in I} (U_p(Z) - 8) \ge \left(\frac{1}{6} - C_4 \epsilon\right) W_j - 8\pi^2 (J L + 1)^4 \eta\,b.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+When $b = 0$, setting $I = \emptyset$ makes~\eqref{eq:interface-vol} trivial. Assume now $b \ge 1$. Because $Y$ is a packing of unit balls, the disjoint unit balls centered at points of $Y \cap \overline{B}_{jL}(y)$ lie inside $B_{jL+1}(y)$, giving $|Y \cap \overline{B}_{jL}(y)| \le (jL + 1)^4$ for each $y \in D_\tau$. Summing over $y \in D_\tau$ yields $|I_j| \le (jL + 1)^4 b$. Since $0 \le w_p \le 24$ everywhere and $w_p \ge \tau$ on $D_\tau \subseteq I_j$,
+\begin{equation}\label{eq:Wj-sandwich}
+\tau b \le W_j \le 24\,(jL + 1)^4\,b \qquad (j \ge 1).
+\end{equation}
+If $W_{j+1} - W_{j-1} > \epsilon W_{j-1}$ held for every even $j = 2, 4, \dots, 2n$, induction would force $W_{2n+1} > (1+\epsilon)^n W_1 \ge (1+\epsilon)^n \tau b$. Exponential growth $(1+\epsilon)^n$ overtakes the quartic bound $24((2n+1)L+1)^4$ at a finite step $J = J(\epsilon, L, \tau) \ge 2$ independent of $X$ and $\eta$, supplying $j \in [2, J]$ satisfying~\eqref{eq:Wj-pigeonhole}.
+
+Set $I := I_j$. Any mixed label $S$ meeting both $I$ and $Y \setminus I$ has circumradius $r_S < \sqrt{2}$ and hence diameter strictly below $2\sqrt{2}$. Every $p \in S \cap I$ therefore satisfies $jL - 2\sqrt{2} < \dist(p, D_\tau) \le jL$. Because $L = 20 > 2\sqrt{2} + 10$, we have $B_{10}(p) \cap Y \subseteq I_{j+1} \setminus I_{j-1}$ and $\dist(p, D_\tau) \ge L$. Thus~\eqref{eq:hp-bound} and Lemma~\ref{lem:mixed-sector} apply at every $p \in S \cap I$, giving $L_p(C_S) \ge -C_1 C_2 \sum_{q \in Y \cap B_{10}(p)} w_q$. By~\cite[\S 2.1]{Li26}, at most $78$ positive-weight neighbors of $p$ lie inside $B_{2\sqrt{2}}(p)$, so $p$ lies in at most $\sum_{k=0}^4 \binom{78}{k}$ strict sectors, while each $q \in I_{j+1} \setminus I_{j-1}$ falls in $B_{10}(p)$ for at most $11^4$ sites $p \in Y$. Substituting into~\eqref{eq:interface-red} yields an absolute constant $C_4 > 0$ such that
+\begin{equation}\label{eq:interface-Y}
+\sum_{p \in I} (U_p(Y) - 8) \ge \frac{1}{6}\,W_j - C_4 (W_{j+1} - W_{j-1}) \ge \left(\frac{1}{6} - C_4 \epsilon\right) W_j.
+\end{equation}
+To return from $Y = (1+\eta)Z$ to $Z$, homothety by $(1+\eta)^{-1}$ sends $\Vor_Y(p)$ to $\Vor_Z(p)$ and $B_{(1+\eta)\sqrt{2}}(p)$ to $B_{\sqrt{2}}(p)$. Since $B_{\sqrt{2}}(p) \subseteq B_{(1+\eta)\sqrt{2}}(p)$, $(1+\eta)^{-4} \ge 1 - 4\eta$, and $|B_{\sqrt{2}}(0)| = 2\pi^2$, each $p \in I$ satisfies
+\begin{equation}\label{eq:homothety-ret}
+U_p(Z) = (1+\eta)^{-4}\,|\Vor_Y(p) \cap B_{(1+\eta)\sqrt{2}}(p)| \ge (1+\eta)^{-4}\,U_p(Y) \ge U_p(Y) - 8\pi^2 \eta.
+\end{equation}
+Summing~\eqref{eq:homothety-ret} over $p \in I$ and using $|I| \le (JL + 1)^4 b$ proves~\eqref{eq:interface-vol}.
+\end{proof}
+
+\section{Volume and Nearest Neighbors in the Good Region}\label{sec:voronoi}
+
+Proposition~\ref{prop:interface-vol} fixes $I = I_j$ and $G = Z \setminus I$. We now compute the volume and the energy of the nearest neighbors in the good region $G$, up to errors that are quadratic in the strains $u_{pr} = |z_{p+r} - z_p| - 2$.
+
+\subsection{The volume of one cell}\label{subsec:vor-exp}
+
+For each $p \in G$, let $\widetilde{O}_p \in \Ogrp(4)$ be the unscaled local frame of Lemma~\ref{lem:unscaled-star}, indexing the $24$ nearest neighbors of $z_p$ as $z_{p+r}$ ($r \in R$), with star error $e_p$ as in~\eqref{eq:ep-def}. To control second-shell sites near the $24$ deep holes of $\Vor_H(0)$ without invoking the $\eta$-perturbed separation $2/(1+\eta)$, set
+\begin{equation}\label{eq:ep2-def}
+e_p^{(2)} := e_p + \sum_{r \in R} e_{p+r}.
+\end{equation}
+Since $p \in G = Z \setminus I_Z$ with $j \ge 2$ and $L = 20$, we have $\dist(p, D_\tau) > j L \ge 40$ in $Y$. Every contact neighbor $p + r$ therefore lies at distance more than $37$ from $D_\tau$, so $e_{p+r}$ is well-defined via~\eqref{eq:ep-def}. (A related second-order Voronoi volume expansion near $D_4$ for hard spheres appears in~\cite{Tom26}; Lemma~\ref{lem:vor-exp} is self-contained and works directly in the unscaled coordinates of $Z$.)
+
+The factor $\frac23$ in the next lemma has a simple reason. The Voronoi cell of a point of $H$ is a regular $24$-cell, and each of its $24$ facets has volume $\frac43$. If the neighbor in direction $r$ moves away by $u$, then this facet moves out by $u/2$, and the volume of the cell grows by $\frac23 u$ to first order.
+
+\begin{lemma}[Volume of one cell]\label{lem:vor-exp}
+For $\tau > 0$ and $\eta > 0$ sufficiently small, there exists an absolute constant $C_5 > 0$ such that every $p \in G$ satisfies
+\begin{equation}\label{eq:vor-exp}
+U_p(Z) \ge 8 + \frac{2}{3}\sum_{r \in R} u_{pr} - C_5\,(e_p^{(2)})^2.
+\end{equation}
+\end{lemma}
+
+The small rotations of the facets contribute only quadratic errors, because each facet is centrally symmetric. The proof is in Appendix~\ref{app:volume}.
+
+\subsection{The total volume}\label{subsec:global-vol}
+
+Combining Proposition~\ref{prop:interface-vol} and Lemma~\ref{lem:vor-exp} over $Z = I \sqcup G$, write $T := \sum_{p \in G, r \in R} u_{pr}$ and $Q := \sum_{p \in G, r \in R} u_{pr}^2$.
+
+\begin{proposition}[Total volume]\label{prop:global-vol}
+There exist absolute constants $c_2 > 0$, $C_6 > 0$, and $\epsilon_1 > 0$ such that for sufficiently small $\tau > 0$, any $\epsilon \in (0, \epsilon_1]$ chosen after $L$ and $\tau$, and sufficiently small $\eta > 0$ depending on $(J(\epsilon, L, \tau), \tau)$, every finite $X \subset \bR^4$, with $Z$ as in \S\ref{subsec:main-theorems}, obeys
+\begin{equation}\label{eq:global-vol}
+\sum_{p \in Z} (U_p(Z) - 8) \ge c_2\,W_j + \frac{2}{3}\,T - C_6\,Q.
+\end{equation}
+\end{proposition}
+
+For the proof we add Lemma~\ref{lem:vor-exp} over the good points and Proposition~\ref{prop:interface-vol} over the points that were cut out. Care is needed only next to the cut, where a good point may have neighbors that were cut out. There the deficits are small by the choice of the layer. The details are in Appendix~\ref{app:volume}.
+
+\subsection{The energy of the nearest neighbors}\label{subsec:quad-steep}
+
+For the Gaussian and the Riesz potentials, condition~\eqref{eq:V-quad} holds with explicit constants.
+
+\begin{lemma}[Curvature near the distance $2$]\label{lem:quad-steep}
+For every $K \ge 2$, put $u_0(K) := (4K)^{-1} \le \frac{1}{8}$. Both the Gaussian potential $V_a(r) = e^{-a r^2}$ ($a \ge K + 1$) and the Riesz potential $V_s(r) = r^{-s}$ ($s \ge 12 K$) satisfy
+\begin{equation}\label{eq:quad-steep}
+V(2 + u) \ge V(2) - D u + K D u^2 \qquad \text{for all } |u| \le u_0(K),
+\end{equation}
+with $D = -V'(2) > 0$.
+\end{lemma}
+
+This is a direct calculation with $V'$, given in Appendix~\ref{app:potentials}.
+
+Choose $K := 2 C_6 + 2$. Since $P/D \to 3/2 < 2$ in the steep regime, $P C_6 / D < 2 C_6$, leaving a positive quadratic margin of at least $2 D Q$ before subtracting the $o(D) Q$ far-shell tail in \S\ref{sec:shells}. Taking $\tau$ and $\eta$ small enough that $|u_{pr}| \le u_0(K)$ for all $p \in G$ and $r \in R$, summing~\eqref{eq:quad-steep} over the ordered first-shell pairs $\{(z_p, z_{p+r}) : p \in G,\, r \in R\}$ yields
+\begin{equation}\label{eq:first-shell-sum}
+\sum_{p \in G} \sum_{r \in R} V(|z_{p+r} - z_p|) \ge 24\,|G|\,V(2) - D T + K D Q = 24\,|Z|\,V(2) - 24\,|I|\,V(2) - D T + K D Q.
+\end{equation}
+Every pair in~\eqref{eq:first-shell-sum} has length at most $2 + u_0(K) \le 2.25$, so it is strictly disjoint from the far-shell pairs of length at least $2\sqrt{2} - 1/10 > 2.7$ bounded in \S\ref{sec:shells}.
+
+
+\section{Distant Shells and Proof of \texorpdfstring{Theorem~\ref{thm:pressure}}{Theorem 1.2}}\label{sec:shells}
+
+\subsection{Frames and paths of roots}\label{subsec:frames-paths}
+
+The local lattice frames at different points need not fit together into a single orientation of the whole crystal. At each good point we therefore keep the full orbit of its frame, that is, all $1152$ frames that differ by a symmetry of $H$. On this larger space a step in the direction of a fixed root is reversible, and we can sum the changes of length over the whole crystal.
+
+Let $R$ be the $24$ roots of length $2$ in $H$, let $\Gamma := \Aut(H)$ be the orthogonal symmetry group of order $1152$, and let $\cL_H$ be the set of nonzero lattice lengths, with multiplicities $n_l := \#\{v \in H : |v| = l\}$. In grid coordinates, $R$ consists of the $8$ vectors $\pm 2e_i$ and the $16$ sign vectors $(\pm 1, \pm 1, \pm 1, \pm 1)$. Signed coordinate permutations and the orthogonal matrix with columns
+\begin{equation}\label{eq:hadamard-cols}
+\tfrac{1}{2}(1,1,1,1),\quad \tfrac{1}{2}(1,1,-1,-1),\quad
+\tfrac{1}{2}(1,-1,1,-1),\quad \tfrac{1}{2}(1,-1,-1,1)
+\end{equation}
+preserve $H$, since this matrix maps the generators $2e_i$ and $(1,1,1,1)$ into $H$ and preserves covolume. Hence $\Gamma$ acts transitively on $R$. The stabilizer of $2e_1$ contains all sign flips of the last three coordinates; its fixed vectors lie along $e_1$, and the only skew-symmetric matrix fixed under its conjugation action is $0$. By transitivity, both properties hold at every root in $R$.
+
+Identify sites of $Z = G \sqcup I$ with their positions in $\bR^4$. Write $p \to q$ for a directed spoke from $p \in G$ (counted even when $q \in I$), so $u_{pq} = |q - p| - 2$ equals $u_{pr}$ for the corresponding root $r$. Put
+\begin{equation}\label{eq:s-T-Q-F}
+s_p := \max_{p \to q} |u_{pq}|, \qquad T := \sum_{p \in G} \sum_{p \to q} u_{pq}, \qquad Q := \sum_{p \in G} \sum_{p \to q} u_{pq}^2, \qquad F := |I| + Q.
+\end{equation}
+At each $p \in G$, take the frame $\widetilde{O}_p$ of Lemma~\ref{lem:unscaled-star} and form its full orbit $\cO_p := \widetilde{O}_p \Gamma$. For $O \in \cO_p$, each $r \in R$ designates a unique neighbor $q = q(p, O, r)$ with $|q - p - Or| \le C e_p$. Two local consequences of Lemmas~\ref{lem:unscaled-star} and~\ref{lem:frame-prop} govern our paths:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item If all sites in a fixed sufficiently large neighborhood of $p$ lie in $G$ and obey $s_x \le h$, then $e_p \le C h$, because every link edge of $p$ is a spoke of a neighboring good site.
+\item Across adjacent such sites, each frame $O \in \cO_p$ has a unique matching frame $O' \in \cO_q$ with $\|O' - O\| \le C h$, equivariant under right multiplication by $\Gamma$. The reverse step in $O'$ is $-r$ by separation of ideal root directions, so $(p, O) \mapsto (q, O')$ for fixed $r$ has inverse on its image given by step $-r$.
+\end{itemize}
+
+In the next lemma, $Z$, $G$, and $I$ come from the construction in \S\ref{subsec:main-theorems}, with $\tau$ and $\eta$ as small as in Appendix~\ref{app:constants}. The lemma computes how much all distances that belong to one shell change on average. Let $v = r_0 + \dots + r_{k-1}$ be a sum of roots, and let $\hat v = v/|v|$. If the step $r_i$ is stretched by $u$, then to first order the path becomes longer by $\frac12(\hat v \cdot r_i)\,u$ in the direction of $v$. After averaging over the symmetries, each of the $24$ neighbors occurs equally often in this step, so the sum over all particles contributes $\frac12(\hat v \cdot r_i)\,\frac{T}{24}$. The small rotations between the frames average to zero. The steps add up to $v$, and $\hat v \cdot v = |v|$. This gives the total $\frac{|v|}{48}\,T$ for the vector $v$, which is the linear term in~\eqref{eq:shell-est}.
+
+\begin{lemma}[Shell estimate]\label{lem:shell-est}
+Suppose $V \ge 0$ admits a supporting tangent at each $l \in \cL_H$ ($l \ge \sqrt{8}$) throughout $[l - 1/10, l + 1/10]$, where $V'(l)$ denotes the slope of that supporting tangent (equal to the derivative when $V$ is differentiable at $l$), and suppose the weighted tail on the right-hand side converges. For an absolute constant $C$ independent of $V$ and $Z$,
+\begin{equation}\label{eq:shell-est}
+\sum_{p \in G} \sum_{\substack{q \in Z \setminus \{p\} \\ p \not\to q}} V(|q - p|)
+\ge \sum_{\substack{l \in \cL_H \\ l \ge \sqrt{8}}}
+\left\{ |Z|\, n_l V(l) + \frac{n_l l}{48} V'(l)\, T - C n_l l^{12}\bigl(V(l) + |V'(l)|\bigr) F \right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each lattice vector $v \in H$ of length $l \ge \sqrt{8}$, fix one root word $r_0, \dots, r_{k-1} \in R$ with $\sum_{i=0}^{k-1} r_i = v$ and $k \le C_{\mathrm{path}} l$ (subtracting one sign vector if the coordinates are odd, then using $\pm 2e_i$). Averaging over all initial frames restores equivariance, so the choice of words is arbitrary. Note that $b \ge 1$ for every finite nonempty $Z$. Indeed, by Lemmas~\ref{lem:covering-cosine} and~\ref{lem:scaled-star}, a point $p \in Y$ with $w_p < \tau$ has neighbors in every open half-space whose boundary contains $p$, and this is impossible at a vertex of $\conv(Y)$. Hence $F \ge |I| \ge 1$.
+
+Fix a constant $A \ge 3 C_{\mathrm{path}} + 10$ (large relative to $C_{\mathrm{path}}$ and the local radii), and a small constant $\rho > 0$. Set $h_p(r) := \max_{x \in B_r(p) \cap Z} s_x$ when $B_r(p) \cap Z \subset G$ (and $+\infty$ if $B_r(p) \cap I \neq \emptyset$). Call $p \in Z$ \emph{regular at $l$} if $B_{Al}(p) \cap Z \subset G$ and $h_p := h_p(Al) \le \rho l^{-3}$, and \emph{deep at $l$} if $B_{2Al}(p) \cap Z \subset G$ and $h_p(2Al) \le \rho l^{-3}$. Because each site of $I$, or each site with $s_x > \rho l^{-3}$, lies within distance $2Al$ of at most $C l^4$ sites of $Z$ by separation, the number of sites failing to be deep at $l$ is at most
+\begin{equation}\label{eq:non-deep}
+C l^4\bigl(|I| + \rho^{-2} l^6 Q\bigr) \le C l^{10} F,
+\end{equation}
+and the same counting bound yields $\sum_{p \text{ regular}} h_p^2 \le C l^4 Q$.
+
+Starting at any regular site $p$ in any frame $O_0 \in \cO_p$, follow the word $r_0, \dots, r_{k-1}$ while matching frames at every step to obtain $(p_0, O_0), \dots, (p_k, O_k)$ with $p_0 = p$. Every step is shorter than $3$ and stays inside $B_{Al}(p)$. With $a_i := p_{i+1} - p_i$,
+\begin{equation}\label{eq:path-drift}
+\|O_i - O_0\| \le C i h_p, \qquad |O_i^T a_i - r_i| \le C h_p, \qquad |p_k - p - O_0 v| \le C l^2 h_p < \frac{1}{10}.
+\end{equation}
+For fixed $(p, O_0)$, the endpoints for distinct lattice vectors $v$ (even across different shells) are distinct because distinct points of $H$ are at least $2$ apart, and none equals $p$ or any of its $24$ neighbors. Averaging those selected pairs over $O_0 \in \cO_p$ gives a lower bound for the left-hand side of~\eqref{eq:shell-est} for any finite collection of shells.
+
+\emph{Linearization along a word.} Put $\widehat{v} := v/l$, $b_i := O_i^T a_i - r_i$, $A_i := \skewop(O_i^T O_{i+1} - \mathrm{Id})$, and $d_i := \sum_{j > i} r_j$. By orthogonality, each step rotation has symmetric deviation $O(h_p^2)$ from the identity. Multiplying successive transitions while $l h_p$ stays uniformly small yields
+\[
+O_0^T O_i = \mathrm{Id} + \sum_{j < i} A_j + O(l^2 h_p^2).
+\]
+Summing $O_0^T O_i (r_i + b_i)$ and expanding the Euclidean norm around $v$ gives
+\begin{equation}\label{eq:word-lin}
+|p_k - p| - l = \sum_{i=0}^{k-1} \left(\widehat{v} \cdot b_i + \widehat{v} \cdot A_i d_i\right) + O(l^3 h_p^2),
+\end{equation}
+where the three remainder sources are the norm expansion $C (l^2 h_p)^2 / l = O(l^3 h_p^2)$, products of rotation errors with $b_i$ totaling $O(l^2 h_p^2)$, and the sum of the $O(l^2 h_p^2) r_i$ terms over $0 \le i < k$, which is also $O(l^3 h_p^2)$.
+
+\emph{Summation over intermediate sites.} Fix a word and an index $i$. By reversibility of root steps, the prefix map $(p, O_0) \mapsto (p_i, O_i)$ on regular starting states is injective. Its image lies over $G$ and covers every frame over every deep site $x$: reversing the negative prefix from $x$ reaches a starting site $p$ within distance $3 C_{\mathrm{path}} l$ of $x$, so $A \ge 3 C_{\mathrm{path}} + 10$ ensures $B_{Al}(p) \subseteq B_{2Al}(x)$, making $p$ regular at $l$ and mapping forward back to $(x, O)$. The frames may depend on the path.
+
+At a deep site $x$, average the index-$i$ summand over $O \in \cO_x$. For fixed $r_i$, the neighbor $y = q(x, O, r_i)$ is uniform over the $24$ neighbors of $x$. Conditional on $y$, the frame is $O U$ with $U$ uniform in the stabilizer of $r_i$, and the matched next frame is $O' U$ by equivariance. Thus $b_i$ transforms to $U^T b_i$ and $A_i$ to $U^T A_i U$. The stabilizer average of $A_i$ is an invariant skew-symmetric matrix and hence $0$. The stabilizer average of $b_i$ is its projection onto $\bR r_i$, which by expanding $|r_i + b_i|$ equals
+\[
+\frac{r_i}{2}\bigl(u_{xy} + O(|b_i|^2)\bigr).
+\]
+By injectivity of the prefix map, the normalized quadratic errors sum to at most $C \sum_{p \text{ regular}} h_p^2 \le C l^4 Q$. Over sites that are not deep, the omitted portion of $T$ costs at most $C l^{10} F$ by~\eqref{eq:non-deep} and bounded strains, while incomplete frame sums cost at most $C l^{11} F$ (at most $C l^{10} F$ non-deep intermediate sites, each summand bounded by $O(l)$ since $|d_i| \le 2k = O(l)$ and $|b_i| + \|A_i\| \le O(1)$, with normalized multiplicity at most $1$). Index $i$ therefore contributes $\frac{\widehat{v} \cdot r_i}{48} T + O(l^4 Q + l^{11} F)$. Summing over $0 \le i < k$, using $\sum_i \widehat{v} \cdot r_i = l$ and the $O(l^3 h_p^2)$ remainder in~\eqref{eq:word-lin}, we obtain
+\begin{equation}\label{eq:vector-sum}
+\sum_{p \text{ regular}} \frac{1}{|\Gamma|} \sum_{O_0 \in \cO_p} (|p_k - p| - l) = \frac{l}{48} T + O(l^{12} F).
+\end{equation}
+There are $|Z| + O(l^{10} F)$ regular centers. Applying the supporting tangent at $l$, summing over all $n_l$ vectors of length $l$, and letting the finite shell set increase to all $l \ge \sqrt{8}$ proves~\eqref{eq:shell-est} by absolute convergence.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:pressure}}{Theorem 1.2}}\label{subsec:complete-thm1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pressure}]
+Write $\cE_V(Z)$ for the ordered pair sum on $Z$ and $U(Z) := |\bigcup_{z \in Z} B_{\sqrt{2}}(z)|$. From~\eqref{eq:EDP-def} and~\eqref{eq:V-tail}, the pressure ratio obeys $3/2 \le P/D \le 3/2 + \Xi(V)/32$, so $P \le 2D$ in our steep class. Proposition~\ref{prop:global-vol} and~\eqref{eq:first-shell-sum} (with $c_0 := c_2$ and $C_0 := C_6$) yield
+\begin{equation}\label{eq:two-bounds}
+\begin{aligned}
+U(Z) - 8|Z| &\ge c_0 W_j + \frac{2}{3}\,T - C_0 Q, \\
+\sum_{p \in G} \sum_{p \to q} V(|q - p|) &\ge 24\,|G|\,V(2) - D T + K D Q.
+\end{aligned}
+\end{equation}
+In the sum of the second bound of~\eqref{eq:two-bounds}, Lemma~\ref{lem:shell-est}, and $P$ times the first bound of~\eqref{eq:two-bounds}, the total linear coefficient of $T$ cancels identically:
+\begin{equation}\label{eq:linear-cancel}
+-D + \sum_{\substack{l \in \cL_H \\ l \ge \sqrt{8}}} \frac{n_l l}{48} V'(l) + \frac{2}{3} P = \frac{1}{48}\sum_{v \in H \setminus \{0\}} |v|\,V'(|v|) + \frac{2}{3} P = 0.
+\end{equation}
+All unused pairs are nonnegative because $V > 0$. Collecting the remaining terms yields
+\begin{equation}\label{eq:Z-excess}
+\cE_V(Z) + P\bigl(U(Z) - 8|Z|\bigr) - |Z| E_* \ge c_0 P W_j + (K D - C_0 P) Q - 24\,|I|\,V(2) - C D \Xi(V) F.
+\end{equation}
+Fix $K \ge 2 C_0 + 2$, so $K D - C_0 P \ge 2 D$. Once the geometric constants $(L, K, \tau, \epsilon, J, \eta)$ are set, we have $|I| \le C_J b$, $W_j \ge \tau b$, and $24 V(2) \le E_* \le \delta_0 D$ by~\eqref{eq:V-tail}. Choosing $\delta_0$ small enough in~\eqref{eq:V-tail} ensures that $24\,|I|\,V(2) + C D \Xi(V) F \le D Q + \frac{1}{2} c_0 D W_j$, bounding the right-hand side of~\eqref{eq:Z-excess} below by $c D (b + Q)$ for an absolute $c > 0$. Combining this with Lemma~\ref{lem:pruning} and shrinking $c$ if needed establishes~\eqref{eq:pressure-main}.
+\end{proof}
+
+\section{Ground States and the Riesz Constant}\label{sec:thermo-riesz}
+
+We now deduce Theorems~\ref{thm:cryst} and~\ref{thm:riesz} from Theorem~\ref{thm:pressure}.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:cryst}(1)}{Theorem 1.3(1)}: all configurations}\label{subsec:global-gs}
+
+Let $\Lambda \subset \bR^4$ be a locally finite configuration with lower density $\underline{\rho}(\Lambda) \ge 1/8$. For $\cR > 0$, set $X_{\cR} := \Lambda \cap B_{\cR}(0)$. Since every ball $B_{\sqrt{2}}(x)$ with $x \in X_{\cR}$ lies inside $B_{\cR + \sqrt{2}}(0)$, we have $|\bigcup_{x \in X_{\cR}} B_{\sqrt{2}}(x)| \le |B_{\cR + \sqrt{2}}(0)|$. Applying~\eqref{eq:pressure-main} to $X_{\cR}$ and using $P > 0$ and $m, b, Q \ge 0$ gives
+\begin{equation}\label{eq:ball-lb}
+\frac{1}{|X_{\cR}|} \sum_{\substack{x, y \in X_{\cR} \\ x \neq y}} V(|x - y|) \ge E_* - P\left(\frac{|B_{\cR+\sqrt{2}}(0)|}{|B_{\cR}(0)|} \cdot \frac{|B_{\cR}(0)|}{|X_{\cR}|} - 8\right).
+\end{equation}
+Because $|B_{\cR+\sqrt{2}}(0)|/|B_{\cR}(0)| = (1 + \sqrt{2}/\cR)^4 \to 1$ and $\limsup_{\cR \to \infty} |B_{\cR}(0)|/|X_{\cR}| = \underline{\rho}(\Lambda)^{-1} \le 8$, the parenthetical term in~\eqref{eq:ball-lb} has nonpositive $\limsup$ as $\cR \to \infty$. Hence
+\begin{equation}\label{eq:liminf-E}
+\liminf_{\cR \to \infty} \frac{1}{|X_{\cR}|} \sum_{\substack{x, y \in X_{\cR} \\ x \neq y}} V(|x - y|) \ge E_*.
+\end{equation}
+If only $\overline{\rho}(\Lambda) \ge 1/8$, passing along a subsequence $\cR_k \to \infty$ realizing $|X_{\cR_k}|/|B_{\cR_k}(0)| \to \overline{\rho}(\Lambda)$ yields $\overline{E}_V(\Lambda) \ge E_*$. Conversely, for $\Lambda = H$, every $x \in H \cap B_{\cR}(0)$ has inner sum at most $E_*$, while interior sites in $B_{\cR - \cR^{1/2}}(0)$ miss only the integrable tail $\sum_{|v| \ge \cR^{1/2}} V(|v|) \to 0$. Combined with~\eqref{eq:liminf-E} and $\rho(H) = 1/8$~\cite[\S 6.3]{Li26}, this proves that every rigid motion of $H$ attains $E_*$. Rescaling $x \mapsto t x$ with $t = (8\rho)^{-1/4}$ and $a = \pi t^2$ transfers this bound to $V(r) = e^{-\pi r^2}$ at every density $\rho \in (0, \rho_0]$.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:cryst}(2)}{Theorem 1.3(2)}: periodic configurations}\label{subsec:periodic-uniq}
+
+The idea is that a defect of a periodic configuration is repeated about $k^4$ times in a block of $k^4$ periods, while the boundary of the block contributes only terms of order $k^3$.
+
+Let $\Lambda = \Gamma_0 + \{a_1, \dots, a_M\} \subset \bR^4$ be a periodic configuration of density $1/8$ attaining $\underline{E}_V(\Lambda) = E_*$, where the fundamental parallelepiped $\Omega$ of the full-rank lattice $\Gamma_0$ has volume $8M$ and contains $M$ points of $\Lambda$. For any summable $V > 0$, fixed-radius truncation on $B_{\cR - \cR_0}(0)$ shows that the limiting per-particle energy equals the period average
+\begin{equation}\label{eq:period-avg}
+E_V(\Lambda) := \frac{1}{M} \sum_{i=1}^M \sum_{y \in \Lambda \setminus \{a_i\}} V(|y - a_i|),
+\end{equation}
+so $E_V(\Lambda) = E_*$. For each integer $k \ge 1$, put $X_k := \Lambda \cap (k\Omega)$, so $|X_k| = M k^4$. Dropping boundary-crossing pairs only lowers the energy, giving
+\begin{equation}\label{eq:Xk-energy}
+\sum_{\substack{x, y \in X_k \\ x \neq y}} V(|x - y|) \le \sum_{x \in X_k} \sum_{y \in \Lambda \setminus \{x\}} V(|x - y|) = |X_k|\,E_*.
+\end{equation}
+Meanwhile, $\bigcup_{x \in X_k} B_{\sqrt{2}}(x)$ lies inside the $\sqrt{2}$-neighborhood of $k\Omega$, whose volume is $|k\Omega| + O(k^3) = 8|X_k| + O(k^3)$. Inserting~\eqref{eq:Xk-energy} into~\eqref{eq:pressure-main} yields
+\begin{equation}\label{eq:Xk-coercive}
+c D\,\bigl(m(X_k) + b(X_k) + Q(X_k)\bigr) \le P \cdot O(k^3) = O(k^3).
+\end{equation}
+
+We claim that $\Lambda$ has no pair at distance strictly below $2/(1+\eta)$. Otherwise pick $x_0 \neq y_0 \in \Lambda$ with $|x_0 - y_0| < 2/(1+\eta)$. Every translate $\gamma \in \Gamma_0$ placing both $x_0 + \gamma$ and $y_0 + \gamma$ inside $k\Omega$ forces at least one deletion in passing to $Z_k \subseteq X_k$. Since each point of $X_k$ belongs to at most two such translated pairs, $m(X_k) \ge c' k^4$, contradicting~\eqref{eq:Xk-coercive} for large $k$.
+
+Hence $Z_k = X_k$ ($m(X_k) = 0$) and $Y_k = (1+\eta)X_k$ for every $k \ge 1$. If any $x_0 \in \Lambda$ obeyed $w_{x_0}((1+\eta)\Lambda) \ge \tau$, then every translate $x_0 + \gamma$ at distance at least $4$ from $\partial(k\Omega)$ would lie in $D_\tau(Y_k)$, forcing $b(X_k) \ge c' k^4$ and again contradicting~\eqref{eq:Xk-coercive}. Thus $w_x((1+\eta)\Lambda) < \tau$ everywhere on $\Lambda$. Every site of $X_k$ at distance at least $JL + 10$ from $\partial(k\Omega)$ therefore belongs to $G(X_k)$. If any spoke of any $x_0 \in \Lambda$ had strain $u \neq 0$, its interior translates would yield $Q(X_k) \ge c' u^2 k^4$, contradicting~\eqref{eq:Xk-coercive}. Consequently every site $p \in \Lambda$ has all $24$ nearest neighbors at exact distance $2$, so by Lemma~\ref{lem:unscaled-star}(3) every contact link edge also has length $2$, giving $e_p = 0$ everywhere. By Lemma~\ref{lem:unscaled-star}(1) and~\cite[\S 6.2]{Li26}, each connected component of the contact graph of $\Lambda$ is an entire isometric copy of $H$. The set $\Lambda$ is $2$-separated, because the $24$ nearest neighbors of each of its points have distance exactly $2$. Any copy of $H$ has covering radius $\sqrt{2} < 2$, so no point of $\Lambda$ can lie outside that component. Hence $\Lambda$ is a single rigid motion of $H$.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:cryst}(3)}{Theorem 1.3(3)}: stationary processes}\label{subsec:stat-rigid}
+
+The proof for stationary processes is the same in expectation. We apply~\eqref{eq:pressure-main} to the points of $\Phi$ in the cube $[-\cR, \cR]^4$. The boundary contributes $O(\cR^3)$, while the expected number of points is $2\cR^4$. This shows that the Palm energy is at least $E_*$. If it is equal to $E_*$, then the expected numbers of deleted and bad points, and the expected sum of the squared strains, are all at most of order $\cR^3$, and per unit volume they vanish as $\cR \to \infty$. By stationarity, almost surely every point of $\Phi$ then has $24$ neighbors at distance exactly $2$, and as in \S\ref{subsec:periodic-uniq} the process is a rigid motion of $H$. The details, among them the measurability of the choices and the proof that $\Phi$ is almost surely nonempty, are in Appendix~\ref{app:stationary}.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:riesz}}{Theorem 1.4}: the Riesz constant}\label{subsec:riesz-proof}
+
+Fix any finite $s \ge s_0$ and write $V_s(r) = r^{-s}$. Because $H$ is isometric to $\sqrt{2}\,D_4$ with covolume $|H| = 8$ and $|D_4| = 2$, its Epstein zeta function satisfies $E_* = \zeta_H(s) = 2^{-s/2}\zeta_{D_4}(s)$, and
+\begin{equation}\label{eq:riesz-scale}
+8^{s/4}\,E_* = 2^{3s/4 - s/2}\,\zeta_{D_4}(s) = 2^{s/4}\,\zeta_{D_4}(s) = |D_4|^{s/4}\,\zeta_{D_4}(s).
+\end{equation}
+
+\emph{Lower bound on $[0, 1]^4$.} Given any $N \ge 2$ distinct points $\omega_N = \{x_1, \dots, x_N\} \subset [0, 1]^4$, set $X_N := (8N)^{1/4}\omega_N \subset [0, (8N)^{1/4}]^4$. Every ball $B_{\sqrt{2}}(y)$ ($y \in X_N$) stays inside $[-\sqrt{2}, (8N)^{1/4} + \sqrt{2}]^4$, giving
+\begin{equation}\label{eq:cube-vol-excess}
+\left|\bigcup_{y \in X_N} B_{\sqrt{2}}(y)\right| - 8N \le \left((8N)^{1/4} + 2\sqrt{2}\right)^4 - 8N \le C_9\,N^{3/4}
+\end{equation}
+for an absolute constant $C_9 > 0$. Applying Theorem~\ref{thm:pressure} to $X_N$ with $V = V_s$ and $P = P_s > 0$ gives $\sum_{y \neq z \in X_N} |y - z|^{-s} \ge N E_* - P_s C_9 N^{3/4}$. Multiplying by $(8N)^{s/4}$, dividing by $N^{1 + s/4}$, taking the infimum over $\omega_N \subset [0, 1]^4$, and applying~\eqref{eq:riesz-scale} yields
+\begin{equation}\label{eq:riesz-lb}
+\frac{\cE_s([0, 1]^4; N)}{N^{1 + s/4}} \ge 2^{s/4}\,\zeta_{D_4}(s) - 8^{s/4} P_s C_9\,N^{-1/4}.
+\end{equation}
+
+\emph{Upper bound with negative surface deficit on $[0, 1]^4$.} For $N \ge 2$, put $L_N := (8N)^{1/4}$. Each of the two cosets $2\bZ^4$ and $(1,1,1,1) + 2\bZ^4$ has fundamental cube $[0, 2)^4$ of volume $16$, so averaging over $t \in [0, 2)^4$ gives
+\begin{equation}\label{eq:shift-avg}
+\frac{1}{16} \int_{[0, 2)^4} \big|H \cap (t + [0, L_N]^4)\big|\,dt = \frac{L_N^4}{8} = N.
+\end{equation}
+Choose $t_N \in [0, 2)^4$ with $|H \cap (t_N + [0, L_N]^4)| \ge N$, and select an $N$-point subset $S_N \subseteq H \cap (t_N + [0, L_N]^4)$. Partition $S_N$ along lines parallel to $e_1$. Because points of $H$ on the same $e_1$-line have first coordinates differing by at least $2$, each occupied line holds at most $1 + L_N/2$ points of $S_N$. At least $N/(1 + L_N/2)$ distinct $e_1$-lines therefore meet $S_N$. On each occupied line, let $y$ be the point of $S_N$ with largest first coordinate; its neighbor $y + 2e_1 \in H$ lies outside $S_N$, so $\sum_{z \in S_N \setminus \{y\}} |y - z|^{-s} \le E_* - 2^{-s}$. Every other point of $S_N$ contributes at most $E_*$. Summing over $y \in S_N$ gives
+\begin{equation}\label{eq:riesz-ub-raw}
+\sum_{\substack{y, z \in S_N \\ y \neq z}} |y - z|^{-s} \le N E_* - 2^{-s}\,\frac{N}{1 + L_N / 2}.
+\end{equation}
+Putting $\omega_N := L_N^{-1}(S_N - t_N) \subset [0, 1]^4$, scaling by $L_N^s = (8N)^{s/4}$, dividing by $N^{1 + s/4}$, and using~\eqref{eq:riesz-scale} gives
+\begin{equation}\label{eq:riesz-ub}
+\frac{\cE_s([0, 1]^4; N)}{N^{1 + s/4}} \le 2^{s/4}\,\zeta_{D_4}(s) - \frac{8^{s/4}\,2^{-s}}{1 + (8N)^{1/4}/2} \le 2^{s/4}\,\zeta_{D_4}(s) - c_s\,N^{-1/4}
+\end{equation}
+for all $N \ge 2$, with $c_s := 2^{-(s+3)/4} > 0$ (since $N^{-1/4} + 2^{-1/4} \le 2^{3/4}$ for $N \ge 2$). Combining~\eqref{eq:riesz-lb} and~\eqref{eq:riesz-ub} establishes~\eqref{eq:cube-deficit} and proves $C_{s,4} = 2^{s/4}\zeta_{D_4}(s)$, confirming~\cite[Conjecture~2]{BHS12} in dimension $4$ for all $s \ge s_0$.
+
+\emph{Rectifiable sets.} By the Poppy-Seed Bagel Theorem of Borodachov, Hardin, and Saff~\cite[Theorem~1, eq.~(11)]{BHS08} (extending Hardin and Saff~\cite[Theorem~2.4]{HS05} from $4$-rectifiable manifolds to compact $4$-rectifiable sets), every compact $4$-rectifiable set $A \subset \bR^{d'}$ ($d' \ge 4$) with $0 < \cH^4(A) < \infty$ (normalized so $\cH^4([0, 1]^4) = 1$) satisfies~\eqref{eq:rectifiable} for every $s \ge s_0$. More generally, \cite[Theorem~2, eq.~(14)]{BHS08} yields~\eqref{eq:weighted-rect} for every symmetric CPD-weight $w$. Specializing~\eqref{eq:rectifiable} to the unit $4$-sphere $S^4 \subset \bR^5$ (whose $4$-dimensional surface measure is $\cH^4(S^4) = 8\pi^2/3$) gives
+\begin{equation}\label{eq:S4-asymp}
+\lim_{N \to \infty} \frac{\cE_s(S^4; N)}{N^{1 + s/4}} = \left(\frac{3}{4\pi^2}\right)^{s/4} \zeta_{D_4}(s) \qquad (s \ge s_0).
+\end{equation}
+
+
+\section{Lennard--Jones Potentials and Stability}\label{sec:lj}
+
+The average over paths in \S\ref{sec:shells} also works when distant particles attract each other. Here we also estimate all pairs that the lower bound on regular paths leaves out. The result is a crystallization theorem without pressure, in which the positions of the particles and the density are both free.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:lj}}{Theorem 1.5}: Lennard--Jones potentials}\label{subsec:lj-proof}
+
+Recall from~\eqref{eq:lj-params} that $U_s(r) = r^{-2s} - 2r^{-s}$, $A_t = \sum_{v \in H \setminus \{0\}} (2/|v|)^t$, $\lambda_s = \frac{1}{2}(A_{2s}/A_s)^{1/s}$, and $e_s = -A_s^2/A_{2s}$. Rescale coordinates by $\lambda_s^{-1}$, set $\alpha := A_s/A_{2s}$, and define
+\begin{equation}\label{eq:W-lj}
+W(r) := U_s(\lambda_s r) = \alpha^2\left(\frac{2}{r}\right)^{2s} - 2\alpha\left(\frac{2}{r}\right)^s.
+\end{equation}
+By the shell gap to $2\sqrt{2}$ and convergence of $A_6$, we have $\alpha = 1 + O(2^{-s/2})$. The ordered per-particle energy of $H$ under $W$ equals $e_s$, and the equilibrium dilation condition holds identically:
+\begin{equation}\label{eq:lj-virial}
+\sum_{v \in H \setminus \{0\}} |v|\,W'(|v|) = 2s(\alpha A_s - \alpha^2 A_{2s}) = 0.
+\end{equation}
+
+We now describe the proof in five steps. The details are in Appendix~\ref{app:lj}. Let $X$ be a set of $N$ points. The energy of $X$ for $U_s$ is the energy of $\lambda_s^{-1} X$ for $W$, and the first three steps are about the points of $\lambda_s^{-1} X$.
+
+\emph{Deletion and contacts.} Fix a small $\delta > 0$. As long as two points are closer than $2 - \delta$, we delete one point of a closest pair. For large $s$, each deletion lowers the energy by at least $1$. Let $m'$ be the number of deleted points, and let $Z'$ be the set that remains. We say that two points of $Z'$ are in contact if their distance is at most $2 + \delta$. By~\cite[Proposition~2.1]{Li26} every point has at most $24$ contacts, and if it has $24$, then they are close to a rotated copy of $R$. Let $G'$ be the set of points with $24$ contacts, let $b'$ be the number of points of $Z'$ with fewer than $24$ contacts, and let $T'$ and $Q'$ be the sums of the strains and their squares over all contacts that start in $G'$.
+
+\emph{Nearest neighbors.} For large $s$, the potential satisfies
+\begin{equation}\label{eq:lj-quad}
+W(2 + u) \ge W(2) + W'(2) u + c u^2 \qquad (|u| \le \delta)
+\end{equation}
+with a fixed $c > 0$. At a point with fewer than $24$ contacts, at least one term close to $W(2) \approx -1$ is missing, and the energy is higher by at least $\frac12$. This takes the place of the volume inequality.
+
+\emph{Distant pairs.} The average over paths gives the linear term $\frac{|v|}{48} W'(|v|)\,T'$ for each $v \in H$ with $|v| \ge \sqrt 8$, as in Lemma~\ref{lem:shell-est}. Pairs that no path reaches can now have negative energy, so we also have to bound their number. Within a distance comparable to its length, such a pair has a point with a missing contact, or a strain that is too large for paths of this length. This bounds the number of these pairs, and their negative energies add up to at most $o(1)\,(b' + Q')$ in absolute value as $s \to \infty$. The linear terms cancel by~\eqref{eq:lj-virial}, and we obtain
+\begin{equation}\label{eq:lj-coercive}
+\sum_{\substack{x, y \in X \\ x \neq y}} U_s(|x - y|) \ge N e_s + c_3 (m' + b' + Q')
+\end{equation}
+for all large $s$.
+
+\emph{The surface.} Around a point with $24$ contacts, the balls of radius $2$ centered at its neighbors cover the boundary of the ball of radius $2$ centered at the point itself. So the boundary of the union of all these balls is covered by the balls around the $b'$ points with missing contacts. We project the union along the four coordinate axes and compare its volume with the volumes of the projections. This gives $b' \ge c_5 |Z'|^{3/4}$, and the lower bound in~\eqref{eq:lj-surface} follows from~\eqref{eq:lj-coercive}. For the upper bound we take $N$ points of $\lambda_s H$ in the shape of a parallelepiped.
+
+\emph{Periodic configurations.} By~\eqref{eq:lj-coercive}, applied to large blocks, every periodic configuration has at least the energy $e_s$ per particle. Suppose that it has exactly this energy. Then the numbers $m'$, $b'$, and $Q'$ of a large block are of lower order than its number of points. By periodicity there are then no deletions, no missing contacts, and no strains, and as in \S\ref{subsec:periodic-uniq} the configuration is a rigid motion of $\lambda_s H$.
+
+\subsection{Proof of \texorpdfstring{Corollary~\ref{cor:stability}}{Corollary 1.6}: stability}\label{subsec:stability-proof}
+
+We repeat the finite change of the crystal periodically, with a large period lattice $k\Lambda_0$. Then every period cell contains a pair that is too close, a point with missing neighbors, or a nonzero strain. By~\eqref{eq:pressure-main} or~\eqref{eq:lj-coercive}, the energy per cell is therefore larger than the bound that corresponds to equality in~\eqref{eq:stability-main}, by a positive amount that does not depend on $k$. As $k \to \infty$, the interaction between the different copies of the change tends to zero, and this proves~\eqref{eq:stability-main}. The details are in Appendix~\ref{app:lj}.
+
+\section{Discussion}\label{sec:discussion}
+
+For steep forces, $D_4$ is optimal among all configurations, although the linear programming bounds are not sharp in dimension $4$. The proof uses three properties of $D_4$. First, a local packing inequality is sharp for $D_4$, with equality only if the nearest neighbors are arranged as in the lattice. Second, the shortest vectors generate the lattice, so that paths of neighbors reach every point. Third, the symmetry group is so large that the rotations along a path average to zero. The following questions remain open.
+
+\begin{question}[All densities]\label{q:density}
+Is $D_4$ a ground state of the Gaussian core model in $\bR^4$ at every density?
+\end{question}
+
+This is the full conjecture of Torquato and Stillinger in dimension $4$. Theorem~\ref{thm:cryst} answers it for $\rho \le \rho_0$. A new idea is needed at high density, because inequality~\eqref{eq:pressure-main} is false for the Gaussian $e^{-a r^2}$ when $a$ is small. Indeed, by Poisson summation $E_*$ and $P$ are asymptotic to $\pi^2/(8a^2)$ and $\pi^2/(64a^2)$ as $a \to 0$. For two points very close to each other, the left side of~\eqref{eq:pressure-main} is therefore about $2 + (2\pi^2 - 16)P$, which is less than $2E_*$.
+
+\begin{question}[All exponents]\label{q:exponents}
+Does $C_{s,4} = 2^{s/4}\zeta_{D_4}(s)$ hold for every $s > 4$?
+\end{question}
+
+This is Conjecture~2 of Brauchart, Hardin, and Saff~\cite{BHS12} in dimension $4$. Theorem~\ref{thm:riesz} answers it for $s \ge s_0$ and gives the order of the next term on the unit cube, but the coefficient of that term is not known.
+
+Theorem~\ref{thm:lj} shows that the surface term of Lennard--Jones clusters has order $N^{3/4}$, but it does not give the coefficient. We expect that it comes from the lattice. As $s \to \infty$, only pairs at the smallest distance contribute, so the question becomes how many touching pairs there can be among $N$ unit balls.
+
+\begin{conjecture}[Contacts]\label{conj:contacts}
+Let $c(N)$ be the largest number of touching pairs among $N$ unit balls with disjoint interiors in $\bR^4$. Then
+\[
+c(N) = 12N - \bigl(2 \cdot 5088^{1/4} + o(1)\bigr) N^{3/4} \qquad (N \to \infty).
+\]
+\end{conjecture}
+
+For balls centered at points of the lattice this is a theorem, because Barber and Erde~\cite[Theorem~1]{BE18} determined the asymptotics of the least edge boundary in every Cayley graph on $\bZ^d$. For $D_4$, the optimal shape is the Minkowski sum of the segments $[-r, r]$ over the $12$ pairs $\pm r \in R$. This is a truncated $24$-cell, and its volume gives the constant. It remains open whether other packings can do better. In dimension $3$, Strachan~\cite{Str26} conjectured that they cannot. With the kissing number $24$ and the packing density $\pi^2/16$, the general upper bound of Bezdek (see~\cite[Corollary~7.2]{BK18}) has the same form $12N - c\,N^{3/4}$, with a smaller constant $c$.
+
+\begin{conjecture}[Surface energy of Lennard--Jones clusters]\label{conj:surface}
+For all sufficiently large $s$, the limit
+\[
+\theta_s := \lim_{N \to \infty} N^{-3/4} \Bigl( \inf_{|X| = N} \sum_{x \ne y \in X} U_s(|x - y|) - N e_s \Bigr)
+\]
+exists, and $\theta_s \to 4 \cdot 5088^{1/4}$ as $s \to \infty$.
+\end{conjecture}
+
+\appendix
+\section{The Lattice \texorpdfstring{$H$}{H} and the Potentials}\label{app:shells}\label{app:potentials}
+
+Table~\ref{tab:shells} records the exact shell radii $l = 2\sqrt{k}$ ($k = |v|^2/4$) and multiplicities $n_l = \#\{v \in H : |v| = l\} = 24 \sum_{d \mid k,\; 2 \nmid d} d$ entering~\eqref{eq:EDP-def}, \eqref{eq:V-tail}, and Lemma~\ref{lem:shell-est}.
+
+\begin{table}[htb!]
+\centering
+\caption{First twelve radial shells of the packing-scale lattice $H = 2\bZ^4 \cup ((1,1,1,1) + 2\bZ^4)$ isometric to $\sqrt{2}\,D_4$.}
+\label{tab:shells}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+Shell index $k = |v|^2/4$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ \\
+\midrule
+Squared length $l^2 = 4k$ & $4$ & $8$ & $12$ & $16$ & $20$ & $24$ & $28$ & $32$ & $36$ & $40$ & $44$ & $48$ \\
+Radius $l = 2\sqrt{k}$ & $2.000$ & $2.828$ & $3.464$ & $4.000$ & $4.472$ & $4.899$ & $5.292$ & $5.657$ & $6.000$ & $6.325$ & $6.633$ & $6.928$ \\
+Multiplicity $n_l$ & $24$ & $24$ & $96$ & $24$ & $144$ & $96$ & $192$ & $24$ & $312$ & $144$ & $288$ & $96$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Equilibrium under dilation} We show that $H$ is in equilibrium at the pressure $P$. Take $V$ in the class of \S\ref{subsec:notation} and set $x := (1+\alpha)l$ with $|\alpha| \le 1/4$ and $l \ge 4$. Then $l/2 \ge 2$ and $x - l/2 = (\frac{1}{2}+\alpha)l \ge l/4$. Convexity and monotonicity on $[2,\infty)$ give
+\[
+l\,|V'(x)| \le l\,\frac{V(l/2) - V(x)}{x - l/2} \le 4\,V(l/2).
+\]
+This majorant is summable over $|v| \ge 4$: writing $|v|^2 = 4k$ and $m := \lfloor k/4 \rfloor$, monotonicity gives $V(|v|/2) \le V(2\sqrt{m})$ for $m \ge 2$, each $m$ arises from at most four values of $k$, and $n_{2\sqrt{k}} \le C_H' k^{3/2} \le C m^{3/2}$, so summability follows directly from $\Xi(V) < \infty$ in~\eqref{eq:V-tail}. Treating the finitely many vectors $|v| < 4$ separately, dominated convergence justifies termwise differentiation at $\alpha = 0$. Hence $\alpha \mapsto \sum_{v \in H \setminus \{0\}} V((1+\alpha)|v|) + P(8(1+\alpha)^4 - 8)$ is stationary at $\alpha = 0$. The proof of Theorem~\ref{thm:pressure} uses only the identity~\eqref{eq:linear-cancel}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:quad-steep}]
+For $u \in [0, u_0(K)]$ and $v \in [0, u_0(K)]$, the fundamental theorem of calculus writes
+\begin{equation}\label{eq:ftc-both}
+\begin{aligned}
+V(2 + u) - V(2) + D u &= D \int_0^u \left(1 - \frac{|V'(2 + t)|}{D}\right) dt, \\
+V(2 - v) - V(2) - D v &= D \int_0^v \left(\frac{|V'(2 - t)|}{D} - 1\right) dt.
+\end{aligned}
+\end{equation}
+It suffices to show both integrands are at least $2 K t$ on $[0, u_0(K)]$. For $V_a(r) = e^{-a r^2}$, using $1 + t/2 \le e^{t/2}$ gives $1 - |V_a'(2 + t)|/D \ge 1 - e^{-(4a - 1/2)t}$. If $(4a - 1/2)t \le 1$, then $1 - e^{-x} \ge x/2$ yields $(2a - 1/4)t \ge 2Kt$ for $a \ge K + 1$; if $(4a - 1/2)t > 1$, then $1 - e^{-1} > 1/2 \ge 2 K u_0(K) \ge 2 K t$. On the inward side, $4t - t^2 \ge 3t$ on $[0, 1/4]$ gives
+\begin{equation}\label{eq:gauss-inward}
+\frac{|V_a'(2 - t)|}{D} - 1 \ge \left(1 - \frac{t}{2}\right)(1 + 3at) - 1 = \left(3a - \frac{1}{2} - \frac{3a}{2}\,t\right)t \ge \left(\frac{21}{8}\,a - \frac{1}{2}\right)t \ge 2 K t
+\end{equation}
+for $a \ge K + 1$. For $V_s(r) = r^{-s}$, using $\log(1 + t/2) \ge t/3$ on $[0, 1/4]$ yields $1 - |V_s'(2 + t)|/D \ge 1 - e^{-(s+1)t/3} \ge 2Kt$ for $s \ge 12 K$ by the same case split, while Bernoulli's inequality gives $(1 - t/2)^{-s-1} - 1 \ge \frac{s+1}{2} t \ge 2 K t$. Integrating~\eqref{eq:ftc-both} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:admissible}]
+Consider $V_a(r) = e^{-a r^2}$ first. For $a \ge 1$ and $r \ge 2$, we have $V_a''(r) = (4a^2 r^2 - 2a)e^{-a r^2} > 0$, $D = 4a e^{-4a}$, and $V_a(2)/D = (4a)^{-1} \to 0$. Every $l \in \cL_H$ with $l \ge \sqrt{8}$ satisfies $l^2 = 4k$ for some $k \ge 2$, and $n_l \le C_H' l^3$, so
+\[
+\Xi(V_a) \le \sum_{\substack{l \in \cL_H \\ l \ge \sqrt{8}}} n_l l^{12}\left(\frac{1}{4a} + \frac{l}{2}\right) e^{-a(l^2 - 4)} \le C_H' \sum_{k=2}^{\infty} (4k)^{8} e^{-4a(k-1)} \longrightarrow 0 \qquad (a \to \infty).
+\]
+This verifies~\eqref{eq:V-tail} and gives $P/D \to 3/2$. For~\eqref{eq:V-prune}, $V_a(2/(1+\eta))/D = (4a)^{-1} \exp\bigl(4a(1 - (1+\eta)^{-2})\bigr) \to \infty$ as $a \to \infty$. Condition~\eqref{eq:V-quad} is Lemma~\ref{lem:quad-steep}.
+
+Next take $V_s(r) = r^{-s}$. We have $V_s''(r) = s(s+1)r^{-s-2} > 0$ on $(0, \infty)$, $D = s 2^{-s-1}$, and $V_s(2)/D = 2/s \to 0$. Since $2/l \le 1/\sqrt{2}$ for every $l \ge \sqrt{8}$,
+\[
+\Xi(V_s) = \frac{2}{s} \sum_{\substack{l \in \cL_H \\ l \ge \sqrt{8}}} n_l l^{12} \left(\frac{2}{l}\right)^s + \sum_{\substack{l \in \cL_H \\ l \ge \sqrt{8}}} n_l l^{12} \left(\frac{2}{l}\right)^{s+1} \longrightarrow 0 \qquad (s \to \infty),
+\]
+establishing~\eqref{eq:V-tail}. Also $V_s(2/(1+\eta))/D = (2/s)(1+\eta)^s \to \infty$, verifying~\eqref{eq:V-prune}. Condition~\eqref{eq:V-quad} is again Lemma~\ref{lem:quad-steep}.
+
+Finally, for $V(r) = e^{-a r^\beta}$ ($\beta \ge 1$) and $V(r) = e^{-\kappa r}/r$, convexity on $[2, \infty)$ holds for large $a$ or $\kappa$. For $l \ge \sqrt{8}$, the ratios $(V(l)+|V'(l)|)/D$ are bounded by a fixed polynomial in $l$ times $e^{-a(l-2)}$ (respectively $e^{-\kappa(l-2)}$), while $V(2/(1+\eta))/D$ grows exponentially. On $[7/4, 9/4]$, the quantity $(-\log|V'(r)|)'$ equals $a\beta r^{\beta-1} - (\beta-1)/r$ for the stretched exponential and $\kappa + r^{-1} + (r(\kappa r + 1))^{-1}$ for Yukawa. Both exceed $4K$ for sufficiently large $a$ or $\kappa$. Hence on $t \in [0, (4K)^{-1}]$ we have $1 - |V'(2+t)|/D \ge 1 - e^{-4Kt} \ge 2Kt$ and $|V'(2-t)|/D - 1 \ge e^{4Kt} - 1 \ge 2Kt$, proving~\eqref{eq:V-quad}.
+\end{proof}
+
+\section{The Order of the Constants}\label{app:constants}
+
+The constants in Theorem~\ref{thm:pressure} are chosen in the following order. Each one depends only on those before it.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{The constants $L$ and $K$.} Fix $L = 20$. Then the sectors at a point (\S\ref{sec:sectors}) and its truncated Voronoi cell (\S\ref{sec:voronoi}) depend only on points at distance less than $L$. Fix $K \ge 2$ so large that the quadratic term $K D u^2$ in~\eqref{eq:V-quad} outweighs the quadratic error $P \cdot C Q \le 2 C D Q$ of the volume (\S\ref{sec:voronoi}), and put $u_0 := (4K)^{-1} \le 1/8$.
+\item \emph{The threshold $\tau$, which depends on $L$ and $K$.} Choose $\tau \le \min(\tau_2, \tau(2), \tau(3), 1)$ with $C_2 11^4 \tau \le h_0$, and so small that for every point with $w_p < \tau$ the $24$ strains in $Z$ lie in $[-u_0, u_0]$ (together with the choice of $\eta$ below) and the lattice frames extend to balls of radius $10$ (\S\ref{sec:pruning}).
+\item \emph{The tolerance $\epsilon$, which depends on $L$ and $K$.} Choose $\epsilon$ so small that the losses $C \epsilon W_j$ from the sectors at the cut and the strains of the edges next to the cut are together at most $\frac{1}{12} W_j$ (\S\S\ref{sec:sectors}--\ref{sec:voronoi}).
+\item \emph{The number of layers $J$, which depends on $\epsilon$, $L$, and $\tau$.} The bounds $\tau b \le W_j \le 24 C (jL + 1)^4 b$ guarantee, if $J$ is large enough, that some $j$ with $2 \le j \le J$ satisfies $W_{j+1} - W_{j-1} \le \epsilon W_{j-1}$ (\S\ref{sec:sectors}). They also give $|I_j| \le C_J b$.
+\item \emph{The parameter $\eta$, which depends on $J$, $\tau$, and $K$.} Choose $\eta \le \min(\eta_2, \eta(2), \eta(3), 1)$ with $C_U \eta \le u_0/2$, and so small that the change of volume $8\pi^2 \eta |I_j| \le 8\pi^2 C_J \eta b$ under the dilation and the strain $C_J \eta^2 b$ next to the cut are together at most $\frac{1}{24}\tau b \le \frac{1}{24} W_j$ (\S\S\ref{sec:sectors}--\ref{sec:voronoi}).
+\item \emph{The tolerance $\delta_0$, which depends on $J$, $\tau$, and $K$.} Choose $\delta_0$ so small that the errors $C \delta_0 D (|I_j| + Q)$ from the distant shells (\S\ref{sec:shells}, where the weight $n_l l^{12}$ is needed) and the energy $|I_j| E_* \le C_J \delta_0 D b$ of the points that were cut out are together at most $D Q + \frac12 c_2 D W_j$, with $c_2$ from Proposition~\ref{prop:global-vol}. This leaves the term $c D (b + Q)$ in Theorem~\ref{thm:pressure}.
+\item \emph{The thresholds $a_0$ and $s_0$.} They are chosen last, by Lemma~\ref{lem:admissible}, so that $V \in \cV(\eta, u_0, K, \delta_0)$.
+\end{enumerate}
+
+
+\section{Linear Rigidity of the Regular \texorpdfstring{$24$}{24}-Cell}\label{app:rigidity}
+
+In Section~\ref{sec:pruning} we know only that the angles between neighboring directions are not much smaller than $60^\circ$. This appendix shows that such one-sided bounds already force the shape of the $24$-cell, with an error that is linear in the excess. For stars of total weight $24$ with very small excess, a linear bound of this kind is Proposition~8.1 of~\cite{Li26}, which is related to an infinitesimal estimate of Tomar~\cite{Tom26}. Lemma~\ref{lem:lin-rigid} applies to any $24$ unit vectors near the roots and needs only the one-sided bounds on the angles. We prove it independently.
+
+Write $\hat r := r/2$ for $r \in R$, and call $\{r, r'\} \subset R$ a link if $|r - r'| = 2$, that is, if $\hat r \cdot \hat r' = 1/2$. There are $96$ links. The root $2e_1$ is linked to the eight roots $(1, \pm 1, \pm 1, \pm 1)$, whose halves sum to $4e_1$. By transitivity of $\Aut(H)$ on $R$,
+\begin{equation}\label{eq:link-sum}
+\sum_{r' :\, \{r, r'\} \in E_{\mathrm{link}}} \hat r' = 4 \hat r \qquad (r \in R).
+\end{equation}
+
+\begin{lemma}[Infinitesimal rigidity]\label{lem:inf-rigid}
+Let $x_r \in \bR^4$ $(r \in R)$ satisfy $x_r \cdot \hat r = 0$ for every $r \in R$ and $\hat r \cdot x_{r'} + \hat r' \cdot x_r = 0$ for every link $\{r, r'\}$. Then there is a skew-symmetric matrix $A$ with $x_r = A \hat r$ for all $r \in R$.
+\end{lemma}
+
+\begin{proof}
+The points $\hat r$ are the vertices of a regular $24$-cell. Its edges are the links, and its $24$ facets are regular octahedra. We first treat one facet. In a suitable orthonormal basis $f_1, \dots, f_4$ its vertices are $(f_1 + \sigma f_j)/\sqrt{2}$ with $\sigma = \pm 1$ and $j \in \{2, 3, 4\}$, and two of them are linked exactly when their indices $j$ differ. Let $z_{\sigma j}$ be $\sqrt{2}$ times the vector $x_r$ at the vertex $(f_1 + \sigma f_j)/\sqrt{2}$. Put $a_{\sigma j} := f_1 \cdot z_{\sigma j}$, and $b^k_{\sigma j} := f_k \cdot z_{\sigma j}$ for $k \in \{2, 3, 4\} \setminus \{j\}$. The first hypothesis says that $f_j \cdot z_{\sigma j} = -\sigma a_{\sigma j}$. The second one says that for $j \neq k$ and all signs $\sigma, \tau$,
+\begin{equation}\label{eq:octa-link}
+a_{\tau k} + \sigma\, b^j_{\tau k} + a_{\sigma j} + \tau\, b^k_{\sigma j} = 0.
+\end{equation}
+Summing~\eqref{eq:octa-link} over the four choices of signs gives $(a_{+k} + a_{-k}) + (a_{+j} + a_{-j}) = 0$ for each of the three pairs $\{j, k\} \subset \{2, 3, 4\}$. Hence $a_{+j} + a_{-j} = 0$ for every $j$, and we may write $a_{\sigma j} = \sigma a_j$. Multiplying~\eqref{eq:octa-link} by $\sigma\tau$ now gives
+\[
+\sigma \bigl(a_k + b^k_{\sigma j}\bigr) = -\tau \bigl(a_j + b^j_{\tau k}\bigr).
+\]
+The left side does not depend on $\tau$ and the right side does not depend on $\sigma$, so both sides equal a constant $\beta_{kj}$, and $\beta_{jk} = -\beta_{kj}$. Thus $b^k_{\sigma j} = -a_k + \sigma \beta_{kj}$. Define $A$ by
+\[
+A f_1 := -\sum_{k=2}^4 a_k f_k, \qquad A f_j := a_j f_1 + \sum_{k \neq 1, j} \beta_{kj} f_k \quad (j = 2, 3, 4).
+\]
+Then $A$ is skew-symmetric, and comparing coordinates gives $z_{\sigma j} = A(f_1 + \sigma f_j)$. So the claim holds on each facet, with a matrix that may depend on the facet.
+
+If two facets share a triangle, their matrices agree on three linearly independent vectors. The difference of the two matrices is skew-symmetric of rank at most $1$, and a skew-symmetric matrix has even rank, so the difference is $0$. Any two facets are joined by a chain of facets in which neighbors share a triangle. Hence one matrix $A$ serves all $24$ roots.
+\end{proof}
+
+\begin{lemma}[Linear rigidity from one-sided angle bounds]\label{lem:lin-rigid}
+There are absolute constants $\kappa_0 > 0$ and $C_R > 0$ with the following property. Let $u_r \in S^3$ $(r \in R)$ be unit vectors, let $O_0 \in \Ogrp(4)$ satisfy $|u_r - O_0 \hat r| \le \kappa_0$ for all $r \in R$, and put $\varepsilon := \max_{\{r, r'\} \in E_{\mathrm{link}}} (u_r \cdot u_{r'} - \frac12)_+$. Then some $O \in \Ogrp(4)$ satisfies
+\begin{equation}\label{eq:lin-rigid}
+\max_{r \in R} |u_r - O \hat r| \le C_R\, \varepsilon.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\Ogrp(4)$ is compact, there is an $O \in \Ogrp(4)$ that minimizes $\sum_{r \in R} |u_r - O \hat r|^2$. Replacing $u_r$ by $O^{-1} u_r$, we may assume that $O$ is the identity. Put $x_r := u_r - \hat r$ and $\rho := \max_{r \in R} |x_r|$. Then $\rho^2 \le \sum_r |x_r|^2 \le 24 \kappa_0^2$, so $\rho \le 5 \kappa_0$. Since $\hat r \cdot A \hat r = 0$ for skew-symmetric $A$, differentiating $\sum_r |u_r - e^{tA} \hat r|^2$ at $t = 0$ gives
+\begin{equation}\label{eq:best-frame}
+\sum_{r \in R} x_r \cdot A \hat r = 0 \qquad \text{for every skew-symmetric matrix } A.
+\end{equation}
+From $|u_r| = 1$ we get $x_r \cdot \hat r = -\frac12 |x_r|^2$. For a link $\ell = \{r, r'\}$ put $a_\ell := \hat r \cdot x_{r'} + \hat r' \cdot x_r$. Then $u_r \cdot u_{r'} - \frac12 = a_\ell + x_r \cdot x_{r'}$, and so $a_\ell \le \varepsilon + \rho^2$. By~\eqref{eq:link-sum},
+\[
+\sum_\ell a_\ell = \sum_{r \in R} x_r \cdot 4 \hat r = -2 \sum_{r \in R} |x_r|^2 \ge -48 \rho^2 .
+\]
+There are $96$ links, so each $a_\ell$ is at least $-48\rho^2 - 95(\varepsilon + \rho^2)$, and therefore $|a_\ell| \le 95\,\varepsilon + 143\,\rho^2$ for every link.
+
+Let $A_1, \dots, A_6$ be a basis of the skew-symmetric matrices, and consider the linear map that sends $(x_r)_{r \in R}$ to the numbers $x_r \cdot \hat r$ $(r \in R)$, $a_\ell$ ($\ell$ a link), and $\sum_r x_r \cdot A_i \hat r$ $(1 \le i \le 6)$. This map is injective. Indeed, if all these numbers vanish, Lemma~\ref{lem:inf-rigid} gives $x_r = A \hat r$ for one skew-symmetric $A$, and then $\sum_r |A \hat r|^2 = 0$, so $x_r = 0$ for all $r$. An injective linear map between finite-dimensional spaces is bounded below, so there is an absolute constant $C \ge 1$ with $\rho \le C(\varepsilon + \rho^2)$. Take $\kappa_0 := (10 C)^{-1}$. Then $C \rho \le 5 C \kappa_0 = \frac12$, and hence $\rho \le 2 C \varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:scaled-star}]
+By local compactness of $2$-separated point sets in $\overline{B_{2\sqrt{2}}(0)}$, any sequence of packings with $p = 0$ and $w_0 \to 0$ has a Hausdorff-convergent subsequence whose limit $Y_\infty$ is a packing with $w_0(Y_\infty) = 0$. By~\cite[Proposition~2.1]{Li26}, $Y_\infty \cap B_{2\sqrt{2}}(0) \setminus \{0\}$ equals $O R$ for some $O \in \Ogrp(4)$. Suppose $Y_\infty \setminus (\{0\} \cup O R)$ contained a point $y$ with $|y| \in (0, 2\sqrt{2})$. Lemma~\ref{lem:covering-cosine} supplies $r \in R$ with $(y/|y|) \cdot (O r / 2) \ge 1/\sqrt{2}$, forcing
+\[
+|y - O r|^2 = |y|^2 + 4 - 4|y|\frac{y \cdot O r}{2|y|} \le |y|^2 + 4 - 2\sqrt{2}|y| = (|y| - \sqrt{2})^2 + 2 < 4,
+\]
+contradicting $|y - O r| \ge 2$. Thus $Y_\infty$ has no extra point in $B_{2\sqrt{2}}(0)$. By compactness, taking $\tau_0 > 0$ small enough ensures assertion~(1), makes $t_p$ as small as we like, and gives $O_0 \in \Ogrp(4)$ and a bijection $i \mapsto r_i \in R$ such that the unit directions $u_i := (q_i - p)/d_i$ satisfy $|u_i - O_0 r_i/2| \le \kappa_0$ for all $i$, where $\kappa_0$ is the constant of Lemma~\ref{lem:lin-rigid}.
+
+For any distinct $i, j$, the separation $|q_i - q_j| \ge 2$ expands as
+\begin{equation}\label{eq:pair-sep}
+4 \le d_i^2 + d_j^2 - 2 d_i d_j (u_i \cdot u_j) = (2 + \delta_i)^2 + (2 + \delta_j)^2 - 2(2+\delta_i)(2+\delta_j)(u_i \cdot u_j),
+\end{equation}
+which rearranges to
+\begin{equation}\label{eq:cos-excess}
+u_i \cdot u_j - \frac{1}{2} \le \frac{2(\delta_i + \delta_j) + \delta_i^2 + \delta_j^2 - \delta_i \delta_j}{2(2+\delta_i)(2+\delta_j)} \le \frac{\delta_i + \delta_j}{4} + \frac{(\delta_i + \delta_j)^2}{8}.
+\end{equation}
+With $\tau_0$ small enough that $\delta_i + \delta_j \le 1/2$, this gives
+\begin{equation}\label{eq:E-bound}
+\max_{i \neq j} \left( u_i \cdot u_j - \frac{1}{2} \right)_+ \le \frac{1}{2} \max_{i \neq j} (\delta_i + \delta_j) \le \frac{t_p}{2}.
+\end{equation}
+Lemma~\ref{lem:lin-rigid} therefore yields $O_p \in \Ogrp(4)$ satisfying
+\begin{equation}\label{eq:ang-rig}
+\max_{1 \le i \le 24} \left| u_i - \frac{O_p r_i}{2} \right| \le C_R\, t_p,
+\end{equation}
+and hence $|(q_i - p) - O_p r_i| \le \delta_i + 2|u_i - O_p r_i/2| \le (1 + 2 C_R)\, t_p$ for all $1 \le i \le 24$.
+
+Next let $q \in Y \cap B_{2\sqrt{2}}(p)$ lie outside $\{p, q_1, \dots, q_{24}\}$, and put $r := |q - p| \in [2.7, 2\sqrt{2})$ and $u_q := (q - p)/r$. By Lemma~\ref{lem:covering-cosine} and~\eqref{eq:ang-rig}, some $i$ satisfies $u_q \cdot u_i \ge 1/\sqrt{2} - C_R t_p$. From $4 \le |q - q_i|^2 = r^2 + d_i^2 - 2 r d_i (u_q \cdot u_i)$ we obtain
+\begin{equation}\label{eq:extra-site}
+r\bigl(2\sqrt{2} - r\bigr) \le (d_i^2 - 4) + 2 r \bigl(\sqrt{2} - d_i(u_q \cdot u_i)\bigr) \le C_1' t_p,
+\end{equation}
+so $2\sqrt{2} - r \le C_2' t_p$. Since $Y$ is $2$-separated, $B_{2\sqrt{2}}(p)$ holds at most an absolute number $N_0$ of points, making the total cubic weight of sites outside $\{p, q_1, \dots, q_{24}\}$ at most $N_0 (C_2' t_p / g)^3 = O(t_p^3)$ where $g := 2\sqrt{2} - 2$. Because $w(2 + \delta) = (1 - \delta/g)^3 \le 1 - \frac{2}{g}\delta$ for $\delta \in [0, g/3]$,
+\begin{equation}\label{eq:wp-tp}
+w_p = 24 - \sum_{i=1}^{24} w(2 + \delta_i) - \sum_{q \notin \{p, q_1, \dots, q_{24}\}} w(|q - p|) \ge \frac{2}{g} t_p - C_3' t_p^3.
+\end{equation}
+Shrinking $\tau_0$ so that $C_3' t_p^2 \le 1/g$ gives $t_p \le g w_p$, proving~\eqref{eq:scaled-star} and assertion~(3).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:unscaled-star}]
+Set $\tilde{d}_r := |z_{p+r} - z_p| = 2 + u_{pr}$ and $\tilde{u}_r := (z_{p+r} - z_p)/\tilde{d}_r = u_r$. By Lemma~\ref{lem:scaled-star}(2), each link pair $\{r, r'\} \in E_{\mathrm{link}}$ satisfies $|(q_r - q_{r'}) - O_p(r - r')| \le 2 C_Y w_p$ in $Y$, whence dividing by $1 + \eta$ yields $|v_{rr'}| \le 2 C_Y \tau_1 + 2\eta_1$ for $v_{rr'} := |z_{p+r} - z_{p+r'}| - 2$; similarly $|u_{pr}| \le C_Y \tau_1 + 2\eta_1$, so $e_p \le C(\tau_1 + \eta_1)$ even when $w_p < \tau_1$ is assumed only at $p$. Expanding $|z_{p+r} - z_{p+r'}|^2$ on each link pair yields
+\begin{equation}\label{eq:unscaled-cos}
+\tilde{u}_r \cdot \tilde{u}_{r'} - \frac{1}{2} = \frac{\tilde{d}_r^2 + \tilde{d}_{r'}^2 - (2 + v_{rr'})^2 - \tilde{d}_r \tilde{d}_{r'}}{2 \tilde{d}_r \tilde{d}_{r'}} \le C_0\bigl(|u_{pr}| + |u_{pr'}| + |v_{rr'}|\bigr)
+\end{equation}
+for an absolute constant $C_0$ (for example $C_0 = 2$ once all deviations lie in $[-1/4, 1/4]$). The right side of~\eqref{eq:unscaled-cos} is at most $C_0 e_p$. Since $\tilde{u}_r = u_r$, Lemma~\ref{lem:scaled-star}(2) shows that $|\tilde{u}_r - O_p r/2| \le \kappa_0$ for all $r \in R$ once $\tau_1$ is small. So Lemma~\ref{lem:lin-rigid} applies with the root labeling of Lemma~\ref{lem:scaled-star} and gives $\widetilde{O}_p \in \Ogrp(4)$ with $|\tilde{u}_r - \widetilde{O}_p r / 2| \le C_R C_0 e_p$ for all $r \in R$. Together with $|\tilde{d}_r - 2| \le e_p$ this yields~\eqref{eq:unscaled-frame}.
+
+For~(2), every $z' \in Z \setminus (\{z_p\} \cup \{z_{p+r}\})$ satisfies $|z' - z_{p+r}| \ge 2/(1+\eta) \ge 2 - 2\eta$ for all $r \in R$. Applying Lemma~\ref{lem:covering-cosine} to $(z' - z_p)/|z' - z_p|$ and using~\eqref{eq:unscaled-frame} as in~\eqref{eq:extra-site} gives $|z' - z_p| \ge 2\sqrt{2} - C_U e_p - C_U \eta$. When every $q \in N(p)$ also satisfies $w_q < \tau_1$, choose $q = p + r \in N(p)$ maximizing the cosine between $z' - z_p$ and $z_q - z_p$ (which is at least $1/\sqrt{2} - O(e_p)$ by Lemma~\ref{lem:covering-cosine} and~\eqref{eq:unscaled-frame}). By Lemma~\ref{lem:scaled-star}(1) at $q$, either $z'$ is one of the $24$ contact spokes of $q$ (so $|z' - z_q| \ge 2 - e_q$) or $|z' - z_q| \ge 2.7/(1+\eta) > 2.4 > 2$. In both cases $|z' - z_q| \ge 2 - e_q$, and inserting this into~\eqref{eq:extra-site} gives~\eqref{eq:eta-free-sep} without any $\eta$ term.
+
+Under the hypothesis of~(3), every $\{r, r'\} \in E_{\mathrm{link}}$ satisfies $|(1+\eta)(z_{p+r} - z_{p+r'})| \le 2 + C(\tau_1) < 2.2$, so $p + r'$ is a contact neighbor of $p + r$. Since $|z - z'| - 2 = (1+\eta)^{-1}(|y - y'| - 2) - \frac{2\eta}{1+\eta}$, each spoke obeys $||z - z'| - 2| \le (|y - y'| - 2) + 2\eta$. Summing over $p$ and $N(p)$ via Lemma~\ref{lem:scaled-star} yields~\eqref{eq:ep-wp}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:frame-prop}]
+Let $p$ and $q = p + r_0$ be adjacent contact neighbors with $w_p, w_q < \tau_2$. In the frame $\widetilde{O}_p$, the reverse step $z_p - z_q$ is within $C_U e_p$ of $-\widetilde{O}_p r_0$, while the $8$ shared contact neighbors $\{z_{p+r} : |r - r_0| = 2\}$ obey
+\begin{equation}\label{eq:shared-nbrs}
+z_{p+r} - z_q = (z_{p+r} - z_p) - (z_q - z_p) = \widetilde{O}_p (r - r_0) + O(e_p).
+\end{equation}
+For $\tau_2$ and $\eta_2$ small enough, these $9$ vectors in $Z - z_q$ have lengths in $(1.9, 2.1)$, so their scaled $Y$-lengths stay strictly below $2.2$; by Lemma~\ref{lem:scaled-star}(1), they are $9$ distinct contact spokes of $q$. In the frame $\widetilde{O}_q$, they lie within $C_U e_q$ of $9$ distinct root vectors $\widetilde{O}_q s_0, \dots, \widetilde{O}_q s_8 \in \widetilde{O}_q R$. As $e_p + e_q \to 0$, $\widetilde{O}_p^{-1} \widetilde{O}_q$ sends $\{s_0, \dots, s_8\}$ onto $\{-r_0\} \cup \{r - r_0 : |r - r_0| = 2\}$. By~\cite[\S 6.2]{Li26}, these $9$ vectors generate $H$ over $\bZ$ and contain four linearly independent vectors forming a uniformly well-conditioned basis of $\bR^4$. Any orthogonal transformation preserving them therefore lies in the finite group $\Aut(H)$, whose elements have positive minimum separation $\delta_{\mathrm{Aut}} > 0$. By compactness, for small $\tau_2$ there is a unique $g_{pq} \in \Aut(H)$ matching each $s_k$ to its ideal neighbor of $r_0$, and comparing the four basis columns gives~\eqref{eq:adj-align}. The same argument with Lemma~\ref{lem:scaled-star} yields $\|O_p^{-1} O_q - I\| \le C_A (w_p + w_q)$ in $Y$.
+
+For~(2), work first in $Y$. Every $v \in H$ with $|v| \le 2M + 1.5$ is reached from $0$ by a monotone-coordinate word in $R$ of length at most $2M + 3$ (subtracting one sign vector $(\pm 1, \pm 1, \pm 1, \pm 1)$ if the coordinates are odd, followed by signed steps $\pm 2 e_k$ toward $0$), staying inside $B_{2M + 2.5}(0)$. Transporting the frame $O_p$ along root steps via~(1) produces cumulative frame drift at most $C_1(M) h$ and displacement error from $p + O_p v$ at most $C_2(M) h$, where $h := \max_{q \in Y \cap B_{2M+3}(p)} w_q$. Choosing $\tau(M)$ so that $C_2(M) h < 1/4$ ensures that any two paths to the same $p + O_p v$ end within distance $1/2 < 2$, hence at the exact same site $\phi_Y(p + O_p v) \in Y$, while distinct $v \neq v' \in H$ stay at least $2 - 1/2 > 0$ apart. Finally, given any $y \in Y \cap B_{2M}(p)$, because $H$ has covering radius $\sqrt{2}$ (verified in~\cite[\S 6.2]{Li26} by coordinate rounding in $2\bZ^4$ and $(1,1,1,1) + 2\bZ^4$), some $v \in p + O_p H$ satisfies $|y - v| \le \sqrt{2}$, so $|v - p| \le 2M + \sqrt{2} < 2M + 1.5$. Then $|y - \phi_Y(v)| \le \sqrt{2} + C_2(M) h < 2$, forcing $y = \phi_Y(v)$ by $2$-separation. This proves~\eqref{eq:buffered-prop}. The same argument applies in $Z$ once $\eta \le \eta(M) \le (2M+3)^{-1}$ ensures $z_q \in B_{2M+3}(z_p) \implies q \in B_{2M+4}(p)$, $C_2(M) \max_{z_q \in Z \cap B_{2M+3}(z_p)} e_q < 1/4$, and $\sqrt{2} + 1/4 < 2/(1+\eta)$.
+\end{proof}
+
+\section{Volume Estimates}\label{app:volume}\label{app:mixed-sector}
+
+\begin{proof}[Proof of Lemma~\ref{lem:sector-decomp}]
+By~\cite[Proposition~3.1(c)]{Li26}, every $x \in C_S$ has all its nearest sites in $S$. Since pairwise bisector hyperplanes have measure zero, $\{C_S \cap \Vor_Y(p) : p \in S\}$ partitions $C_S$ up to a null set, giving $\sum_{p \in S} |C_S \cap \Vor_Y(p)| = |C_S|$. Each unordered pair $\{p, q\} \subseteq S$ enters the double sum twice, contributing $(\frac{1}{6} + \frac{1}{6}) w(|p-q|)A(C_S, m_{pq}) = \frac{1}{3} w(|p-q|)A(C_S, m_{pq})$. Thus $\sum_{p \in S} L_p(C_S) = \gamma(C_S)$. Applying~\cite[Proposition~4.1(a)]{Li26} yields $\gamma(C_S) = \theta_S \gamma(K_S)$ with $\theta_S \in [0, 1]$, and~\cite[Proposition~5.1]{Li26} ensures $\gamma(K_S) \ge 0$ because $S$ is affinely independent, $2$-separated, and has $r_S < \sqrt{2}$. This proves~\eqref{eq:sector-sum}.
+
+Now fix $p \in Y$. The sectors $C_S$ with $p \in S$ are disjoint and cover $\Vor_Y(p) \cap \Omega_Y = \Vor_Y(p) \cap \operatorname{int} B_{\sqrt{2}}(p)$ up to null sets by~\cite[Proposition~3.1(b)--(c)]{Li26}, so $\sum_{S \ni p} |C_S \cap \Vor_Y(p)| = U_p(Y)$. By~\cite[\S 4.2]{Li26}, the sectors incident to $p$ partition the unit ball at $p$ (so $\sum_{S \ni p} A(C_S, p) = 1$), while disjoint sectors incident to each midpoint $m_{pq}$ satisfy $\sum_{S \supseteq \{p, q\}} A(C_S, m_{pq}) \le 1$. Since $w \ge 0$, summing~\eqref{eq:Lp-def} over $S \ni p$ gives
+\begin{equation}\label{eq:site-sum-proof}
+\sum_{S \ni p} L_p(C_S) \le U_p(Y) - 12 + \frac{1}{6}\sum_{q \in Y \setminus \{p\}} w(|p-q|) = U_p(Y) - 8 - \frac{1}{6}\,w_p,
+\end{equation}
+which is~\eqref{eq:site-sum}. Finally, sum~\eqref{eq:site-sum} over $p \in I$ and split labels $S$ meeting $I$ into interior labels $S \subseteq I$ (whose sum over $p \in S$ equals $\gamma(C_S) \ge 0$ by~\eqref{eq:sector-sum}) and mixed labels ($S \cap I \neq \emptyset$, $S \not\subseteq I$). Dropping the nonnegative interior sums yields~\eqref{eq:interface-red}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mixed-sector}]
+Work in isometric coordinates with $p = 0$. Match each $q \in Y \cap B_{5.9}(0)$ to its unique ideal partner $q_0 \in H \cap B_{5.9}(0)$ obeying $|q - q_0| \le h$. Because $|v|^2 \in 4\bZ$ on $H$, the boundary sphere $\partial B_{5.9}(0)$ avoids every shell ($5.9^2 = 34.81 \in (32, 36)$). The Voronoi cell of $0$ in $H$ is the regular $24$-cell
+\begin{equation}\label{eq:vor-24cell}
+\Vor_H(0) = \left\{x \in \bR^4 : |x_i| \le 1 \text{ for } 1 \le i \le 4,\;\; \sum_{i=1}^4 |x_i| \le 2\right\}.
+\end{equation}
+Its $24$ vertices (deep holes) are the permutations of $(\pm 1, \pm 1, 0, 0)$, all at radius $\sqrt{2}$. Each deep hole $v$ is equidistant from $8$ sites of $H$, forming a regular cross-polytope with vertices $v \pm \sqrt{2} e_1, \dots, v \pm \sqrt{2} e_4$ in an orthonormal frame at $v$ (for $v = (1,1,0,0)$ these are $(0,0,0,0)$, $(2,2,0,0)$, $(2,0,0,0)$, $(0,2,0,0)$, and $(1,1,\pm 1,\pm 1)$). Every remaining site of $H$ lies at distance at least $\sqrt{6}$ from $v$. Express any $x \in \Vor_H(0)$ as $x = \sum_j \lambda_j v_j$; then $2 - |x|^2 = \sum_j \lambda_j |v_j - x|^2$. Two distinct permutations of $(\pm 1, \pm 1, 0, 0)$ differ in squared distance by at least $2$, so distinct deep holes lie at distance at least $\sqrt{2}$. Consequently, whenever $x \in \Vor_H(0)$ obeys $|x| \ge \sqrt{2} - \delta$, one weight $\lambda_j$ must be $1 - O(\delta)$, forcing $|x - v_j| \le c_0^{-1}\delta$ for an absolute $c_0 > 0$.
+
+Let $C_S$ be a strict sector of $Y$ with $p \in S$, and put $k := |S| \in \{1, 2, 3, 4, 5\}$. Every $q \in S$ obeys $|q - p| \le 2 r_S < 2\sqrt{2} < 5.9$, so $S \subset Y \cap B_{5.9}(0)$ corresponds to an ideal subset $S_0 \subseteq H \cap B_{5.9}(0)$. If $k \le 4$ and $Y_S = \emptyset$, then $C_S \subset \aff(S)$ has zero volume and zero small-ball fractions, so $L_p(C_S) = 0$. We assume either $k \le 4$ with $Y_S \neq \emptyset$, or $k = 5$.
+
+\emph{Step 1 (Deep-hole localization).} Suppose first that $k \le 4$ and $z \in Y_S$. Then $|z - q| = \sqrt{2}$ for $q \in S$ and $|z - q'| \ge \sqrt{2}$ for $q' \in Y \setminus S$. Since $|z| = \sqrt{2}$, every $q_0 \in H \cap B_{5.9}(0)$ satisfies $|z - q_0| \ge \sqrt{2} - h$, while $H \setminus B_{5.9}(0)$ stays at distance at least $6 - \sqrt{2} > 4$. Projecting $z$ onto $\Vor_H(0)$ produces $z' \in \Vor_H(0)$ with $|z - z'| = O(h)$ and $|z'| \ge \sqrt{2} - O(h)$, so the linear radius drop forces $|z - v| = O(h)$ for some deep hole $v$ of $\Vor_H(0)$. For small $h_0$, the gap $\sqrt{6} - \sqrt{2}$ forces $S_0$ to lie inside the $8$-vertex cross-polytope centered at $v$.
+
+Next suppose $k = 5$. By~\cite[Proposition~3.1(a)]{Li26}, $|c_S - q| = r_S < \sqrt{2}$ for $q \in S$ and $|c_S - q'| > r_S$ for $q' \in Y \setminus S$. Hence $\overline{B}_{r_S + h}(c_S)$ contains $S_0$, while $B_{r_S - h}(c_S)$ contains no point of $H$. No five points of $H$ are at pairwise distance $2$. Indeed, placing one at $0$ and a second at $2e_1$, the remaining three would be sign vectors $(1, \pm 1, \pm 1, \pm 1)$ pairwise at distance $2$, requiring each pair to differ in exactly one of the last three coordinates, which parity forbids. Thus $S_0$ contains a pair at distance at least $2\sqrt{2}$, so $r_S \ge \sqrt{2} - h$. Applying deep-hole localization to $c_S$ yields $|c_S - v| = O(h)$ for a deep hole $v$, placing $S_0$ inside the $8$-vertex cross-polytope at $v$.
+
+Fix orthonormal coordinates at $v$ with ideal cross-polytope vertices $\pm\sqrt{2} e_1, \dots, \pm\sqrt{2} e_4$. We distinguish cases for $S_0$.
+
+\emph{Step 2 ($k \in \{1, 2, 3\}$, no ideal opposite pair).} Here $S_0$ is a single vertex, a length-$2$ edge, or a side-$2$ equilateral triangle, with ideal circumradius $r_{S_0} \in \{0, 1, 2/\sqrt{3}\}$. The normal sphere $T_S$ (of dimension $4 - k$) has radius $\sqrt{2 - r_S^2} \ge \sqrt{2/3} - O(h) \ge 1/2$. By Step~1, every $z \in Y_S \subseteq T_S$ lies within $O(h)$ of at most $24$, $6$, or $3$ deep holes equidistant from $S_0$. Therefore
+\begin{equation}\label{eq:theta-Oh}
+\theta_S = \frac{\sigma_{4-k}(Y_S)}{\sigma_{4-k}(T_S)} = O(h^{4-k}) = O(h).
+\end{equation}
+By~\cite[\S 4.1]{Li26}, $A(C_S, p) = \theta_S A(K_S, p) \le \theta_S = O(h)$, so $L_p(C_S) \ge -12 A(C_S, p) = -O(h)$.
+
+\emph{Step 3 ($k \in \{2, 3, 4\}$ with an ideal opposite pair).} Relabel so $\pm\sqrt{2} e_1 \in S_0$. Since $k \le 4$ and $S_0$ uses both endpoints on $e_1$, some axis $e_m$ ($m \in \{2, 3, 4\}$) is absent from $S_0$. Let $q_\pm \in S$ be the sites near $v \pm \sqrt{2} e_1$, and let $t_\pm \in Y \setminus S$ be those near $v \pm \sqrt{2} e_m$. For any $z \in Y_S$, adding $|z - q_+|^2 = 2$ and $|z - q_-|^2 = 2$ gives
+\begin{equation}\label{eq:opp-sq}
+4 = |z - q_+|^2 + |z - q_-|^2 = 2|z - v|^2 + 4 + O(h),
+\end{equation}
+so $|z - v|^2 = O(h)$ and $|z - v| = O(\sqrt{h})$. Inserting this into the emptiness bounds $|z - t_\pm|^2 \ge 2$ yields
+\begin{equation}\label{eq:clip-em}
+2 \le |z - t_\pm|^2 = |z - v|^2 + |t_\pm - v|^2 - 2(z - v) \cdot (t_\pm - v) = 2 \mp 2\sqrt{2}\,((z - v) \cdot e_m) + O(h).
+\end{equation}
+Hence $|(z - v) \cdot e_m| = O(h)$ on all of $Y_S$.
+
+Now put $W_0 := \{y \in \bR^4 : y \cdot e_m = 0\}$ and $u_p := (v - p)/|v - p|$. Every unit generator $g$ of the direction cone $D(C_S, p)$ is either $(q - p)/|q - p|$ ($q \in S \setminus \{p\}$, $|q - p| \ge 2$) or $(z - p)/|z - p|$ ($z \in Y_S$, $|z - p| = \sqrt{2}$). Both obey $|g \cdot e_m| = O(h)$. For $q \in S \setminus \{p\}$, $(q - p)\cdot(v - p) = \frac{1}{2}(|q - p|^2 + |v - p|^2 - |q - v|^2) \ge 2 - O(h)$, so $g \cdot u_p \ge 1/\sqrt{2} - O(h) \ge 1/2$. For $z \in Y_S$, $z = v + O(\sqrt{h})$, so $g \cdot u_p = 1 - O(\sqrt{h}) \ge 1/2$. Any unit vector $u = \sum_i \alpha_i g_i \in D(C_S, p)$ ($\alpha_i \ge 0$) satisfies $\sum_i \alpha_i \le 2(u \cdot u_p) \le 2$, giving
+\begin{equation}\label{eq:band-clip}
+|u \cdot e_m| \le \sum_i \alpha_i |g_i \cdot e_m| = O(h).
+\end{equation}
+Thus $D(C_S, p) \cap S^3$ lies in an $O(h)$-band around the equatorial $2$-sphere $W_0 \cap S^3$. Consequently $A(C_S, p) = O(h)$ and $L_p(C_S) \ge -12 A(C_S, p) = -O(h)$.
+
+\emph{Step 4 ($k = 4$, no ideal opposite pair).} Up to sign flips, $S_0 = v + \{\sqrt{2} e_1, \sqrt{2} e_2, \sqrt{2} e_3, \sqrt{2} e_4\}$. This regular tetrahedron has edge length $2$, circumcenter $v + \frac{\sqrt{2}}{4}(1,1,1,1)$, and circumradius $\sqrt{3/2}$. Its normal $0$-sphere $T_{S_0}$ consists of two apices, $z_0^- = v$ and $z_0^+ = v + \frac{\sqrt{2}}{2}(1,1,1,1)$, yielding two regular contact pyramids $P_0^\pm$ isometric to $\conv(0, \sqrt{2} e_1, \dots, \sqrt{2} e_4)$. By~\cite[\S 9.4]{Li26}, each $P_0^\pm$ has volume $1/6$, base vertex-fraction sum $1/48$, and six base edge fractions equal to $1/24$, so its full score vanishes: $\frac{1}{6} - \frac{12}{48} + \frac{6}{72} = 0$. By $S_4$ symmetry, each of the four vertices gets Voronoi share $1/24$, vertex fraction $1/192$, and edge contribution $3 \cdot \frac{1}{6} \cdot \frac{1}{24} = 1/48$:
+\begin{equation}\label{eq:pyramid-zero}
+L_{p_0}(P_0^\pm) = \frac{1}{24} - 12\left(\frac{1}{192}\right) + \frac{1}{48} = 0.
+\end{equation}
+For the perturbed simplex $S$, $C_S$ agrees (up to its null base) with the union of those perturbed $4$-simplices $P^\pm = \conv(S \cup \{z^\pm\})$ whose apex lies in $Y_S$, and $\Vor_Y(p) \cap C_S = \Vor_S(p) \cap C_S$ by~\cite[Proposition~3.1(c)]{Li26}. Each ideal pyramid $P_0^\pm$ is nondegenerate (edge determinant $4$, Gram determinant $16$, dihedral angles strictly in $(0, \pi)$, bisectors transverse to facets). Perturbing the four vertices by at most $h$ therefore shifts $z^\pm$, the volume, Voronoi share, solid angles, and edge weights by $O(h)$. Hence $L_p(P^\pm) = O(h)$ and $L_p(C_S) \ge -O(h)$.
+
+\emph{Step 5 ($k = 5$).} By the pigeonhole principle on the four antipodal pairs of the cross-polytope, $S_0$ has either two opposite pairs or one opposite pair.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Two opposite pairs (flat limit):} Relabel so $S_0 = v + \{\pm\sqrt{2} e_1, \pm\sqrt{2} e_2, \sqrt{2} e_3\}$, contained in the hyperplane $W = \{x : (x - v) \cdot e_4 = 0\}$. Here $C_S = \operatorname{int}(\conv S)$ has $T_S = \emptyset$, and every generator $g = (q - p)/|q - p|$ obeys $|g \cdot e_4| = O(h)$ and $g \cdot u_p \ge 1/2$. Estimate~\eqref{eq:band-clip} gives $A(C_S, p) = O(h)$ and $L_p(C_S) \ge -O(h)$.
+\item \emph{One opposite pair (nonflat limit):} Relabel so $S_0 = v + \{\pm\sqrt{2} e_1, \sqrt{2} e_2, \sqrt{2} e_3, \sqrt{2} e_4\}$. The nondegenerate $4$-simplex $\conv(S_0)$ (determinant $8$) splits across $\{(x - v) \cdot e_1 = 0\}$ into the two regular contact pyramids $P_0^\pm = \conv(v, v \pm \sqrt{2} e_1, v + \sqrt{2} e_2, v + \sqrt{2} e_3, v + \sqrt{2} e_4)$. Reflection shows that $v - \sqrt{2} e_1$ is never strictly nearer than $v + \sqrt{2} e_1$ on $P_0^+$, and vice versa on $P_0^-$. Volumes and small-ball fractions add when a simplex is cut by a hyperplane, so all vertex and non-diameter edge fractions of $\conv(S_0)$ add across $P_0^+$ and $P_0^-$, while the diameter edge has length $2\sqrt{2}$ and weight $w(2\sqrt{2}) = 0$. By~\eqref{eq:pyramid-zero} and $\Vor_Y(p) \cap C_S = \Vor_S(p) \cap C_S$ (\cite[Proposition~3.1(c)]{Li26}), $L_{p_0}(\conv S_0) = 0$ at every vertex $p_0 \in S_0$. Since $\conv(S_0)$ is nondegenerate and the perturbed diameter weight is nonnegative ($O(h^3)$), perturbing the five vertices by $O(h)$ shifts $L_p(C_S)$ by $O(h)$, giving $L_p(C_S) \ge -O(h)$.
+\end{itemize}
+This proves~\eqref{eq:mixed-sector} in all cases.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:vor-exp}]
+Translate $z_p$ to $0$ and rotate by $\widetilde{O}_p^{-1}$. By Lemma~\ref{lem:unscaled-star}(1), the $24$ spokes have the form $z_{p+r} = r + \xi_r$ with $|\xi_r| \le C e_p$. Compare the ideal $24$-cell $P_0 := \Vor_H(0) = \{x \in \bR^4 : x \cdot (r/2) \le 1\;\forall\,r \in R\}$ with the perturbed $24$-facet polytope
+\begin{equation}\label{eq:Pp-def}
+P_p := \left\{x \in \bR^4 : x \cdot (r + \xi_r) \le \frac{1}{2}|r + \xi_r|^2 \text{ for all } r \in R\right\}.
+\end{equation}
+The cell $P_0$ has volume $8$ and $24$ congruent regular-octahedral facets $F_r = P_0 \cap \{x \cdot (r/2) = 1\}$ at distance $1$ from $0$. Decomposing $P_0$ into $24$ pyramids from $0$ gives $8 = \frac{1}{4}\sum_{r \in R} \cH^3(F_r)$, so $\cH^3(F_r) = 4/3$. Each facet $F_r$ is centrally symmetric about $r/2$, whence $\int_{F_r} (x - r/2)\,d\cH^3(x) = 0$.
+
+If $e_p = 0$, then $P_p = P_0$ and $|P_p| = 8$ with zero error. For $e_p > 0$, write each half-space of $P_p$ as $x \cdot \hat{n}_r \le 1 + \frac{1}{2} u_{pr}$, where $\hat{n}_r := (r + \xi_r)/|r + \xi_r| = \frac{r}{2} + \theta_r$ obeys $|\theta_r| = O(e_p)$ and $\theta_r \cdot (r/2) = -\frac{1}{2}|\theta_r|^2 = O(e_p^2)$. Because $P_0$ is a regular $24$-cell with all dihedral angles strictly between $0$ and $\pi$, nondegeneracy gives $1 - x \cdot (s/2) \ge c\,\dist(x, \partial F_r)$ for every $s \in R \setminus \{r\}$ and $x \in F_r$, together with $(1 - C e_p) P_0 \subset P_p \subset (1 + C e_p) P_0$. Choose constants $c_1' > c_1 > 0$ so that for every $x \in F_r' := \{x \in F_r : \dist(x, \partial F_r) \ge c_1' e_p\}$, the normal segment $\{x + t(r/2) : |t| \le c_1 e_p\}$ stays strictly inside the other $23$ half-spaces of $P_p$ and meets $\{y \cdot \hat{n}_r = 1 + \frac{1}{2} u_{pr}\}$ at
+\begin{equation}\label{eq:tr-height}
+t_r(x) = \frac{1 + \frac{1}{2} u_{pr} - x \cdot \hat{n}_r}{(r/2) \cdot \hat{n}_r} = \frac{1}{2}\,u_{pr} - \left(x - \frac{r}{2}\right) \cdot \theta_r + O(e_p^2).
+\end{equation}
+The remainder of $P_p \triangle P_0$ outside the normal slabs over $F_r'$ lies in an $O(e_p)$-neighborhood of the $2$-dimensional ridge skeleton $\bigcup_{r \in R} \partial F_r$, whose $4$-dimensional volume is $O(e_p^2)$. Since $\cH^3(F_r \setminus F_r') = O(e_p)$ and $\int_{F_r}(x - r/2)\,d\cH^3(x) = 0$, integrating~\eqref{eq:tr-height} over $F_r'$ yields
+\begin{equation}\label{eq:Pp-vol}
+|P_p| = |P_0| + \sum_{r \in R} \int_{F_r} \left(\frac{1}{2}\,u_{pr} - \left(x - \frac{r}{2}\right) \cdot \theta_r\right) d\cH^3(x) + O(e_p^2) = 8 + \frac{2}{3}\sum_{r \in R} u_{pr} + O(e_p^2).
+\end{equation}
+
+Since $P_p$ enforces only the $24$ spoke bisectors, we have $\Vor_Z(0) \cap B_{\sqrt{2}}(0) \subseteq P_p$; we now bound $|P_p \setminus (\Vor_Z(0) \cap B_{\sqrt{2}}(0))|$. First, $(1 + C e_p) P_0 \supset P_p$ places every point of $P_p$ within $O(e_p)$ of $P_0$; by the linear drop of squared radius away from the $24$ deep-hole vertices of $P_0$, any point of $P_p \setminus B_{\sqrt{2}}(0)$ stays within $O(e_p)$ of a deep hole, contributing volume $O(e_p^4) \le O(e_p^2)$. Second, because $\dist(p, D_\tau) > jL \ge 40$, estimate~\eqref{eq:eta-free-sep} applies to every site $z' \in Z \setminus (\{0\} \cup N(p))$, giving $|z'| \ge 2\sqrt{2} - C_U e_p^{(2)}$ and placing every non-spoke bisector at distance at least $\sqrt{2} - O(e_p^{(2)})$ from $0$. (In particular, Lemma~\ref{lem:frame-prop}(2) aligns $Z \cap B_{3.9}(0)$ with $H \cap B_{3.9}(0)$ to small error, so every site beyond the second shell $S_2 = \{v \in H : |v| = 2\sqrt{2}\}$ has $|z'| \ge 2\sqrt{3} - 0.2 > 3.2 > 2\sqrt{2}$ and its bisector misses $B_{\sqrt{2}}(0)$ completely.) By the linear radius drop of $P_0$ near its deep holes, the cap clipped from $P_p$ by each second-shell bisector lies in an $O(e_p^{(2)})$-ball around a deep hole, contributing volume $O((e_p^{(2)})^4) \le O((e_p^{(2)})^2)$. Combining these bounds with~\eqref{eq:Pp-vol} proves~\eqref{eq:vor-exp}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:global-vol}]
+Split $G = G_{\mathrm{int}} \sqcup G_{\mathrm{bdry}}$, where $G_{\mathrm{int}}$ consists of sites $p \in G$ whose $1$-step and $2$-step spoke neighbors all belong to $G$, and $G_{\mathrm{bdry}} := G \setminus G_{\mathrm{int}}$. For every $p \in G_{\mathrm{int}}$, each spoke and link edge in $e_p^{(2)}$ is a spoke of some site in $G$ at graph distance at most $2$ from $p$. By Cauchy--Schwarz and degree $24$,
+\begin{equation}\label{eq:Gint-bound}
+\sum_{p \in G_{\mathrm{int}}} (e_p^{(2)})^2 \le C_7 \sum_{q \in G} \sum_{r \in R} u_{qr}^2 = C_7\,Q.
+\end{equation}
+
+Every $p \in G_{\mathrm{bdry}}$ sits in $Y \setminus I_j$ within graph distance $2$ of $I_j$. Because every spoke in $Y$ has length strictly below $2.2$, each such $p$ lies within $Y$-distance $4.4 < L = 20$ of $I_j$, so $G_{\mathrm{bdry}} \subseteq I_{j+1}$, and every site $q$ within graph distance $3$ of $p$ lies inside the nondefective annulus $I_{j+1} \setminus I_{j-1}$. Each spoke $(q, q')$ in this annulus has scaled length $2 + \delta_{qq'}$ with $0 \le \delta_{qq'} \le C w_q$ by Lemma~\ref{lem:scaled-star}, so its unscaled strain satisfies
+\begin{equation}\label{eq:Gbdry-strain}
+|u_{qq'}| = \left|\frac{2 + \delta_{qq'}}{1 + \eta} - 2\right| \le \delta_{qq'} + 2\eta \le C w_q + 2\eta.
+\end{equation}
+Squaring and summing over $p \in G_{\mathrm{bdry}}$ (using bounded multiplicity, $w_q \le \tau$ on $I_{j+1} \setminus I_{j-1}$, and $|G_{\mathrm{bdry}}| \le |I_{j+1}| \le ((J+1)L + 1)^4 b$) gives
+\begin{equation}\label{eq:Gbdry-bound}
+\sum_{p \in G_{\mathrm{bdry}}} (e_p^{(2)})^2 \le C_8 \tau \sum_{q \in I_{j+1} \setminus I_{j-1}} w_q + C_8 ((J+1)L + 1)^4 \eta^2 b \le C_8 \tau \epsilon\,W_j + C_8 ((J+1)L + 1)^4 \eta^2 b.
+\end{equation}
+Summing~\eqref{eq:vor-exp} over $p \in G$, adding~\eqref{eq:interface-vol} over $p \in I$, and inserting~\eqref{eq:Gint-bound} and~\eqref{eq:Gbdry-bound} yields
+\begin{equation}\label{eq:vol-combine}
+\sum_{p \in Z} (U_p(Z) - 8) \ge \left(\frac{1}{6} - (C_4 + C_5 C_8 \tau)\epsilon\right) W_j + \frac{2}{3}\,T - C_5 C_7\,Q - \left(8\pi^2 + C_5 C_8 \eta\right)((J+1)L + 1)^4 \eta\,b.
+\end{equation}
+With $\tau \le 1$ and $\eta \le 1$, set $\epsilon_1 := \min(\epsilon_0, (24(C_4 + C_5 C_8))^{-1})$, making the coefficient of $W_j$ at least $1/8$. Then pick $\eta > 0$ small enough that $(8\pi^2 + C_5 C_8)((J+1)L + 1)^4 \eta \le \tau / 24$. Since $\tau b \le W_j$ by~\eqref{eq:Wj-pigeonhole}, the $\eta b$ term is at most $W_j/24$, leaving~\eqref{eq:global-vol} with $c_2 = 1/12$ and $C_6 = C_5 C_7$.
+\end{proof}
+
+\section{Stationary Processes}\label{app:stationary}
+
+This appendix contains the proof of Theorem~\ref{thm:cryst}(3).
+
+Let $\Phi$ be a simple translation-invariant point process in $\bR^4$ of intensity $1/8$ (not assumed ergodic) with Palm energy
+\begin{equation}\label{eq:palm-E}
+\bE_0\left[\sum_{x \in \Phi \setminus \{0\}} V(|x|)\right] = E_*.
+\end{equation}
+For $\cR > 0$, put $X_{\cR} := \Phi \cap [-\cR, \cR]^4$. Order $\bR^4$ lexicographically, choose $Z_{\cR}$ greedily in this order, and pick the smallest $j \in [2, J]$ obeying~\eqref{eq:Wj-pigeonhole}; this makes $Z_{\cR}$, $I$, $m(X_{\cR})$, and $b(X_{\cR})$ measurable. For each $x \in G(X_{\cR})$, the sum $\sum_{r \in R} u_{xr}^2$ depends only on the unordered set of $24$ nearest neighbors in $B_{2.2/(1+\eta)}(x)$ (requiring no measurable choice of frame $\widetilde{O}_x$), so $Q(X_{\cR})$ is measurable as well. For any nonnegative measurable functional $f$, the set function $B \mapsto \bE[\sum_{x \in \Phi \cap B} f(\Phi - x)]$ is a translation-invariant Borel measure equal to $\frac{1}{8}|B|\,\bE_0[f(\Phi)]$. Since $V > 0$, this Campbell identity gives
+\begin{equation}\label{eq:campbell-E}
+\bE\left[\sum_{\substack{x, y \in X_{\cR} \\ x \neq y}} V(|x - y|)\right] \le \bE\left[\sum_{x \in X_{\cR}} \sum_{y \in \Phi \setminus \{x\}} V(|x - y|)\right] = \frac{(2\cR)^4}{8}\,E_* = \bE[|X_{\cR}|]\,E_*.
+\end{equation}
+Because $\bigcup_{x \in X_{\cR}} B_{\sqrt{2}}(x) \subseteq [-\cR - \sqrt{2}, \cR + \sqrt{2}]^4$, we also have
+\begin{equation}\label{eq:campbell-vol}
+\bE\left[\left|\bigcup_{x \in X_{\cR}} B_{\sqrt{2}}(x)\right| - 8|X_{\cR}|\right] \le (2\cR + 2\sqrt{2})^4 - (2\cR)^4 = O(\cR^3).
+\end{equation}
+Taking expectations in~\eqref{eq:pressure-main} therefore yields
+\begin{equation}\label{eq:exp-coercive}
+c D\,\bE\bigl[m(X_{\cR}) + b(X_{\cR}) + Q(X_{\cR})\bigr] \le O(\cR^3).
+\end{equation}
+
+The lower bound for the Palm energy comes from the same computation. For this paragraph only, let $\Phi$ have any finite Palm energy $e$ instead of~\eqref{eq:palm-E} (if it is infinite, there is nothing to prove). Then~\eqref{eq:campbell-E} holds with $e$ in place of $E_*$, and~\eqref{eq:pressure-main} and~\eqref{eq:campbell-vol} give $\bE[|X_{\cR}|]\,(e - E_*) \ge -O(\cR^3)$. Dividing by $\bE[|X_{\cR}|] = 2\cR^4$ and letting $\cR \to \infty$ yields $e \ge E_*$.
+
+To eliminate close pairs almost surely, for each shift $\sigma \in \{0, 1\}^4$ let $\cK_{\cR}^{(\sigma)}$ be the family of pairwise disjoint $4$-cubes $K_{v, \sigma} := 4v + 2\sigma + [0, 4)^4$ ($v \in \bZ^4$) inside $[-\cR, \cR]^4$. Every cube containing two points of $\Phi$ closer than $2/(1+\eta)$ forces at least one deletion in $X_{\cR}$, so
+\begin{equation}\label{eq:cube-count}
+\sum_{K_{v, \sigma} \in \cK_{\cR}^{(\sigma)}} \bone\bigl\{\exists x \neq y \in \Phi \cap K_{v, \sigma} : |x - y| < 2/(1+\eta)\bigr\} \le m(X_{\cR}).
+\end{equation}
+Taking expectations, dividing by $|\cK_{\cR}^{(\sigma)}| \sim (\cR/2)^4$, and invoking~\eqref{eq:exp-coercive} gives $\bP(\exists x \neq y \in \Phi \cap [0, 4)^4 : |x - y| < 2/(1+\eta)) = 0$. Since any two points closer than $2$ differ by less than $2$ in each coordinate and hence lie together inside some $K_{v,\sigma}$, a countable union bound shows that $\Phi$ is almost surely $2/(1+\eta)$-separated.
+
+On this full-measure event, $Z_{\cR} = X_{\cR}$ and $Y_{\cR} = (1+\eta)X_{\cR}$ canonically for all $\cR > 0$. Every site $x \in \Phi \cap [-(\cR-4), \cR-4]^4$ whose scaled image obeys $w_{(1+\eta)x}((1+\eta)\Phi) \ge \tau$ belongs to $D_\tau(Y_{\cR})$. Stationarity and $\bE[b(X_{\cR})] = O(\cR^3)$ force $\bE_0[\bone\{w_0((1+\eta)\Phi) \ge \tau\}] = 0$, so almost surely no site of $(1+\eta)\Phi$ is defective.
+
+Intersecting these two full-measure events places $D_\tau(Y_{\cR})$ within distance $4$ of $\partial[-\cR, \cR]^4$, so every site $x \in \Phi \cap [-(\cR - JL - 10), \cR - JL - 10]^4$ belongs to $G(X_{\cR})$ and has all $24$ of its nearest neighbors in $\Phi$ lying inside $X_{\cR}$, giving $u_{xr}(X_{\cR}) = u_{xr}(\Phi)$. Hence
+\begin{equation}\label{eq:palm-strain}
+\bE\left[\sum_{x \in \Phi \cap [-(\cR - JL - 10), \cR - JL - 10]^4} \sum_{r \in R} u_{xr}(\Phi)^2\right] \le \bE[Q(X_{\cR})] = O(\cR^3).
+\end{equation}
+Dividing by $(2\cR)^4$ and letting $\cR \to \infty$ gives $\bE_0[\sum_{r \in R} u_{0r}^2] = 0$. Thus almost surely every site $p \in \Phi$ has $24$ exact length-$2$ spokes, and by Lemma~\ref{lem:unscaled-star}(3) every contact link edge also has length $2$, giving $e_p = 0$. As in \S\ref{subsec:periodic-uniq}, each contact component of a nonempty realization is an isometric copy of $H$ by Lemma~\ref{lem:unscaled-star}(1) and~\cite[\S 6.2]{Li26}, and covering radius $\sqrt{2} < 2$ forbids any second component; thus almost every nonempty realization of $\Phi$ is an isometric copy of $H$. Finally, to rule out an empty realization, on the full-measure separated event the ratio $|X_{\cR}|/(2\cR)^4$ is uniformly bounded (by a packing constant) and converges almost surely to $\frac{1}{8}\bone\{\Phi \neq \emptyset\}$~\cite[\S 6.3]{Li26}. Dominated convergence gives
+\[
+\frac{1}{8} = \lim_{\cR \to \infty} \bE\left[\frac{|X_{\cR}|}{(2\cR)^4}\right] = \frac{1}{8}\,\bP(\Phi \neq \emptyset),
+\]
+so $\bP(\Phi = \emptyset) = 0$. This completes the proof of Theorem~\ref{thm:cryst}.
+
+\section{Lennard--Jones Potentials and Stability}\label{app:lj}
+
+This appendix contains the details of \S\ref{sec:lj}. We use the notation introduced there.
+
+\emph{Deletion and contacts.} Fix a small absolute constant $\delta \in (0, 1/10)$. Whenever the minimum separation $d$ of the cluster falls below $2 - \delta$, delete one endpoint of a closest pair. For large $s$, each deletion reduces total energy by at least $1$. Indeed, $W \ge -1$ and its negative part obeys $W^-(r) \le 2\alpha(2/r)^s$. By disjoint $d/2$-balls, at most $C d^{-4}$ sites lie within distance $4$ of the removed site, and at most $C 2^{4k} d^{-4}$ lie in each dyadic shell $[4\cdot 2^k, 8\cdot 2^k)$ ($k \ge 0$). The total attractive ordered-pair energy incident to the removed site is therefore at most $C d^{-4}$ uniformly for $s \ge 6$, whereas each of the two ordered pairs for the closest repulsive pair contributes at least $\frac{1}{2}(2/d)^{2s}$. For large $s$ this exceeds $1 + C d^{-4}$ uniformly on $d < 2 - \delta$. Let $m'$ be the number of deleted points and $Z'$ the remaining $(2-\delta)$-separated cluster.
+
+In $Z'$, join sites at distance at most $2 + \delta$ as directed spokes. Setting $\eta := \delta/(2 - \delta)$ gives $2 - \delta = 2/(1 + \eta)$, placing $Z'$ directly inside the separation framework of \S\ref{sec:pruning}. By compactness and~\cite[Proposition~2.1]{Li26}, taking $\delta$ small ensures every site has at most $24$ spokes, and every site with $24$ spokes has them arbitrarily close to an orthogonal copy of $R$. Put sites with fewer than $24$ spokes in $I'$ ($b' := |I'|$) and full $24$-spoke sites in $G'$. Write $T'$ and $Q'$ for the sums of strains and squared strains on directed spokes starting in $G'$, and put $F' := b' + Q'$.
+
+By compactness and Lemma~\ref{lem:covering-cosine}, any extra site near a full star lies at distance at least $2.7$ from its center, so every link edge between two full stars is a spoke of length within $\delta$ of $2$. Whenever $p \in G'$ and all $24$ of its neighbors lie in $G'$, choosing $\delta > 0$ small enough ensures $w_p < \tau_1$ and $e_p \le 24\delta + 96\delta = 120\delta$, so Lemma~\ref{lem:unscaled-star} and adjacent frame alignment (Lemma~\ref{lem:frame-prop}(1)) apply directly with errors linear in the local spoke strain. The path construction of \S\ref{sec:shells} uses only these estimates, the uniform separation, and the labels of the $24$ neighbors.
+
+\emph{Contact energy.} Write $t(u) := \alpha(1 + u/2)^{-s}$, so $W(2 + u) = (t(u) - 1)^2 - 1$ and $W''(2 + u) = 2s t((2s+1)t - (s+1))/(2+u)^2$. For $u \in [-\delta, 1/s]$ we have $t(u) \ge \alpha(1 + 1/(2s))^{-s} \ge e^{-1/2} - o(1) > 0.60$ and hence $W''(2 + u) \ge c_1 s^2$ for large $s$. On the remaining non-convex interval $u \in [1/s, \delta]$, monotonicity gives $t(u) \le \alpha(1 + 1/(2s))^{-s} = e^{-1/2} + o(1) < 0.65$, forcing $W(2 + u) = (t(u) - 1)^2 - 1 \ge -0.88$, whereas $W(2) + W'(2) u = -1 + O(2^{-s/2}) + O(s 2^{-s/2}\delta) \le -0.95$ for large $s$. Hence~\eqref{eq:lj-quad} holds for all $|u| \le \delta$ and large $s$, with a fixed $c > 0$. Each deficient site in $I'$ contributes at least $-23$ along its spokes, which exceeds $24 W(2)$ by at least $1/2$ for large $s$. Summing over all directed spokes yields
+\begin{equation}\label{eq:lj-spoke-sum}
+\sum_{p \in Z'} \sum_{\substack{q \in Z' \setminus \{p\} \\ |q - p| \le 2+\delta}} W(|q - p|) \ge 24\,|Z'|\,W(2) + W'(2) T' + c_2 F'.
+\end{equation}
+
+\emph{Distant pairs and omitted tails.} Keep the selected root words of \S\ref{sec:shells} over regular starts with $G', I'$ replacing $G, I$, using the same initial frame across all lengths before averaging uniformly over that frame. For each shell $l \ge \sqrt{8}$, set $M_l := \sup_{|r - l| \le 1/10} (|W(r)| + |W'(r)| + |W''(r)|)$. By~\eqref{eq:non-deep}--\eqref{eq:vector-sum} and Taylor's formula (which depend only on lengths, regardless of the sign of $W$), the averaged selected energy on shell $l$ equals
+\begin{equation}\label{eq:lj-shell}
+|Z'|\,n_l W(l) + \frac{n_l l}{48} W'(l) T' + O(n_l l^{12} M_l F'),
+\end{equation}
+where squared length errors sum to at most $C l^4 \sum h_p^2 \le C l^8 Q'$; moreover, for shells $l$ so large that no site of the finite set $Z'$ is regular at $l$, \eqref{eq:non-deep} gives $|Z'| \le C l^{10} F'$ (and $|T'| \le 24\delta |Z'|$), so \eqref{eq:lj-shell} continues to hold with zero selected pairs on the left. Because $M_l \le C s^2 (2/(l - 1/10))^s$, the weighted tail obeys $\sum_{l \ge \sqrt{8}} n_l l^{12} M_l = o(1)$ as $s \to \infty$.
+
+Extend the regularity test of \S\ref{sec:shells} to any real radius $L' \ge \sqrt{8}$ (regularity at $L'$ implies regularity at every smaller shell). If $p$ is regular at $L'$ and $q \in Z'$ satisfies $|q - p| \le L' - 2$, choose a nearest lattice vector $v \in H$ to $O_0^T(q - p)$ (error at most $\sqrt{2}$, so $|v| \le L'$). Using $p$ for $v = 0$, the spoke endpoint for $v \in R$ (within $C_U e_p < 1/10$ of $p + O_0 v$ by Lemma~\ref{lem:unscaled-star}(1)), and the selected path endpoint for $|v| \ge \sqrt{8}$ (within $1/10$ by~\eqref{eq:path-drift}), the endpoint always lies within $1/10$ of $p + O_0 v$. Because $\sqrt{2} + 1/10 < 2 - \delta$, separation forces that endpoint to equal $q$. So every such pair is covered, for every initial frame.
+
+Any omitted ordered pair at distance in $[k, k+1)$ ($k \ge 2$) therefore starts at a non-regular site for $L' = k + 3$ and has length exceeding $2 + \delta$. By~\eqref{eq:non-deep} and separation, the omitted negative terms (including starts in $I'$) have total magnitude at most
+\begin{equation}\label{eq:lj-omitted}
+C F'\left(5^{14}\left(\frac{2}{2+\delta}\right)^s + \sum_{k \ge 3} (k + 3)^{14}\left(\frac{2}{k}\right)^s\right) = o(1) F'.
+\end{equation}
+Combining~\eqref{eq:lj-spoke-sum}, \eqref{eq:lj-shell}, and~\eqref{eq:lj-omitted}, the linear $T'$ terms cancel by~\eqref{eq:lj-virial}. Restoring the $m'$ deleted points and using $e_s < 0$ yields the lower bound~\eqref{eq:lj-coercive} for all large $s$.
+
+\emph{Sharp $N^{3/4}$ surface law.} At any full star in $G'$, every unit direction has cosine at least $1/\sqrt{2} > 1/2$ with some ideal spoke (Lemma~\ref{lem:covering-cosine}), and this strict inequality persists for small $\delta$. Hence the interiors of the radius-$2$ balls at its $24$ neighbors cover the boundary of the radius-$2$ ball at its center. The boundary of $\bigcup_{z \in Z'} \overline{B}_2(z)$ is therefore covered by the balls centered at $I'$. Under each of the four coordinate-deletion projections $\pi_i : \bR^4 \to \bR^3$, the image of the union equals the image of its boundary (taking a maximal point on each nonempty fiber), so its $3$-dimensional measure is at most $C b'$. By separation, the $4$-dimensional volume of the union is at least $c_4 |Z'|$. Pulling back the four projected indicator functions, integrating their product one coordinate at a time, and applying $3$-fold H\"older's inequality with exponents $(3, 3, 3)$ at each step bounds the $4$-volume by the product of the four $3$-volumes to the $1/3$ power:
+\[
+c_4 |Z'| \le \left|\bigcup_{z \in Z'} \overline{B}_2(z)\right| \le \prod_{i=1}^4 \left|\pi_i\!\left(\bigcup_{z \in Z'} \overline{B}_2(z)\right)\right|^{1/3} \le (C b')^{4/3}.
+\]
+Thus $b' \ge c_5 |Z'|^{3/4}$. Together with $N = m' + |Z'|$ and~\eqref{eq:lj-coercive}, this proves the lower bound in~\eqref{eq:lj-surface}.
+
+For the matching upper bound, fix a lattice basis of $H$, take the index cube $\{1, \dots, k\}^4$ with $k := \lfloor N^{1/4} \rfloor$, and fill arbitrarily from the next shell to reach $N$ points. Each nonzero displacement $v \in H$ is missing for at most $C k^3 (1 + |v|)$ sites, and $\sum_{v \neq 0} (1 + |v|) |W(|v|)| < \infty$, yielding $N e_s + C_s N^{3/4}$.
+
+\emph{Periodic configurations.} Any nonempty periodic configuration $\Lambda$ has finitely many translation orbits modulo a full-rank lattice $\Gamma_0$ with fundamental cell $\Omega$, so it automatically has positive minimum separation. Letting $X_k := \Lambda \cap (k\Omega)$ and $N := |X_k| = M k^4$, the ordered energy per site in $X_k$ converges to the periodic average as $k \to \infty$. At equality $e_s$, \eqref{eq:lj-coercive} forces $m', b', Q' = o(N)$. Periodicity rules out any pair closer than $2 - \delta$ (which would force $m' \ge c' N$), then rules out any deficient star ($b' = 0$) and any nonzero spoke strain ($Q' = 0$). Every site therefore has $24$ exact length-$2$ spokes, and by Lemma~\ref{lem:unscaled-star}(3) every contact link edge also has length $2$, giving $e_p = 0$ everywhere. By Lemma~\ref{lem:unscaled-star}(1) and~\cite[\S 6.2]{Li26}, each connected component of the contact graph of the rescaled configuration is an isometric copy of $H$; since $H$ has covering radius $\sqrt{2} < 2$, no second component can coexist with $2$-separation, identifying the rescaled configuration with a single rigid motion of $H$. Conversely, $\lambda_s H$ attains $e_s$. This proves Theorem~\ref{thm:lj}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:stability}]
+Repeat the finite perturbation $X \triangle \Lambda_0$ periodically with period lattice $k \Lambda_0$ for large integers $k$, giving a periodic configuration $X^{(k)}$ with $M = k^4 + \Delta N$ particles per period cell, where $\Delta N := \#(X \setminus \Lambda_0) - \#(\Lambda_0 \setminus X)$. For fixed $k$, let a block of period cells grow to infinity. By fixed-radius truncation and absolute summability, the ordered energy per cell tends to its periodic value. In the repulsive case, the $\sqrt{2}$-ball union volume per cell has $\limsup$ at most $8 k^4$. Applying~\eqref{eq:pressure-main} (or~\eqref{eq:lj-coercive} after rescaling by $\lambda_s^{-1}$ in the attractive case) shows that the periodic energy per cell exceeds $k^4 \cE_{\mathrm{ideal}} + \mu \Delta N$ (where $\cE_{\mathrm{ideal}}$ is $E_*$ or $e_s$) by the coercive lower bound per cell.
+
+We verify that this excess stays bounded below by a positive constant independent of large $k$. Inspect the single perturbed configuration $X$ first. If two sites of $X$ violate the separation threshold, each interior translated copy of that pair forces a deletion. Otherwise, $X$ is separated and hence so is $X^{(k)}$ for all large $k$ (distinct copies of the finite perturbation stay arbitrarily far apart), so no deletions occur. If $X$ has a defective site (or deficient site in \S\ref{subsec:lj-proof}), every interior translated copy is counted. Otherwise some spoke of $X$ carries nonzero strain: indeed, if every site of $X$ had $24$ exact length-$2$ spokes, then by Lemma~\ref{lem:unscaled-star}(3) every contact link edge would also have length $2$ ($e_p = 0$ everywhere), and by Lemma~\ref{lem:unscaled-star}(1), Lemma~\ref{lem:frame-prop}(2), and~\cite[\S 6.2]{Li26}, each connected component of the contact graph would be an entire isometric copy of $\Lambda_0$ (in particular, no isolated finite $24$-spoke component can exist). Because $\Lambda_0$ has covering radius strictly below its minimal separation, $X$ would consist of a single isometric copy of $\Lambda_0$; agreeing with $\Lambda_0$ outside a bounded set forces $X = \Lambda_0$ (comparing a lattice basis far from the perturbation), contradicting $X \neq \Lambda_0$. Every interior copy of that strained spoke contributes its squared strain. Because the fraction of period cells within a fixed buffer of the block boundary vanishes as the block grows, all three alternatives yield a uniform positive excess $\eta_0 > 0$ per cell independent of large $k$.
+
+Now send $k \to \infty$. Let $\nu := \sum_{x \in X \setminus \Lambda_0} \delta_x - \sum_{y \in \Lambda_0 \setminus X} \delta_y$ be the finite signed perturbation measure. Subtracting the unperturbed periodic energy cancels all unchanged pairs; the discrepancy between the periodic energy change per cell and $\Delta \cE_W(X, \Lambda_0)$ equals the sum over nonzero $t \in k \Lambda_0$ of the interaction between $\nu$ and its translate by $t$. Its magnitude is bounded by $(\#\supp \nu)^2$ times a summable lattice tail at distance tending to infinity (bounding the support diameter by half the translation length for large $k$, using radial monotonicity and $\sum_{|v| \ge 4} V(|v|/2) < \infty$ from $\Xi(V) < \infty$ in \S\ref{subsec:notation} for the repulsive case, and inverse-power decay in the attractive case). The uniform excess $\eta_0 > 0$ therefore survives $k \to \infty$, proving~\eqref{eq:stability-main}.
+\end{proof}
+
+\FloatBarrier
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{BE18}
+B. Barber and J. Erde,
+\emph{Isoperimetry in integer lattices},
+Discrete Anal.\ (2018), Paper No.~7, 16~pp., arXiv:1707.04411.
+
+\bibitem{BP19}
+L. B\'etermin and M. Petrache,
+\emph{Optimal and non-optimal lattices for non-completely monotone interaction potentials},
+Anal.\ Math.\ Phys.\ \textbf{9} (2019), no.~4, 2033--2073, arXiv:1806.02233v3.
+
+\bibitem{BK18}
+K. Bezdek and M.~A. Khan,
+\emph{Contact numbers for sphere packings},
+in New Trends in Intuitive Geometry, Springer, 2018, pp.~25--47, arXiv:1601.00145.
+
+\bibitem{BL15}
+X. Blanc and M. Lewin,
+\emph{The crystallization conjecture: a review},
+EMS Surv.\ Math.\ Sci.\ \textbf{2} (2015), no.~2, 255--306, arXiv:1504.01153v2.
+
+\bibitem{BHS08}
+S.~V. Borodachov, D.~P. Hardin, and E.~B. Saff,
+\emph{Asymptotics for discrete weighted minimal Riesz energy problems on rectifiable sets},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{360} (2008), no.~3, 1559--1580, arXiv:math-ph/0602025v1.
+
+\bibitem{BHS12}
+J.~S. Brauchart, D.~P. Hardin, and E.~B. Saff,
+\emph{The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere},
+in \emph{Recent Advances in Orthogonal Polynomials, Special Functions, and Their Applications},
+Contemp.\ Math.\ \textbf{578}, Amer.\ Math.\ Soc., Providence, RI, 2012, pp.~31--61, arXiv:1202.4037v1.
+
+\bibitem{CCEK07}
+H. Cohn, J.~H. Conway, N.~D. Elkies, and A. Kumar,
+\emph{The $D_4$ root system is not universally optimal},
+Exp.\ Math.\ \textbf{16} (2007), no.~3, 313--320, arXiv:math/0607447.
+
+\bibitem{CC18}
+H. Cohn and M. de Courcy-Ireland,
+\emph{The Gaussian core model in high dimensions},
+Duke Math.\ J.\ \textbf{167} (2018), no.~13, 2417--2455, arXiv:1603.09684.
+
+\bibitem{CE03}
+H.~Cohn and N.~Elkies,
+\emph{New upper bounds on sphere packings~I},
+Ann.\ of Math.\ (2) \textbf{157} (2003), no.~2, 689--714, arXiv:math/0110009v3.
+
+\bibitem{CK07}
+H.~Cohn and A.~Kumar,
+\emph{Universally optimal distribution of points on spheres},
+J.\ Amer.\ Math.\ Soc.\ \textbf{20} (2007), no.~1, 99--148, arXiv:math/0607446v2.
+
+\bibitem{CK08}
+H.~Cohn and A.~Kumar,
+\emph{Counterintuitive ground states in soft-core models},
+Phys.\ Rev.\ E \textbf{78} (2008), no.~6, 061113, arXiv:0811.1236v2.
+
+\bibitem{CKMRV22}
+H.~Cohn, A.~Kumar, S.~D. Miller, D.~Radchenko, and M.~Viazovska,
+\emph{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas},
+Ann.\ of Math.\ (2) \textbf{196} (2022), no.~3, 983--1082, arXiv:1902.05438v3.
+
+\bibitem{CKS09}
+H.~Cohn, A.~Kumar, and A.~Sch\"urmann,
+\emph{Ground states and formal duality relations in the Gaussian core model},
+Phys.\ Rev.\ E \textbf{80} (2009), no.~6, 061116, arXiv:0911.2169v2.
+
+\bibitem{CS12}
+R.~Coulangeon and A.~Sch\"urmann,
+\emph{Energy minimization, periodic sets and spherical designs},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2012}, no.~4, 829--848, arXiv:1005.4373v2.
+
+\bibitem{dLLM24}
+D.~de~Laat, N.~Leijenhorst, and W.~H.~H. de~Muinck~Keizer,
+\emph{Optimality and uniqueness of the $D_4$ root system},
+arXiv:2404.18794v2 (2024).
+
+\bibitem{FT15}
+L. Flatley and F. Theil,
+\emph{Face-centered cubic crystallization of atomistic configurations},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{218} (2015), 363--416, arXiv:1407.0692.
+
+\bibitem{HLSS18}
+D.~P. Hardin, T. Lebl\'e, E.~B. Saff, and S. Serfaty,
+\emph{Large deviation principles for hypersingular Riesz gases},
+Constr.\ Approx.\ \textbf{48} (2018), no.~1, 61--100, arXiv:1702.02894.
+
+\bibitem{HMS19}
+D.~P. Hardin, T.~J. Michaels, and E.~B. Saff,
+\emph{Asymptotic linear programming lower bounds for the energy of minimizing Riesz and Gauss configurations},
+Mathematika \textbf{65} (2019), no.~1, 157--180, arXiv:1804.05237v1.
+
+\bibitem{HS05}
+D.~P. Hardin and E.~B. Saff,
+\emph{Minimal Riesz energy point configurations for rectifiable $d$-dimensional manifolds},
+Adv.\ Math.\ \textbf{193} (2005), no.~1, 174--204, arXiv:math-ph/0311024v3 (with Addendum, November 23, 2018).
+
+\bibitem{Li26}
+K.~Li,
+\emph{The sphere packing problem in dimension 4},
+Hexagon Math, hexagon:2612.02146v2 (December 16, 2026).
+
+\bibitem{RLi22}
+R.~Li,
+\emph{Dual linear programming bounds for sphere packing via discrete reductions},
+Adv.\ Math.\ \textbf{460} (2025), 110043, arXiv:2206.09876v3.
+
+\bibitem{LW26}
+S.~Luo and J.~Wei,
+\emph{On minima of theta and Epstein zeta functions in dimension four},
+arXiv:2609.37615v1 (2026).
+
+\bibitem{SS06}
+P.~Sarnak and A.~Str\"ombergsson,
+\emph{Minima of Epstein's zeta function and heights of flat tori},
+Invent.\ Math.\ \textbf{165} (2006), no.~1, 115--151.
+
+\bibitem{Sim84}
+B. Simon,
+\emph{Fifteen problems in mathematical physics},
+in Perspectives in Mathematics: Anniversary of Oberwolfach 1984, Birkh\"auser, Basel, 1984, pp.~423--454.
+
+\bibitem{Str26}
+C. Strachan,
+\emph{The number of touching pairs of congruent sphere packings in Euclidean 3-space},
+arXiv:2609.31331 (2026).
+
+\bibitem{The06}
+F.~Theil,
+\emph{A proof of crystallization in two dimensions},
+Comm.\ Math.\ Phys.\ \textbf{262} (2006), no.~1, 209--236.
+
+\bibitem{Tom26}
+T.~S. Tomar,
+\emph{The $24$-cell conjecture in the all-contact case and near $D_4$},
+Hexagon Math, hexagon:2611.00390v2 (2026).
+
+\bibitem{TS08}
+S.~Torquato and F.~H. Stillinger,
+\emph{New duality relations for classical ground states},
+Phys.\ Rev.\ Lett.\ \textbf{100} (2008), no.~2, 020602, arXiv:0710.5315v3.
+
+\end{thebibliography}
+
+\end{document}

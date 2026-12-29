@@ -1,23 +1,21 @@
-# Four-Dimensional Crystallization Holds for Steep Forces, Settling Torquato–Stillinger's (2008) 4D Gaussian-Core Conjecture at Low Density
+# Torquato and Stillinger's (2008) Gaussian-Core Conjecture Holds in Four Dimensions at Low Density
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (2026-12-24)  
+**Version:** `v4` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/LDQTD.SLWJO  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25582075  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25770532  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25323816  
 **Hexagon Math:** https://hexagonmath.org/2612.04528
 
 ## Abstract
 
-Torquato and Stillinger conjectured in 2008 that the root lattice D4 is a ground state of the Gaussian core model in R^4 at every density, and Cohn, Kumar, and Schürmann supported this with simulations in 2009; we prove it at low density. More generally, we prove that scaled D4 minimizes pair energy globally among all locally finite configurations in R^4 of fixed (or greater) lower density for every sufficiently steep convex decreasing potential, including hypersingular Riesz potentials r^(-s) for large finite s ≥ s_0. Every minimizing periodic set at that density is isometric to scaled D4, and every minimizing simple stationary point process of that intensity is supported almost surely on its rigid motions.
-
-Because the four-dimensional Cohn–Elkies linear programming bound has a strict gap even for hard spheres, we instead prove a finite-window coercive pressure inequality combining localized defect-interface bounds from the four-dimensional sphere packing theorem (hexagon:2612.02146) with equivariant W(F4) root-path averaging; our proofs add no new computer assistance while inheriting the stated verification contracts of that theorem. Consequences include C_{s,4} = 2^{s/4} ζ_{D4}(s) with unit-cube deficit −Θ_s(N^(-1/4)), strict finite-rearrangement stability, and, for four-dimensional Lennard–Jones potentials with large exponents, crystallization among periodic sets and the energy of free clusters up to a surface term of order N^(3/4).
+In the Gaussian core model, particles repel each other with a Gaussian potential. Torquato and Stillinger conjectured in 2008 that in R^4 the root lattice D4 has the least energy per particle at every density. Until now, D4 was known to be the best lattice, but it was not known to be the best configuration. We prove the conjecture at all sufficiently low densities, and we show that a scaled copy of D4 is the only periodic ground state up to rigid motions. The proof covers a class of steep repulsive potentials, among them the power laws r^(-s) for all large s. For these s we also prove the conjecture of Brauchart, Hardin, and Saff on the leading constant in the asymptotic Riesz energy of N points on a four-dimensional set. For the Lennard–Jones potentials r^(-2s) - 2r^(-s) with large s, a scaled D4 is again the only periodic ground state. The proof combines K. Li's solution of the four-dimensional sphere packing problem with an average over paths in the lattice.
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/main/lean (Lemma 1.1, Theorems 1.2–1.5, and Corollary 1.6, stated as nine theorems and checked with lake comparator using nanoda 0.4.32). Lemma 1.1 is proved using only Lean's three standard axioms. The others use in addition one theorem of another author, which is taken as a hypothesis: Proposition 2.1 of version 2 of [12], on the neighbors of a ball in a packing. No step of this paper is assumed. Not formalized are the value (6.18) for S^4, the remark that compact smooth manifolds are rectifiable, the order of the symmetry group of H, the general formula and the bound for the shell multiplicities n_l, and the numerical curves in the figures. Lemmas 2.3–2.5, 3.1, 3.2, 4.1, and 5.1 and Propositions 3.3 and 4.2 are not stated in Lean as printed. In several places the Lean proof takes another way than the text. In particular, it does not use Theorem 2 of [1] for Part 2 of Theorem 1.4. The file lean/CLAIM_MAP.tsv lists every compared theorem with its conditions. Names and numbers in square brackets are those of the paper's reference list.
+Lean 4 source: https://github.com/david44hello/paper_d4-crystallization-steep-forces/tree/main/lean (Lemma 1.1, Theorems 1.2–1.5, and Corollary 1.6, stated as nine theorems and checked with lake comparator using nanoda 0.4.32). Lemma 1.1 is proved using only Lean's three standard axioms. The others use in addition one theorem of another author, which is taken as a hypothesis: Proposition 2.1 of version 2 of [20], on the neighbors of a ball in a packing. No step of this paper is assumed. Not formalized are the value (6.12) for S^4, the remark that compact smooth manifolds are rectifiable, the order of the symmetry group of H, the general formula and the bound for the shell multiplicities n_l, the remark on the exponential potential after Theorem 1.3, the statements of the Discussion, and the curves in the figures. Lemmas 2.3–2.5, 3.1, 3.2, 4.1, 5.1, C.1, and C.2 and Propositions 3.3 and 4.2 are not stated in Lean as printed. In several places the Lean proof takes another way than the text. In particular, it does not use Theorem 2 of [5] for Part 2 of Theorem 1.4. The file lean/CLAIM_MAP.tsv lists every compared theorem with its conditions. The numbers of theorems, lemmas, propositions, and tables are the same in versions 3 and 4 of the paper, but the formula numbers in the Lean files are those of version 3. Names and numbers in square brackets are those of the paper's reference list.
 
-Theorem numbers as in version 3 of the paper.
+Theorem numbers as in version 4 of the paper.
 
 Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000142&version=1
 
@@ -25,8 +23,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_d4-cry
 
 ## Contents
 
-- `paper/d4_crystallization_steep_forces_v3.pdf`: the paper (v3, 31 pages).
-- `paper/d4_crystallization_steep_forces_v3.tex`: its LaTeX source.
+- `paper/d4_crystallization_steep_forces_v4.pdf`: the paper (v4, 36 pages).
+- `paper/d4_crystallization_steep_forces_v4.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
